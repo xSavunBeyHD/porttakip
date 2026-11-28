@@ -1,24 +1,175 @@
 {
-  "updatedAt": "2026-11-28T19:00:00Z",
-  "repos": {},
+  "updatedAt": "2026-11-28T19:14:24.630Z",
+  "repos": {
+    "trustno1-coder/VIctory-NVIDIA": {
+      "httpStatus": 200,
+      "stars": 6333,
+      "forks": 2115,
+      "pushedAt": "2026-11-28T19:01:26Z",
+      "lastCommit": {
+        "projectName": "VIctory-NVIDIA",
+        "repo": "trustno1-coder/VIctory-NVIDIA",
+        "sha": "32ecacf",
+        "message": "Tests: the wave64 tests of #35 and #52 kept whole beside #43's",
+        "author": "trustno1-coder",
+        "date": "2026-11-28T18:56:40Z",
+        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/32ecacfae73f40e13b2045e125c8bc4b9159419d"
+      }
+    },
+    "DexNom/VIctory": {
+      "httpStatus": 200,
+      "stars": 1565,
+      "forks": 219,
+      "pushedAt": "2026-11-27T19:44:12Z",
+      "lastCommit": {
+        "projectName": "DexNom",
+        "repo": "DexNom/VIctory",
+        "sha": "4ad8692",
+        "message": "Revise README header and project description",
+        "author": "DexNom",
+        "date": "2026-11-27T19:44:12Z",
+        "url": "https://github.com/DexNom/VIctory/commit/4ad869278a348826516e9c3255ff3fd5a947c7c7"
+      }
+    },
+    "stellarr-studio/kelvaroq": {
+      "httpStatus": 200,
+      "stars": 558,
+      "forks": 131,
+      "pushedAt": "2026-11-27T09:40:56Z",
+      "lastCommit": {
+        "projectName": "Kelvaroq",
+        "repo": "stellarr-studio/kelvaroq",
+        "sha": "92606ea",
+        "message": "README: correct the open-world figures (the 35 ms frames were loading screens); keep the measured 22 ms GPU floor, 30 fps loading screens and bookkeeping results",
+        "author": "Stellarr Studio",
+        "date": "2026-11-27T09:40:54Z",
+        "url": "https://github.com/stellarr-studio/kelvaroq/commit/92606ea7f5da5bab74e4eee7f3045b060c7020a8"
+      }
+    },
+    "fxceless/victory-fork": {
+      "httpStatus": 200,
+      "stars": 3380,
+      "forks": 1014,
+      "pushedAt": "2026-11-28T13:25:51Z",
+      "lastCommit": {
+        "projectName": "hyphennn",
+        "repo": "fxceless/victory-fork",
+        "sha": "368967f",
+        "message": "The run-403 build with the water fixed: VIctory-NVIDIA 959dcaf, ray tracing on by default, the water's own light on",
+        "author": "fxceless",
+        "date": "2026-11-28T13:25:44Z",
+        "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f"
+      }
+    },
+    "uiliannn/VItoriaBr": {
+      "httpStatus": 200,
+      "stars": 248,
+      "forks": 56,
+      "pushedAt": "2026-11-27T10:40:21Z",
+      "lastCommit": {
+        "projectName": "Uilian",
+        "repo": "uiliannn/VItoriaBr",
+        "sha": "15779f8",
+        "message": "victory-gpu: treat None adapter as software in is_software_adapter",
+        "author": "uiliannn",
+        "date": "2026-11-27T10:40:16Z",
+        "url": "https://github.com/uiliannn/VItoriaBr/commit/15779f8197fe846b0cdf4509c15a8ef00433e216"
+      }
+    },
+    "Marvisak/VIctory": {
+      "httpStatus": 200,
+      "stars": 14110,
+      "forks": 2501,
+      "pushedAt": "2026-11-25T23:27:48Z",
+      "lastCommit": {
+        "projectName": "VIctory (Ana Depo)",
+        "repo": "Marvisak/VIctory",
+        "sha": "63bcca4",
+        "message": "update readme",
+        "author": "Marvis",
+        "date": "2026-11-25T23:27:42Z",
+        "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0"
+      }
+    },
+    "xcl-dev/xcl": {
+      "httpStatus": 200,
+      "stars": 8793,
+      "forks": 1226,
+      "pushedAt": "2026-11-28T16:59:49Z",
+      "lastCommit": {
+        "projectName": "XCL",
+        "repo": "xcl-dev/xcl",
+        "sha": "10d2729",
+        "message": "Merge pull request #3182 from bmjask/shaders/history-backed-compute",
+        "author": "ivall",
+        "date": "2026-11-28T16:59:48Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/10d272970f25b02b72ebe3c883d02d74d4d4763b"
+      }
+    }
+  },
   "commits": [
     {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
-      "sha": "28-kas",
-      "message": "DLSS yükseltme, 2x–6x Frame Generation (F1 menüsü) ve GPU bellek karşılaştırma optimizasyonu (20 FPS FG kapalı)",
+      "sha": "32ecacf",
+      "message": "Tests: the wave64 tests of #35 and #52 kept whole beside #43's",
       "author": "trustno1-coder",
-      "date": "2026-11-28T15:00:00Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA"
+      "date": "2026-11-28T18:56:40Z",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/32ecacfae73f40e13b2045e125c8bc4b9159419d"
+    },
+    {
+      "projectName": "XCL",
+      "repo": "xcl-dev/xcl",
+      "sha": "10d2729",
+      "message": "Merge pull request #3182 from bmjask/shaders/history-backed-compute",
+      "author": "ivall",
+      "date": "2026-11-28T16:59:48Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/10d272970f25b02b72ebe3c883d02d74d4d4763b"
+    },
+    {
+      "projectName": "hyphennn",
+      "repo": "fxceless/victory-fork",
+      "sha": "368967f",
+      "message": "The run-403 build with the water fixed: VIctory-NVIDIA 959dcaf, ray tracing on by default, the water's own light on",
+      "author": "fxceless",
+      "date": "2026-11-28T13:25:44Z",
+      "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f"
     },
     {
       "projectName": "DexNom",
       "repo": "DexNom/VIctory",
-      "sha": "25-kas",
-      "message": "AMD Radeon RX 7900 XTX için ışın izlemeli (Ray Tracing) aydınlatma ve shader/doku akışı düzeltmeleri",
+      "sha": "4ad8692",
+      "message": "Revise README header and project description",
       "author": "DexNom",
-      "date": "2026-11-25T18:00:00Z",
-      "url": "https://github.com/DexNom/VIctory"
+      "date": "2026-11-27T19:44:12Z",
+      "url": "https://github.com/DexNom/VIctory/commit/4ad869278a348826516e9c3255ff3fd5a947c7c7"
+    },
+    {
+      "projectName": "Uilian",
+      "repo": "uiliannn/VItoriaBr",
+      "sha": "15779f8",
+      "message": "victory-gpu: treat None adapter as software in is_software_adapter",
+      "author": "uiliannn",
+      "date": "2026-11-27T10:40:16Z",
+      "url": "https://github.com/uiliannn/VItoriaBr/commit/15779f8197fe846b0cdf4509c15a8ef00433e216"
+    },
+    {
+      "projectName": "Kelvaroq",
+      "repo": "stellarr-studio/kelvaroq",
+      "sha": "92606ea",
+      "message": "README: correct the open-world figures (the 35 ms frames were loading screens); keep the measured 22 ms GPU floor, 30 fps loading screens and bookkeeping results",
+      "author": "Stellarr Studio",
+      "date": "2026-11-27T09:40:54Z",
+      "url": "https://github.com/stellarr-studio/kelvaroq/commit/92606ea7f5da5bab74e4eee7f3045b060c7020a8"
+    },
+    {
+      "projectName": "VIctory (Ana Depo)",
+      "repo": "Marvisak/VIctory",
+      "sha": "63bcca4",
+      "message": "update readme",
+      "author": "Marvis",
+      "date": "2026-11-25T23:27:42Z",
+      "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0"
     }
   ]
 }
