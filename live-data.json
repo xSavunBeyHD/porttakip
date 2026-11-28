@@ -1,0 +1,24 @@
+{
+  "updatedAt": "2026-11-28T19:00:00Z",
+  "repos": {},
+  "commits": [
+    {
+      "projectName": "VIctory-NVIDIA",
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "sha": "28-kas",
+      "message": "DLSS yükseltme, 2x–6x Frame Generation (F1 menüsü) ve GPU bellek karşılaştırma optimizasyonu (20 FPS FG kapalı)",
+      "author": "trustno1-coder",
+      "date": "2026-11-28T15:00:00Z",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA"
+    },
+    {
+      "projectName": "DexNom",
+      "repo": "DexNom/VIctory",
+      "sha": "25-kas",
+      "message": "AMD Radeon RX 7900 XTX için ışın izlemeli (Ray Tracing) aydınlatma ve shader/doku akışı düzeltmeleri",
+      "author": "DexNom",
+      "date": "2026-11-25T18:00:00Z",
+      "url": "https://github.com/DexNom/VIctory"
+    }
+  ]
+}
