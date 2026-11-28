@@ -1,0 +1,63 @@
+name: Canli GitHub Verilerini Guncelle
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Depolari tara ve live-data.json olustur
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const repos = [
+            { name: "VIctory-NVIDIA", repo: "trustno1-coder/VIctory-NVIDIA" },
+            { name: "DexNom", repo: "DexNom/VIctory" },
+            { name: "Kelvaroq", repo: "stellarr-studio/kelvaroq" },
+            { name: "hyphennn", repo: "fxceless/victory-fork" },
+            { name: "Uilian", repo: "uiliannn/VItoriaBr" },
+            { name: "VIctory (Ana Depo)", repo: "Marvisak/VIctory" },
+            { name: "XCL", repo: "xcl-dev/xcl" }
+          ];
+          (async () => {
+            const out = { updatedAt: new Date().toISOString(), repos: {}, commits: [] };
+            const h = { Accept: "application/vnd.github+json", Authorization: "Bearer " + process.env.GH_TOKEN };
+            for (const item of repos) {
+              const r = await fetch("https://api.github.com/repos/" + item.repo, { headers: h });
+              if (r.status === 404) { out.repos[item.repo] = { httpStatus: 404 }; continue; }
+              if (!r.ok) continue;
+              const j = await r.json();
+              let lastCommit = null;
+              const cr = await fetch("https://api.github.com/repos/" + item.repo + "/commits?per_page=1", { headers: h });
+              if (cr.ok) {
+                const cj = await cr.json();
+                if (cj[0]) {
+                  lastCommit = {
+                    projectName: item.name, repo: item.repo,
+                    sha: cj[0].sha.slice(0,7),
+                    message: cj[0].commit.message.split("\n")[0],
+                    author: cj[0].commit.author.name,
+                    date: cj[0].commit.author.date,
+                    url: cj[0].html_url
+                  };
+                  out.commits.push(lastCommit);
+                }
+              }
+              out.repos[item.repo] = { httpStatus: 200, stars: j.stargazers_count, forks: j.forks_count, pushedAt: j.pushed_at, lastCommit };
+            }
+            out.commits.sort((a,b) => new Date(b.date) - new Date(a.date));
+            fs.writeFileSync("live-data.json", JSON.stringify(out, null, 2));
+          })();'
+      - name: Degisiklikleri kaydet
+        run: |
+          git config user.name "porttakip-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add live-data.json
+          git diff --staged --quiet || git commit -m "Canli GitHub verileri guncellendi"
+          git push
