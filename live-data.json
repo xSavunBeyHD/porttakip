@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-11-28T19:14:24.630Z",
+  "updatedAt": "2026-11-29T00:42:00.947Z",
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 6333,
-      "forks": 2115,
-      "pushedAt": "2026-11-28T19:01:26Z",
+      "stars": 6938,
+      "forks": 2265,
+      "pushedAt": "2026-11-29T00:24:46Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
         "repo": "trustno1-coder/VIctory-NVIDIA",
-        "sha": "32ecacf",
-        "message": "Tests: the wave64 tests of #35 and #52 kept whole beside #43's",
+        "sha": "f9dfb76",
+        "message": "Save import restarts the game at once, also without the launcher's line",
         "author": "trustno1-coder",
-        "date": "2026-11-28T18:56:40Z",
-        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/32ecacfae73f40e13b2045e125c8bc4b9159419d"
+        "date": "2026-11-29T00:17:37Z",
+        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/f9dfb76f284a59738c62b9b1a98461c2eeabeeaa"
       }
     },
     "DexNom/VIctory": {
       "httpStatus": 200,
-      "stars": 1565,
-      "forks": 219,
+      "stars": 1577,
+      "forks": 223,
       "pushedAt": "2026-11-27T19:44:12Z",
       "lastCommit": {
         "projectName": "DexNom",
@@ -33,23 +33,23 @@
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 558,
-      "forks": 131,
-      "pushedAt": "2026-11-27T09:40:56Z",
+      "stars": 583,
+      "forks": 133,
+      "pushedAt": "2026-11-28T20:44:14Z",
       "lastCommit": {
         "projectName": "Kelvaroq",
         "repo": "stellarr-studio/kelvaroq",
-        "sha": "92606ea",
-        "message": "README: correct the open-world figures (the 35 ms frames were loading screens); keep the measured 22 ms GPU floor, 30 fps loading screens and bookkeeping results",
-        "author": "Stellarr Studio",
-        "date": "2026-11-27T09:40:54Z",
-        "url": "https://github.com/stellarr-studio/kelvaroq/commit/92606ea7f5da5bab74e4eee7f3045b060c7020a8"
+        "sha": "71aac6f",
+        "message": "Merge pull request #39 from stellarr-studio/readme-fluxer",
+        "author": "Fabien MARIE",
+        "date": "2026-11-28T20:44:14Z",
+        "url": "https://github.com/stellarr-studio/kelvaroq/commit/71aac6f7621dd1903cb5bb68afbfb2079214ec9a"
       }
     },
     "fxceless/victory-fork": {
       "httpStatus": 200,
-      "stars": 3380,
-      "forks": 1014,
+      "stars": 3384,
+      "forks": 1012,
       "pushedAt": "2026-11-28T13:25:51Z",
       "lastCommit": {
         "projectName": "hyphennn",
@@ -63,8 +63,8 @@
     },
     "uiliannn/VItoriaBr": {
       "httpStatus": 200,
-      "stars": 248,
-      "forks": 56,
+      "stars": 249,
+      "forks": 57,
       "pushedAt": "2026-11-27T10:40:21Z",
       "lastCommit": {
         "projectName": "Uilian",
@@ -78,8 +78,8 @@
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14110,
-      "forks": 2501,
+      "stars": 14173,
+      "forks": 2524,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -93,38 +93,47 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8793,
-      "forks": 1226,
-      "pushedAt": "2026-11-28T16:59:49Z",
+      "stars": 8809,
+      "forks": 1228,
+      "pushedAt": "2026-11-29T00:39:01Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "10d2729",
-        "message": "Merge pull request #3182 from bmjask/shaders/history-backed-compute",
-        "author": "ivall",
-        "date": "2026-11-28T16:59:48Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/10d272970f25b02b72ebe3c883d02d74d4d4763b"
+        "sha": "fa20459",
+        "message": "Scripts: drop lagging status:success search filter so new green PRs appear immediately",
+        "author": "raylitebull",
+        "date": "2026-11-29T00:18:02Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/fa204595a488c60c6c5f905244f0172072c9c2a9"
       }
     }
   },
   "commits": [
     {
-      "projectName": "VIctory-NVIDIA",
-      "repo": "trustno1-coder/VIctory-NVIDIA",
-      "sha": "32ecacf",
-      "message": "Tests: the wave64 tests of #35 and #52 kept whole beside #43's",
-      "author": "trustno1-coder",
-      "date": "2026-11-28T18:56:40Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/32ecacfae73f40e13b2045e125c8bc4b9159419d"
-    },
-    {
       "projectName": "XCL",
       "repo": "xcl-dev/xcl",
-      "sha": "10d2729",
-      "message": "Merge pull request #3182 from bmjask/shaders/history-backed-compute",
-      "author": "ivall",
-      "date": "2026-11-28T16:59:48Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/10d272970f25b02b72ebe3c883d02d74d4d4763b"
+      "sha": "fa20459",
+      "message": "Scripts: drop lagging status:success search filter so new green PRs appear immediately",
+      "author": "raylitebull",
+      "date": "2026-11-29T00:18:02Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/fa204595a488c60c6c5f905244f0172072c9c2a9"
+    },
+    {
+      "projectName": "VIctory-NVIDIA",
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "sha": "f9dfb76",
+      "message": "Save import restarts the game at once, also without the launcher's line",
+      "author": "trustno1-coder",
+      "date": "2026-11-29T00:17:37Z",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/f9dfb76f284a59738c62b9b1a98461c2eeabeeaa"
+    },
+    {
+      "projectName": "Kelvaroq",
+      "repo": "stellarr-studio/kelvaroq",
+      "sha": "71aac6f",
+      "message": "Merge pull request #39 from stellarr-studio/readme-fluxer",
+      "author": "Fabien MARIE",
+      "date": "2026-11-28T20:44:14Z",
+      "url": "https://github.com/stellarr-studio/kelvaroq/commit/71aac6f7621dd1903cb5bb68afbfb2079214ec9a"
     },
     {
       "projectName": "hyphennn",
@@ -152,15 +161,6 @@
       "author": "uiliannn",
       "date": "2026-11-27T10:40:16Z",
       "url": "https://github.com/uiliannn/VItoriaBr/commit/15779f8197fe846b0cdf4509c15a8ef00433e216"
-    },
-    {
-      "projectName": "Kelvaroq",
-      "repo": "stellarr-studio/kelvaroq",
-      "sha": "92606ea",
-      "message": "README: correct the open-world figures (the 35 ms frames were loading screens); keep the measured 22 ms GPU floor, 30 fps loading screens and bookkeeping results",
-      "author": "Stellarr Studio",
-      "date": "2026-11-27T09:40:54Z",
-      "url": "https://github.com/stellarr-studio/kelvaroq/commit/92606ea7f5da5bab74e4eee7f3045b060c7020a8"
     },
     {
       "projectName": "VIctory (Ana Depo)",
