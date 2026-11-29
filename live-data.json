@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-11-29T16:52:37.078Z",
+  "updatedAt": "2026-11-29T22:58:32.386Z",
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 8595,
-      "forks": 2719,
-      "pushedAt": "2026-11-29T16:17:55Z",
+      "stars": 9257,
+      "forks": 2880,
+      "pushedAt": "2026-11-29T22:54:50Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
         "repo": "trustno1-coder/VIctory-NVIDIA",
-        "sha": "55d0691",
-        "message": "Spam: remove posts that link downloads (file hosts, programs, other repositories' releases, attached fix archives)",
+        "sha": "41adb55",
+        "message": "Diagnostics build compiles again: the windows-cut line's MB helper, and timing() shadowed in submit",
         "author": "trustno1-coder",
-        "date": "2026-11-29T16:17:53Z",
-        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/55d069141eb85f83838b26b470d2ccd52a81ae9f"
+        "date": "2026-11-29T22:51:20Z",
+        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/41adb55167fa778fcaa5dc36fa18a1fa8dacd657"
       }
     },
     "DexNom/VIctory": {
       "httpStatus": 200,
-      "stars": 1629,
-      "forks": 236,
+      "stars": 1659,
+      "forks": 240,
       "pushedAt": "2026-11-27T19:44:12Z",
       "lastCommit": {
         "projectName": "DexNom",
@@ -33,7 +33,7 @@
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 613,
+      "stars": 640,
       "forks": 140,
       "pushedAt": "2026-11-29T01:52:25Z",
       "lastCommit": {
@@ -49,7 +49,7 @@
     "fxceless/victory-fork": {
       "httpStatus": 200,
       "stars": 3401,
-      "forks": 1017,
+      "forks": 1013,
       "pushedAt": "2026-11-28T13:25:51Z",
       "lastCommit": {
         "projectName": "hyphennn",
@@ -63,8 +63,8 @@
     },
     "uiliannn/VItoriaBr": {
       "httpStatus": 200,
-      "stars": 250,
-      "forks": 60,
+      "stars": 253,
+      "forks": 61,
       "pushedAt": "2026-11-27T10:40:21Z",
       "lastCommit": {
         "projectName": "Uilian",
@@ -78,8 +78,8 @@
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14314,
-      "forks": 2589,
+      "stars": 14381,
+      "forks": 2626,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -93,17 +93,17 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8847,
-      "forks": 1238,
-      "pushedAt": "2026-11-29T16:48:27Z",
+      "stars": 8870,
+      "forks": 1245,
+      "pushedAt": "2026-11-29T22:58:28Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "0fe06eb",
-        "message": "Merge pull request #3308 from grahamster2/pr/warm-key-knobs",
-        "author": "Ray",
-        "date": "2026-11-29T16:24:19Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/0fe06eb0f05459007ebfffc67bb9983acb3a832d"
+        "sha": "53e85fb",
+        "message": "Merge pull request #1878 from philip-roy-jones/recompiler-dxbc-digest-rounds-1269",
+        "author": "Prime1997",
+        "date": "2026-11-29T22:58:27Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/53e85fb124eae624641e9884517e4f3c4a7d8794"
       }
     }
   },
@@ -111,20 +111,20 @@
     {
       "projectName": "XCL",
       "repo": "xcl-dev/xcl",
-      "sha": "0fe06eb",
-      "message": "Merge pull request #3308 from grahamster2/pr/warm-key-knobs",
-      "author": "Ray",
-      "date": "2026-11-29T16:24:19Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/0fe06eb0f05459007ebfffc67bb9983acb3a832d"
+      "sha": "53e85fb",
+      "message": "Merge pull request #1878 from philip-roy-jones/recompiler-dxbc-digest-rounds-1269",
+      "author": "Prime1997",
+      "date": "2026-11-29T22:58:27Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/53e85fb124eae624641e9884517e4f3c4a7d8794"
     },
     {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
-      "sha": "55d0691",
-      "message": "Spam: remove posts that link downloads (file hosts, programs, other repositories' releases, attached fix archives)",
+      "sha": "41adb55",
+      "message": "Diagnostics build compiles again: the windows-cut line's MB helper, and timing() shadowed in submit",
       "author": "trustno1-coder",
-      "date": "2026-11-29T16:17:53Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/55d069141eb85f83838b26b470d2ccd52a81ae9f"
+      "date": "2026-11-29T22:51:20Z",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/41adb55167fa778fcaa5dc36fa18a1fa8dacd657"
     },
     {
       "projectName": "Kelvaroq",
