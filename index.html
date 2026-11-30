@@ -1606,6 +1606,7 @@
       replyTo: null,
       lastChatSentAt: 0,
       lastSeenChatCount: 0,
+      lastChatSignature: "",
       presenceTimerId: null,
       chatTimerId: null,
       timerId: null,
@@ -2249,8 +2250,11 @@
       `).join("");
     }
 
-    function renderChat() {
+    function renderChat(forceScroll = false) {
       const container = document.getElementById("chatMessagesContainer");
+      const prevScrollTop = container.scrollTop;
+      const isInitial = container.childElementCount === 0;
+      const isNearBottom = isInitial || (container.scrollHeight - container.scrollTop - container.clientHeight) < 65;
       document.getElementById("chatMsgCount").textContent = String(state.chatMessages.length);
       container.innerHTML = state.chatMessages.map(m => {
         const rank = m.system
@@ -2267,7 +2271,7 @@
           ? "border-amber-400/50 bg-gradient-to-r from-amber-500/10 via-slate-900/95 to-rose-500/10 shadow-sm shadow-amber-500/10"
           : "border-slate-800/90 bg-slate-900/90 hover:border-amber-500/30";
         return `
-          <div class="animate-enter flex gap-2.5 rounded-xl border ${cardStyle} p-2.5 text-xs transition">
+          <div class="flex gap-2.5 rounded-xl border ${cardStyle} p-2.5 text-xs transition">
             <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${avGrad} text-[11px] font-black text-slate-950 shadow">
               ${m.system ? "⚡" : initial}
             </div>
@@ -2310,7 +2314,11 @@
           showToast("Mesaj silindi.");
         });
       });
-      container.scrollTop = container.scrollHeight;
+      if (forceScroll || isNearBottom) {
+        container.scrollTop = container.scrollHeight;
+      } else {
+        container.scrollTop = prevScrollTop;
+      }
       updateAccountUI();
       renderTopChatters();
     }
@@ -2389,12 +2397,15 @@
         const list = Object.keys(data).map(k => ({ ...data[k], id: k }));
         list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
         if (list.length > 0) {
+          const sig = list.map(m => m.id + ":" + (m.ts || "")).join("|");
+          if (sig === state.lastChatSignature) return;
           if (state.lastSeenChatCount > 0 && list.length > state.lastSeenChatCount) {
             playChatChime();
           }
+          state.lastChatSignature = sig;
           state.lastSeenChatCount = list.length;
           state.chatMessages = list;
-          renderChat();
+          renderChat(false);
         }
       } catch (e) {}
     }
@@ -2434,7 +2445,9 @@
             body: JSON.stringify(msg)
           });
           if (res.ok) {
+            state.lastChatSignature = "";
             await fetchFirebaseChat();
+            renderChat(true);
             return;
           }
         } catch (e) {}
