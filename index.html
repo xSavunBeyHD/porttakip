@@ -396,21 +396,17 @@
               <span id="pinnedTopicText">Sence GTA 6 PC portunda 60 FPS'i ilk hangi proje yakalar? Ekran kartını yaz!</span>
             </div>
 
-            <!-- Hesap Giriş / Kayıt Alanı -->
+            <!-- Hızlı İsim Belirleme (Şifresiz, Kalıcı) -->
             <div id="chatAuthBox" class="mb-2.5 rounded-xl border border-pink-500/30 bg-slate-950/90 p-2.5">
-              <form id="chatRegisterForm" class="space-y-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-pink-200">Sohbete Katıl (Hesap Oluştur / Giriş)</span>
-                  <span class="text-[10px] text-slate-400">Konuştukça rütbe atla!</span>
-                </div>
-                <div class="grid grid-cols-5 gap-2">
-                  <label for="authUserInput" class="sr-only">Kullanıcı Adı</label>
-                  <input id="authUserInput" type="text" maxlength="18" required placeholder="Kullanıcı adın..." class="col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
-                  <label for="authPinInput" class="sr-only">4 Haneli PIN</label>
-                  <input id="authPinInput" type="password" maxlength="12" required placeholder="Şifre / PIN" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
-                </div>
-                <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 py-1.5 text-xs font-bold text-white hover:brightness-110">Kaydol / Giriş Yap</button>
-              </form>
+              <div class="mb-1.5 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-pink-200">İsmini Yaz, Sohbete Katıl</span>
+                <span class="text-[10px] text-slate-400">Konuştukça rütbe atla!</span>
+              </div>
+              <div class="flex gap-2">
+                <label for="authUserInput" class="sr-only">Kullanıcı Adı</label>
+                <input id="authUserInput" type="text" maxlength="18" placeholder="İsmini yaz (ör. Ahmet)..." class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
+                <button id="saveSimpleNameBtn" type="button" class="rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 px-3.5 py-1.5 text-xs font-bold text-white hover:brightness-110">Kaydet</button>
+              </div>
             </div>
 
             <!-- Giriş Yapılmış Kullanıcı Kartı & Rütbe İlerlemesi -->
@@ -420,7 +416,7 @@
                   <strong id="loggedUserName" class="truncate text-white"></strong>
                   <span id="loggedUserRankBadge" class="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"></span>
                 </div>
-                <button id="logoutUserBtn" type="button" class="text-[10px] text-slate-400 hover:text-rose-300">Çıkış</button>
+                <button id="logoutUserBtn" type="button" class="text-[10px] text-slate-400 hover:text-rose-300">Değiştir</button>
               </div>
               <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
                 <span id="loggedUserProgressText">0 mesaj · Sonraki rütbe: Çaylak (5)</span>
@@ -456,7 +452,7 @@
 
             <form id="chatForm" class="flex gap-2">
               <label for="chatMessageInput" class="sr-only">Mesaj yaz</label>
-              <input id="chatMessageInput" type="text" maxlength="220" placeholder="Mesaj yazmak için önce yukarıdan kaydol..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
+              <input id="chatMessageInput" type="text" maxlength="220" placeholder="Mesaj yazmak için yukarıya ismini yaz..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
               <button type="submit" class="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 transition hover:brightness-110 active:scale-95">
                 <i data-lucide="send" class="h-3.5 w-3.5"></i>
                 <span>Gönder</span>
@@ -2087,7 +2083,7 @@
       } else {
         authBox.classList.remove("hidden");
         userBar.classList.add("hidden");
-        msgInput.placeholder = "Mesaj yazmak için önce yukarıdan kaydol...";
+        msgInput.placeholder = "Mesaj yazmak için yukarıya ismini yaz...";
       }
     }
 
@@ -3205,47 +3201,60 @@
         });
       });
 
-      // Hesap Kayıt / Giriş
-      document.getElementById("chatRegisterForm").addEventListener("submit", async e => {
-        e.preventDefault();
-        const username = document.getElementById("authUserInput").value.trim().replace(/[^a-zA-Z0-9_çğıöşüÇĞİÖŞÜ.-]/g, "");
-        const pin = document.getElementById("authPinInput").value.trim();
-        if (username.length < 2 || pin.length < 2) {
-          showToast("Kullanıcı adı ve şifre en az 2 karakter olmalı.");
+      // Hızlı İsim Kaydetme (Şifresiz & Kalıcı)
+      async function saveSimpleUsername() {
+        const raw = document.getElementById("authUserInput").value.trim();
+        const username = raw.replace(/[^a-zA-Z0-9_çğıöşüÇĞİÖŞÜ .-]/g, "").trim();
+        if (username.length < 2) {
+          showToast("Lütfen en az 2 harfli bir isim yaz.");
+          document.getElementById("authUserInput").focus();
           return;
         }
         const key = username.toLowerCase();
+        const existingLocal = state.usersDirectory[key];
+        const userObj = {
+          username,
+          msgCount: existingLocal?.msgCount || 0,
+          customRank: existingLocal?.customRank || (state.isAdmin ? "Admin" : "")
+        };
+        state.currentUser = userObj;
+        state.usersDirectory[key] = userObj;
+        try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(userObj)); } catch (err) {}
+        updateAccountUI();
+        renderChat();
+        showToast(`Hoş geldin, ${username}!`);
+        document.getElementById("chatMessageInput").focus();
+
         const base = getCleanFirebaseBase();
         if (base) {
           try {
             const res = await fetch(`${base}/users/${encodeURIComponent(key)}.json`);
             if (res.ok) {
-              const existing = await res.json();
-              if (existing && existing.pin && existing.pin !== pin) {
-                showToast("Bu kullanıcı adı alınmış veya şifre hatalı!");
-                return;
+              const fbUser = await res.json();
+              if (fbUser && typeof fbUser === "object") {
+                userObj.msgCount = Math.max(userObj.msgCount, fbUser.msgCount || 0);
+                if (fbUser.customRank) userObj.customRank = fbUser.customRank;
               }
-              const userObj = existing || { username, pin, msgCount: 0, customRank: state.isAdmin ? "Admin" : "" };
-              userObj.username = existing?.username || username;
-              userObj.pin = pin;
-              await fetch(`${base}/users/${encodeURIComponent(key)}.json`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(userObj)
-              });
-              state.usersDirectory[key] = userObj;
-              state.currentUser = userObj;
             }
+            await fetch(`${base}/users/${encodeURIComponent(key)}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(userObj)
+            });
+            state.usersDirectory[key] = userObj;
+            state.currentUser = userObj;
+            try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(userObj)); } catch (err) {}
+            updateAccountUI();
           } catch (err) {}
         }
-        if (!state.currentUser || state.currentUser.username.toLowerCase() !== key) {
-          state.currentUser = { username, pin, msgCount: 0, customRank: state.isAdmin ? "Admin" : "" };
-          state.usersDirectory[key] = state.currentUser;
+      }
+
+      document.getElementById("saveSimpleNameBtn").addEventListener("click", saveSimpleUsername);
+      document.getElementById("authUserInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          saveSimpleUsername();
         }
-        try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(state.currentUser)); } catch (err) {}
-        updateAccountUI();
-        renderChat();
-        showToast(`Hoş geldin, ${state.currentUser.username}!`);
       });
 
       document.getElementById("logoutUserBtn").addEventListener("click", () => {
@@ -3323,7 +3332,7 @@
       document.getElementById("chatForm").addEventListener("submit", e => {
         e.preventDefault();
         if (!state.currentUser) {
-          showToast("Mesaj yazmak için önce yukarıdan kullanıcı adı ve şifreyle kaydol!");
+          showToast("Mesaj yazmak için önce yukarıya ismini yazıp Kaydet butonuna bas!");
           document.getElementById("authUserInput").focus();
           return;
         }
