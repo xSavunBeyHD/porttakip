@@ -146,7 +146,7 @@
             <span class="text-base font-black tracking-tight text-white">PortTakip <span class="neon-text-gradient">VI</span></span>
             <span class="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
               <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-              CANLI
+              <span id="onlineUsersBadge">1 kişi aktif</span>
             </span>
           </div>
           <p class="hidden text-[11px] text-slate-400 sm:block">GTA VI PC Port Yarışı · Türkiye</p>
@@ -156,6 +156,7 @@
       <!-- Ana Site Gezinme Menüsü -->
       <nav class="hidden items-center gap-1 md:flex" aria-label="Ana menü">
         <button type="button" data-nav-tab="overview" class="nav-link-btn rounded-lg bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800">Liderlik Tablosu</button>
+        <button type="button" data-nav-tab="sysreq" class="nav-link-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Sistemim Oynatır mı?</button>
         <button type="button" data-nav-tab="charts" class="nav-link-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Grafik &amp; FPS</button>
         <button type="button" data-nav-tab="commits" class="nav-link-btn rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">GitHub Akışı</button>
         <a href="#faqSection" class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">SSS</a>
@@ -182,6 +183,7 @@
     <!-- Kayan Son Dakika Şeridi -->
     <div class="ticker-wrapper overflow-hidden border-t border-slate-800/80 bg-slate-950/90 py-1.5 text-[11px]">
       <div class="ticker-track flex items-center gap-8 whitespace-nowrap text-slate-300">
+        <span class="inline-flex items-center gap-2"><span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-bold text-emerald-300">30 KAS</span> ScarlettPort RTX 3060'ta %71 FPS artışı ve FSR 3 Frame Gen ekledi; RTX 4060 Ti Bölüm 1'e ulaştı</span>
         <span class="inline-flex items-center gap-2"><span class="rounded bg-pink-500/20 px-1.5 py-0.5 font-bold text-pink-300">YENİ #1</span> VIctory-NVIDIA %90,0 ilerleme ve 20 FPS (FG kapalı) ile açık kaynak lideri oldu</span>
         <span class="inline-flex items-center gap-2"><span class="rounded bg-violet-500/20 px-1.5 py-0.5 font-bold text-violet-300">MULTIPLAYER</span> TeK çok oyunculu modu 25–30 FPS + yakınlık sesli sohbet ile doğrulandı</span>
         <span class="inline-flex items-center gap-2"><span class="rounded bg-rose-500/20 px-1.5 py-0.5 font-bold text-rose-300">KALDIRMA</span> Belobug (%91,3) ve AvatarManz depoları 27 Kasım'da GitHub ToS ile silindi</span>
@@ -293,6 +295,10 @@
           <i data-lucide="layout-dashboard" class="h-3.5 w-3.5"></i>
           <span>Yarış, Sohbet &amp; Akış</span>
         </button>
+        <button type="button" data-tab="sysreq" class="tab-btn inline-flex items-center gap-1.5 rounded-xl bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 ring-1 ring-slate-800 transition hover:text-white">
+          <i data-lucide="monitor-check" class="h-3.5 w-3.5 text-pink-400"></i>
+          <span>Sistemim Oynatır mı?</span>
+        </button>
         <button type="button" data-tab="charts" class="tab-btn inline-flex items-center gap-1.5 rounded-xl bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-300 ring-1 ring-slate-800 transition hover:text-white">
           <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
           <span>Grafik &amp; Sistem Rehberi</span>
@@ -377,7 +383,15 @@
                 <span class="pulse-dot h-2 w-2 rounded-full bg-emerald-400"></span>
                 <span id="chatHeaderTitle">Topluluk Sohbet Odası</span>
               </div>
-              <button id="clearChatBtn" type="button" class="text-[11px] text-slate-400 hover:text-rose-300">Temizle</button>
+              <div class="flex items-center gap-2">
+                <span id="chatOnlineCount" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">1 aktif</span>
+                <button id="toggleSoundBtn" type="button" class="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-white" title="Mesaj sesini aç/kapat">🔊</button>
+                <button id="clearChatBtn" type="button" class="text-[11px] text-slate-400 hover:text-rose-300">Temizle</button>
+              </div>
+            </div>
+            <div id="replyPreviewBar" class="mb-2 hidden items-center justify-between gap-2 rounded-lg border border-pink-500/40 bg-pink-500/10 px-2.5 py-1.5 text-[11px] text-pink-200">
+              <span id="replyPreviewText" class="truncate"></span>
+              <button id="cancelReplyBtn" type="button" class="text-pink-300 hover:text-white">✕</button>
             </div>
 
             <div class="mb-2.5 grid grid-cols-5 gap-2">
@@ -443,6 +457,125 @@
       </aside>
     </section>
 
+    <!-- SEKME 4: SİSTEMİM OYNATIR MI? (PC UYUMLULUK & FPS ANALİZİ) -->
+    <section id="tab-sysreq" class="hidden space-y-4">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Sol: Donanım Seçim Formu -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">Sistemim GTA VI PC Portunu Oynatır mı?</h2>
+              <p class="text-xs text-slate-400">Ekran kartı, işlemci, RAM ve ayarlarını seç; doğrulanmış testlere göre tahmini performansını gör.</p>
+            </div>
+            <i data-lucide="cpu" class="h-5 w-5 text-pink-400"></i>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+            <div>
+              <label for="sysGpuSelect" class="mb-1 block font-semibold text-slate-300">Ekran Kartı (GPU)</label>
+              <select id="sysGpuSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-pink-400 focus:outline-none">
+                <optgroup label="NVIDIA RTX 50 Serisi">
+                  <option value="rtx5090">NVIDIA GeForce RTX 5090 (32 GB)</option>
+                  <option value="rtx5080">NVIDIA GeForce RTX 5080 (16 GB)</option>
+                  <option value="rtx5070" selected>NVIDIA GeForce RTX 5070 (12 GB)</option>
+                </optgroup>
+                <optgroup label="NVIDIA RTX 40 Serisi">
+                  <option value="rtx4090">NVIDIA GeForce RTX 4090 (24 GB)</option>
+                  <option value="rtx4070">NVIDIA GeForce RTX 4070 / Super (12 GB)</option>
+                  <option value="rtx4060ti">NVIDIA GeForce RTX 4060 Ti (8–16 GB)</option>
+                  <option value="rtx4060">NVIDIA GeForce RTX 4060 (8 GB)</option>
+                </optgroup>
+                <optgroup label="NVIDIA RTX 30 / 20 / GTX">
+                  <option value="rtx3080">NVIDIA GeForce RTX 3080 (10–12 GB)</option>
+                  <option value="rtx3060">NVIDIA GeForce RTX 3060 (12 GB)</option>
+                  <option value="gtx1660">GTX 1660 / RTX 2060 (6 GB)</option>
+                </optgroup>
+                <optgroup label="AMD Radeon">
+                  <option value="rx9070xt">AMD Radeon RX 9070 XT (16 GB)</option>
+                  <option value="rx7900xtx">AMD Radeon RX 7900 XTX (24 GB)</option>
+                  <option value="rx7800xt">AMD Radeon RX 7800 XT (16 GB)</option>
+                  <option value="rx6700xt">AMD Radeon RX 6700 XT (12 GB)</option>
+                  <option value="rx6600">AMD Radeon RX 6600 (8 GB)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label for="sysVramSelect" class="mb-1 block font-semibold text-slate-300">Ekran Kartı VRAM</label>
+              <select id="sysVramSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-pink-400 focus:outline-none">
+                <option value="6">6 GB ve altı</option>
+                <option value="8">8 GB</option>
+                <option value="12" selected>12 GB</option>
+                <option value="16">16 GB</option>
+                <option value="24">24 GB+</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sysCpuSelect" class="mb-1 block font-semibold text-slate-300">İşlemci (CPU)</label>
+              <select id="sysCpuSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-pink-400 focus:outline-none">
+                <option value="high">Üst Düzey (Ryzen 7 9800X3D / 7800X3D / i9-14900K)</option>
+                <option value="midhigh" selected>Orta-Üst (i7-12700K / i5-13600K / Ryzen 7 7700X)</option>
+                <option value="mid">Orta Segment (Ryzen 5 5600 / i5-12400F)</option>
+                <option value="low">Eski / Giriş Seviyesi (4–6 çekirdek eski nesil)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sysRamSelect" class="mb-1 block font-semibold text-slate-300">Sistem RAM</label>
+              <select id="sysRamSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-pink-400 focus:outline-none">
+                <option value="8">8 GB</option>
+                <option value="16">16 GB</option>
+                <option value="32" selected>32 GB</option>
+                <option value="64">64 GB+</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sysStorageSelect" class="mb-1 block font-semibold text-slate-300">Depolama</label>
+              <select id="sysStorageSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-pink-400 focus:outline-none">
+                <option value="nvme" selected>NVMe M.2 SSD</option>
+                <option value="sata">SATA SSD</option>
+                <option value="hdd">Mekanik HDD</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sysResSelect" class="mb-1 block font-semibold text-slate-300">Hedef Çözünürlük</label>
+              <select id="sysResSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-slate-100 focus:border-pink-400 focus:outline-none">
+                <option value="1080p" selected>1080p (Full HD)</option>
+                <option value="1440p">1440p (2K)</option>
+                <option value="4k">2160p (4K)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3 text-xs">
+            <label class="inline-flex cursor-pointer items-center gap-2 text-slate-200">
+              <input id="sysFgCheck" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-pink-500" />
+              <span><strong>DLSS / FSR 3 Frame Generation</strong> açık (destekleyen kartlarda)</span>
+            </label>
+            <button id="runSysCheckBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-cyan-500 px-4 py-2 font-bold text-white shadow-md shadow-pink-500/20 hover:brightness-110">
+              <i data-lucide="zap" class="h-3.5 w-3.5"></i>
+              <span>Sistemi Analiz Et</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sağ: Anlık Analiz Sonucu -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-5 flex flex-col justify-between space-y-4">
+          <div id="sysResultContainer" class="space-y-4"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+            <span class="text-[11px] text-slate-400">Yapay zekadan kişisel ayar önerisi al:</span>
+            <button id="askAiAboutSysBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3.5 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-500/25">
+              <i data-lucide="bot" class="h-3.5 w-3.5"></i>
+              <span>PortTakip AI'ya Sor</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SEKME 2: İLERLEME GRAFİĞİ & SİSTEM REHBERİ -->
     <section id="tab-charts" class="hidden space-y-4">
       <div class="glass-card rounded-2xl p-5">
@@ -462,6 +595,19 @@
         </div>
       </div>
 
+      <div class="glass-card rounded-2xl p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Bildirilen Ortalama FPS Karşılaştırması</h2>
+            <p class="text-xs text-slate-400">Doğrulanmış ve bildirilen kare hızları (Frame Generation kapalı değerler).</p>
+          </div>
+          <span class="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300">Hedef: 30 / 60 FPS</span>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="fpsChart"></canvas>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div class="glass-card rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2">
@@ -472,6 +618,8 @@
           <div class="mt-3 flex flex-wrap gap-2" id="gpuBenchBtns">
             <button type="button" data-gpu-bench="rtx5070" class="gpu-bench-btn rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300 ring-1 ring-emerald-500/40">RTX 5070</button>
             <button type="button" data-gpu-bench="rtx5090" class="gpu-bench-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 ring-1 ring-slate-700 hover:text-white">RTX 5090</button>
+            <button type="button" data-gpu-bench="rtx4060ti" class="gpu-bench-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 ring-1 ring-slate-700 hover:text-white">RTX 4060 Ti</button>
+            <button type="button" data-gpu-bench="rtx3060" class="gpu-bench-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 ring-1 ring-slate-700 hover:text-white">RTX 3060</button>
             <button type="button" data-gpu-bench="rx7900xtx" class="gpu-bench-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 ring-1 ring-slate-700 hover:text-white">RX 7900 XTX</button>
           </div>
           <div id="gpuBenchResult" class="mt-3 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs text-slate-300"></div>
@@ -538,7 +686,7 @@
           <span class="font-normal text-slate-400">Bağımsız topluluk haber &amp; açık kaynak takip sitesi</span>
         </div>
         <p class="text-[11px] text-slate-500">
-          Oyun dosyası veya telifli içerik barındırmaz. Son kontrol: <span id="lastSyncTime" class="text-slate-300">28 Kas 2026</span>
+          Oyun dosyası veya telifli içerik barındırmaz · Son kontrol: <span id="lastSyncTime" class="text-slate-300">30 Kas 2026</span> · Toplam ziyaret: <span id="totalVisitsBadge" class="font-semibold text-cyan-300">—</span>
         </p>
       </div>
 
@@ -624,6 +772,22 @@
             <label for="firebaseUrlInput" class="sr-only">Firebase Realtime Database URL</label>
             <input id="firebaseUrlInput" type="url" placeholder="https://proje-default-rtdb.europe-west1.firebasedatabase.app" class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-100 focus:border-pink-400 focus:outline-none" />
             <button id="saveFirebaseUrlBtn" type="button" class="rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 px-3 py-1.5 text-[11px] font-bold text-white hover:brightness-110">Bağla</button>
+          </div>
+        </div>
+
+        <!-- Güvenli Gemini AI Köprüsü (Cloudflare Worker) -->
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">PortTakip AI — Gemini Köprüsü (0 TL)</span>
+            <span id="aiModeBadge" class="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-cyan-300">Akıllı Yerel Mod</span>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            API anahtarın asla HTML içine yazılmaz! Anahtarını <a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Cloudflare Workers</a> gizli değişkenine koyup Worker adresini buraya yapıştır.
+          </p>
+          <div class="flex gap-2">
+            <label for="aiWorkerUrlInput" class="sr-only">Cloudflare Worker AI URL</label>
+            <input id="aiWorkerUrlInput" type="url" placeholder="https://porttakip-ai.kullanici.workers.dev" class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-100 focus:border-cyan-400 focus:outline-none" />
+            <button id="saveAiWorkerBtn" type="button" class="rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:brightness-110">Kaydet</button>
           </div>
         </div>
 
@@ -733,6 +897,43 @@
     </div>
   </div>
 
+  <!-- YÜZEN PORTTAKİP AI ASİSTAN BUTONU & PANELİ -->
+  <button id="openAiWidgetBtn" type="button" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-pink-500 px-4 py-3 text-xs font-black text-slate-950 shadow-2xl shadow-cyan-500/30 transition hover:scale-105 active:scale-95">
+    <i data-lucide="bot" class="h-4 w-4"></i>
+    <span>PortTakip AI</span>
+  </button>
+
+  <div id="aiDrawer" class="fixed bottom-20 right-4 z-50 hidden w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-cyan-500/40 bg-[#080c18]/98 shadow-2xl backdrop-blur-xl animate-modal">
+    <div class="flex items-center justify-between border-b border-slate-800 bg-gradient-to-r from-cyan-500/15 to-pink-500/15 px-4 py-3">
+      <div class="flex items-center gap-2">
+        <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-pink-500 text-slate-950">
+          <i data-lucide="sparkles" class="h-4 w-4"></i>
+        </div>
+        <div>
+          <div class="text-xs font-extrabold text-white">PortTakip AI Asistan</div>
+          <div id="aiDrawerSubtitle" class="text-[10px] text-cyan-300">GTA VI PC Port &amp; Sistem Uzmanı</div>
+        </div>
+      </div>
+      <button id="closeAiDrawerBtn" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="AI penceresini kapat">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <div id="aiMessagesBox" class="scrollbar-thin h-72 space-y-2.5 overflow-y-auto p-3.5 text-xs"></div>
+
+    <div class="flex flex-wrap gap-1.5 border-t border-slate-800/80 px-3 py-2">
+      <button type="button" data-ai-prompt="Şu an en iyi GTA 6 PC portu hangisi?" class="ai-quick-btn rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] text-slate-300 hover:border-cyan-400 hover:text-white">En iyi port?</button>
+      <button type="button" data-ai-prompt="RTX 3060 ile GTA 6 portu çalışır mı?" class="ai-quick-btn rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] text-slate-300 hover:border-cyan-400 hover:text-white">RTX 3060?</button>
+      <button type="button" data-ai-prompt="İndirmek güvenli mi?" class="ai-quick-btn rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] text-slate-300 hover:border-cyan-400 hover:text-white">Güvenli mi?</button>
+    </div>
+
+    <form id="aiForm" class="flex gap-2 border-t border-slate-800 p-3">
+      <label for="aiInput" class="sr-only">AI asistanına sor</label>
+      <input id="aiInput" type="text" maxlength="300" placeholder="Sistemini veya portları sor..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+      <button id="aiSendBtn" type="submit" class="rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:brightness-110">Sor</button>
+    </form>
+  </div>
+
   <!-- Toast Bildirimi -->
   <div id="toast" class="pointer-events-none fixed bottom-4 right-4 z-50 hidden rounded-xl border border-cyan-400/50 bg-slate-950/95 px-4 py-2.5 text-xs font-semibold text-cyan-200 shadow-2xl"></div>
 
@@ -742,6 +943,8 @@
     // Database URL'ni buraya yapıştır (ör. "https://proje-default-rtdb.firebaseio.com")
     // =========================================================================
     const DEFAULT_FIREBASE_DB_URL = "https://realtime-database-90031-default-rtdb.europe-west1.firebasedatabase.app";
+    // Güvenli Gemini AI için Cloudflare Worker adresini buraya yapıştır (API anahtarı HTML'e yazılmaz!)
+    const DEFAULT_AI_WORKER_URL = "https://porttakip-ai.gamersmcpe55.workers.dev";
 
     const MILESTONES = [
       { id: 1, title: "Temel Altyapı", en: "Groundwork", reached: true },
@@ -816,6 +1019,38 @@
         hardware: "AMD Radeon RX 7900 XTX",
         summary: "AMD Radeon odaklı VIctory çatalı. Panoda ışın izlemeli (Ray Tracing) aydınlatmayı çalıştıran ilk AMD yapısı olarak doğrulandı; görevlerde nadiren çöküyor.",
         sourceUrl: "https://github.com/DexNom/VIctory",
+        live: { stars: null, forks: null, pushedAt: null, httpStatus: null, lastCommit: null }
+      },
+      {
+        id: "scarlettport",
+        name: "ScarlettPort",
+        repo: null,
+        progress: 72.5,
+        milestone: "Oynanabilir",
+        gpu: "NVIDIA",
+        status: "active",
+        verified: true,
+        fpsText: "17,4 FPS ort (27,2 tepe)",
+        fpsNumeric: 17.4,
+        hardware: "RTX 4060 Ti / RTX 3060, i7-12700K, 32 GB RAM",
+        summary: "29–30 Kasım güncellemesiyle RTX 3060'ta %65–71 FPS artışı ve AMD FSR 3 Frame Generation eklendi. RTX 4060 Ti testinde prolog geçilip Bölüm 1'e ulaşıldı.",
+        sourceUrl: "https://www.notebookcheck.net/Unofficial-GTA-6-PC-project-boosts-RTX-3060-FPS-by-up-to-71-and-adds-FSR-3.1462938.0.html",
+        live: { stars: null, forks: null, pushedAt: null, httpStatus: null, lastCommit: null }
+      },
+      {
+        id: "whiplash",
+        name: "Whiplash",
+        repo: null,
+        progress: 64.0,
+        milestone: "Oynanabilir",
+        gpu: "AMD & NVIDIA",
+        status: "active",
+        verified: false,
+        fpsText: "1440p → 4K hedefi",
+        fpsNumeric: 8,
+        hardware: "Orta-Üst Düzey PC",
+        summary: "Xbox Series X sürümüyle 1:1 görsel eşleşme (yerel 1440p'den 4K'ya yükseltme) hedefleyen topluluk uyumluluk projesi.",
+        sourceUrl: "https://portwatch-vi.xyz/",
         live: { stars: null, forks: null, pushedAt: null, httpStatus: null, lastCommit: null }
       },
       {
@@ -950,6 +1185,22 @@
 
     const BASE_FEED = [
       {
+        id: "ev-0a",
+        time: "30 Kas 2026",
+        category: "ranking",
+        title: "ScarlettPort RTX 3060'ta %71 FPS artışı ve FSR 3 ekledi",
+        detail: "Gereksiz ışın izleme geometri hazırlığı kaldırılarak %65–71 hız artışı sağlandı; 29 Kasım yamasıyla FSR 3 Frame Gen geldi ve RTX 4060 Ti'da Bölüm 1'e ulaşıldı (17,4 FPS ort).",
+        url: "https://www.notebookcheck.net/Unofficial-GTA-6-PC-project-boosts-RTX-3060-FPS-by-up-to-71-and-adds-FSR-3.1462938.0.html"
+      },
+      {
+        id: "ev-0b",
+        time: "28–29 Kas 2026",
+        category: "takedown",
+        title: "Uyarı: Sahte 209 GB 'GTA 6 PC Repack' paketleri dolaşımda",
+        detail: "Güvenlik kaynakları internette yayılan 209 GB'lık sahte Windows kurulum paketlerinin zararlı yazılım riski taşıdığı konusunda uyardı.",
+        url: "https://www.notebookcheck.net/Unofficial-209-GB-GTA-6-Windows-repack-reportedly-surfaces-just-one-week-after-console-launch.1462237.0.html"
+      },
+      {
         id: "ev-1",
         time: "28 Kas 2026",
         category: "ranking",
@@ -1047,6 +1298,18 @@
         fps: "CGBJ: 17–25 FPS · VIctory ana dal: 1,1–1,7 FPS",
         notes: "CGBJ geliştirici günlüklerinde açılış sokağında 54–58 ms kare süresi (~17–18 FPS), PortWatch raporlarında ~25 FPS ortalama bildirildi."
       },
+      rtx4060ti: {
+        title: "GeForce RTX 4060 Ti + i7-12700K + 32 GB RAM",
+        project: "ScarlettPort (27–30 Kas)",
+        fps: "17,4 FPS ortalama · 27,2 FPS tepe",
+        notes: "24 örneklemde ölçüldü; prolog tamamlanıp Bölüm 1 başlangıcına ulaşıldı. 4K çıkışta 1080p FidelityFX yükseltme sorunları giderildi."
+      },
+      rtx3060: {
+        title: "GeForce RTX 3060",
+        project: "ScarlettPort (29–30 Kas)",
+        fps: "%65–71 performans artışı + FSR 3 FG",
+        notes: "Ray tracing yapı oluşturucu kapalıyken yapılan gereksiz GPU hesaplamaları kaldırıldı; 29 Kasım güncellemesiyle AMD FSR 3 Frame Generation eklendi."
+      },
       rx7900xtx: {
         title: "AMD Radeon RX 7900 XTX",
         project: "DexNom Runtime (VIctory AMD)",
@@ -1070,6 +1333,7 @@
     const GH_TOKEN_KEY = "gta6_port_yarisi_gh_token_v1";
     const GH_CACHE_TTL_MS = 5 * 60 * 1000;
     const FIREBASE_URL_KEY = "gta6_port_yarisi_firebase_url_v1";
+    const AI_WORKER_KEY = "gta6_port_yarisi_ai_worker_v1";
 
     const DEFAULT_COMMITS = [
       {
@@ -1141,10 +1405,24 @@
       rateLimitResetText: null,
       ghToken: "",
       firebaseUrl: DEFAULT_FIREBASE_DB_URL,
+      aiWorkerUrl: DEFAULT_AI_WORKER_URL,
+      aiHistory: [
+        { role: "ai", text: "Selam! Ben PortTakip AI. Bana ekran kartını/RAM'ini yazıp tahmini FPS sorabilir ya da VIctory-NVIDIA, ScarlettPort, DexNom ve son gelişmeler hakkında soru sorabilirsin." }
+      ],
+      lastSysAnalysis: null,
+      sessionId: "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36),
+      onlineCount: 1,
+      totalVisits: null,
+      soundEnabled: true,
+      replyTo: null,
+      lastChatSentAt: 0,
+      lastSeenChatCount: 0,
+      presenceTimerId: null,
       chatTimerId: null,
       timerId: null,
       clockTimerId: null,
-      chartInstance: null
+      chartInstance: null,
+      fpsChartInstance: null
     };
 
     function loadPersistedData() {
@@ -1680,12 +1958,25 @@
                 <strong class="text-white">${escapeHtml(m.author)}</strong>
                 <span class="rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${badgeCls}">${escapeHtml(m.role)}</span>
               </div>
-              <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
+              <div class="flex items-center gap-2">
+                ${!m.system ? `<button type="button" data-reply-author="${escapeHtml(m.author)}" class="chat-reply-btn text-[10px] text-slate-400 hover:text-pink-300">Yanıtla</button>` : ""}
+                <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
+              </div>
             </div>
             <p class="mt-1 break-words text-[11px] leading-relaxed text-slate-200">${escapeHtml(m.text)}</p>
           </div>
         `;
       }).join("");
+      container.querySelectorAll(".chat-reply-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.replyTo = btn.getAttribute("data-reply-author");
+          const bar = document.getElementById("replyPreviewBar");
+          document.getElementById("replyPreviewText").textContent = `@${state.replyTo} kullanıcısına yanıt veriliyor`;
+          bar.classList.remove("hidden");
+          bar.classList.add("flex");
+          document.getElementById("chatMessageInput").focus();
+        });
+      });
       container.scrollTop = container.scrollHeight;
     }
 
@@ -1737,6 +2028,10 @@
         const list = Object.keys(data).map(k => ({ id: k, ...data[k] }));
         list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
         if (list.length > 0) {
+          if (state.lastSeenChatCount > 0 && list.length > state.lastSeenChatCount) {
+            playChatChime();
+          }
+          state.lastSeenChatCount = list.length;
           state.chatMessages = list;
           renderChat();
         }
@@ -1772,15 +2067,121 @@
       renderChat();
     }
 
+    function playChatChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.17);
+      } catch (e) {}
+    }
+
+    async function pingPresence() {
+      const base = getCleanFirebaseBase();
+      if (!base) return;
+      const now = Date.now();
+      try {
+        await fetch(`${base}/presence/${state.sessionId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ts: now })
+        });
+        const res = await fetch(`${base}/presence.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            let active = 0;
+            for (const k of Object.keys(data)) {
+              if (data[k] && (now - (data[k].ts || 0)) < 45000) {
+                active++;
+              } else if (data[k] && (now - (data[k].ts || 0)) > 120000) {
+                fetch(`${base}/presence/${k}.json`, { method: "DELETE" }).catch(() => {});
+              }
+            }
+            state.onlineCount = Math.max(1, active);
+            const hBadge = document.getElementById("onlineUsersBadge");
+            const cBadge = document.getElementById("chatOnlineCount");
+            if (hBadge) hBadge.textContent = `${state.onlineCount} kişi aktif`;
+            if (cBadge) cBadge.textContent = `${state.onlineCount} aktif`;
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function trackTotalVisit() {
+      const base = getCleanFirebaseBase();
+      if (!base) return;
+      try {
+        const res = await fetch(`${base}/stats/visits.json`);
+        let count = 0;
+        if (res.ok) {
+          const v = await res.json();
+          count = typeof v === "number" ? v : 0;
+        }
+        const visitFlagKey = "porttakip_visited_session_v1";
+        let alreadyCounted = false;
+        try { alreadyCounted = sessionStorage.getItem(visitFlagKey) === "1"; } catch (e) {}
+        if (!alreadyCounted) {
+          count += 1;
+          await fetch(`${base}/stats/visits.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(count)
+          });
+          try { sessionStorage.setItem(visitFlagKey, "1"); } catch (e) {}
+        }
+        state.totalVisits = count;
+        const el = document.getElementById("totalVisitsBadge");
+        if (el) el.textContent = count.toLocaleString("tr-TR");
+      } catch (e) {}
+    }
+
+    async function fetchFirebasePoll() {
+      const base = getCleanFirebaseBase();
+      if (!base) return;
+      try {
+        const res = await fetch(`${base}/poll.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            state.pollVotes = data;
+            renderPoll();
+          }
+        }
+      } catch (e) {}
+    }
+
     function startChatPolling() {
       if (state.chatTimerId) {
         clearInterval(state.chatTimerId);
         state.chatTimerId = null;
       }
       updateChatModeUI();
+      if (state.presenceTimerId) {
+        clearInterval(state.presenceTimerId);
+        state.presenceTimerId = null;
+      }
       if (getCleanFirebaseBase()) {
         fetchFirebaseChat();
+        fetchFirebasePoll();
+        pingPresence();
+        trackTotalVisit();
         state.chatTimerId = setInterval(fetchFirebaseChat, 3500);
+        state.presenceTimerId = setInterval(() => {
+          pingPresence();
+          fetchFirebasePoll();
+        }, 15000);
       }
     }
 
@@ -1806,10 +2207,18 @@
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-poll-id");
           if (state.userVote && state.pollVotes[state.userVote] > 0) state.pollVotes[state.userVote]--;
+          const prevVote = state.userVote;
           state.userVote = id;
           state.pollVotes[id] = (state.pollVotes[id] || 0) + 1;
           savePoll();
           renderPoll();
+          const base = getCleanFirebaseBase();
+          if (base) {
+            if (prevVote) {
+              fetch(`${base}/poll/${prevVote}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.pollVotes[prevVote]) }).catch(() => {});
+            }
+            fetch(`${base}/poll/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.pollVotes[id]) }).catch(() => {});
+          }
           showToast("Tahmin oyun kaydedildi!");
         });
       });
@@ -1972,6 +2381,40 @@
           }
         }
       });
+
+      const fpsCtx = document.getElementById("fpsChart");
+      if (fpsCtx) {
+        const fpsList = state.projects
+          .filter(p => (Number(p.fpsNumeric) || 0) > 0)
+          .sort((a, b) => b.fpsNumeric - a.fpsNumeric);
+        if (state.fpsChartInstance) state.fpsChartInstance.destroy();
+        state.fpsChartInstance = new Chart(fpsCtx, {
+          type: "bar",
+          data: {
+            labels: fpsList.map(p => p.name),
+            datasets: [{
+              label: "Bildirilen FPS",
+              data: fpsList.map(p => p.fpsNumeric),
+              backgroundColor: fpsList.map(p => p.gpu === "AMD" ? "rgba(244, 63, 94, 0.85)" : "rgba(34, 211, 238, 0.85)"),
+              borderRadius: 6,
+              maxBarThickness: 26
+            }]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (item) => ` ${item.raw} FPS` } }
+            },
+            scales: {
+              x: { min: 0, max: 35, grid: { color: "rgba(51, 65, 85, 0.4)" }, ticks: { color: "#94a3b8", callback: v => v + " FPS" } },
+              y: { grid: { display: false }, ticks: { color: "#e2e8f0", font: { size: 11 } } }
+            }
+          }
+        });
+      }
     }
 
     function openDetailModal(projectId) {
@@ -2259,7 +2702,7 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ["overview", "charts", "commits"].forEach(name => {
+      ["overview", "sysreq", "charts", "commits"].forEach(name => {
         document.getElementById("tab-" + name).classList.toggle("hidden", name !== tabName);
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -2295,6 +2738,165 @@
       const m = document.getElementById("adminModal");
       m.classList.remove("hidden");
       m.classList.add("flex");
+    }
+
+    const GPU_PROFILES = {
+      rtx5090:  { name: "RTX 5090", brand: "NVIDIA", baseFps: 25, vram: 32, fgMult: 2.2, port: "VIctory-NVIDIA / CGBJ" },
+      rtx5080:  { name: "RTX 5080", brand: "NVIDIA", baseFps: 22, vram: 16, fgMult: 2.1, port: "VIctory-NVIDIA" },
+      rtx5070:  { name: "RTX 5070", brand: "NVIDIA", baseFps: 20, vram: 12, fgMult: 2.0, port: "VIctory-NVIDIA" },
+      rtx4090:  { name: "RTX 4090", brand: "NVIDIA", baseFps: 23, vram: 24, fgMult: 1.8, port: "VIctory-NVIDIA" },
+      rtx4070:  { name: "RTX 4070", brand: "NVIDIA", baseFps: 18, vram: 12, fgMult: 1.7, port: "VIctory-NVIDIA / ScarlettPort" },
+      rtx4060ti:{ name: "RTX 4060 Ti", brand: "NVIDIA", baseFps: 17, vram: 12, fgMult: 1.7, port: "ScarlettPort / VIctory-NVIDIA" },
+      rtx4060:  { name: "RTX 4060", brand: "NVIDIA", baseFps: 14, vram: 8,  fgMult: 1.6, port: "ScarlettPort" },
+      rtx3080:  { name: "RTX 3080", brand: "NVIDIA", baseFps: 15, vram: 10, fgMult: 1.4, port: "ScarlettPort (FSR 3)" },
+      rtx3060:  { name: "RTX 3060", brand: "NVIDIA", baseFps: 12, vram: 12, fgMult: 1.4, port: "ScarlettPort (%71 optimizasyonlu)" },
+      gtx1660:  { name: "GTX 1660 / RTX 2060", brand: "NVIDIA", baseFps: 5, vram: 6, fgMult: 1.0, port: "Henüz önerilmez" },
+      rx9070xt: { name: "RX 9070 XT", brand: "AMD", baseFps: 22, vram: 16, fgMult: 1.6, port: "DexNom / VIctory AMD" },
+      rx7900xtx:{ name: "RX 7900 XTX", brand: "AMD", baseFps: 16, vram: 24, fgMult: 1.5, port: "DexNom (RT destekli)" },
+      rx7800xt: { name: "RX 7800 XT", brand: "AMD", baseFps: 11, vram: 16, fgMult: 1.4, port: "DexNom / VIctory AMD" },
+      rx6700xt: { name: "RX 6700 XT", brand: "AMD", baseFps: 8,  vram: 12, fgMult: 1.3, port: "VIctory AMD" },
+      rx6600:   { name: "RX 6600", brand: "AMD", baseFps: 5,  vram: 8,  fgMult: 1.2, port: "Henüz önerilmez" }
+    };
+
+    function evaluateSystem() {
+      const gpuKey = document.getElementById("sysGpuSelect").value;
+      const vram = Number(document.getElementById("sysVramSelect").value);
+      const cpu = document.getElementById("sysCpuSelect").value;
+      const ram = Number(document.getElementById("sysRamSelect").value);
+      const storage = document.getElementById("sysStorageSelect").value;
+      const res = document.getElementById("sysResSelect").value;
+      const fgOn = document.getElementById("sysFgCheck").checked;
+
+      const gpu = GPU_PROFILES[gpuKey] || GPU_PROFILES.rtx5070;
+      let fps = gpu.baseFps;
+      if (cpu === "high") fps *= 1.08;
+      else if (cpu === "mid") fps *= 0.88;
+      else if (cpu === "low") fps *= 0.65;
+
+      if (res === "1440p") fps *= 0.78;
+      else if (res === "4k") fps *= 0.55;
+
+      if (ram <= 8) fps *= 0.6;
+      else if (ram === 16) fps *= 0.88;
+
+      if (vram <= 6) fps *= 0.5;
+      else if (vram === 8) fps *= 0.82;
+
+      const minFps = Math.max(2, Math.round(fps * 0.82));
+      const maxFps = Math.max(minFps + 2, Math.round(fps * 1.15));
+      const fgMax = fgOn && gpu.fgMult > 1 ? Math.round(maxFps * gpu.fgMult) : null;
+
+      let score = 0;
+      score += Math.min(45, Math.round(gpu.baseFps * 1.8));
+      score += vram >= 16 ? 20 : vram >= 12 ? 15 : vram >= 8 ? 8 : 2;
+      score += ram >= 32 ? 15 : ram >= 16 ? 10 : 3;
+      score += cpu === "high" ? 12 : cpu === "midhigh" ? 10 : cpu === "mid" ? 6 : 2;
+      score += storage === "nvme" ? 8 : storage === "sata" ? 5 : 1;
+      score = Math.max(5, Math.min(99, score));
+
+      let verdict = "Oynanabilir (Erken Sürüm)";
+      let vCls = "text-emerald-300 border-emerald-500/40 bg-emerald-500/15";
+      if (score < 42 || vram <= 6 || ram <= 8) {
+        verdict = "Yetersiz / Çok Düşük FPS";
+        vCls = "text-rose-300 border-rose-500/40 bg-rose-500/15";
+      } else if (score < 68) {
+        verdict = "Sınırda / Düşük Ayarlarda";
+        vCls = "text-amber-200 border-amber-500/40 bg-amber-500/15";
+      }
+
+      const warnings = [];
+      if (vram <= 8) warnings.push("VRAM uyarısı: Mevcut portlarda VRAM tüketimi yüksek; 8 GB ve altı kartlarda doku/çökme riski artar.");
+      if (ram <= 16) warnings.push("RAM uyarısı: Çoğu stabil test 32–64 GB RAM ile yapılıyor; 16 GB ve altında takılma olabilir.");
+      if (storage === "hdd") warnings.push("Depolama uyarısı: HDD üzerinde harita/doku yüklemesi ciddi gecikme yaratır, SSD şart.");
+      if (warnings.length === 0) warnings.push("Donanımın mevcut topluluk port testleri için güçlü görünüyor; yine de tüm sürümlerin deneysel olduğunu unutma.");
+
+      state.lastSysAnalysis = { gpu: gpu.name, vram, cpu, ram, storage, res, fgOn, minFps, maxFps, fgMax, score, verdict, port: gpu.port };
+
+      document.getElementById("sysResultContainer").innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="rounded-full border px-3 py-1 text-xs font-bold ${vCls}">${escapeHtml(verdict)}</span>
+          <span class="text-xs text-slate-400">Skor: <strong class="text-white">${score}/100</strong></span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5">
+            <div class="text-[10px] text-slate-400">Tahmini Ham FPS (${escapeHtml(res)})</div>
+            <div class="mt-1 text-xl font-black text-cyan-300">${minFps}–${maxFps} FPS</div>
+            ${fgMax ? `<div class="mt-0.5 text-[11px] text-emerald-300">FG açık: ~${fgMax} FPS'e kadar</div>` : `<div class="mt-0.5 text-[11px] text-slate-500">Frame Gen kapalı</div>`}
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5">
+            <div class="text-[10px] text-slate-400">Önerilen Port Projesi</div>
+            <div class="mt-1 text-sm font-extrabold text-pink-300">${escapeHtml(gpu.port)}</div>
+            <div class="mt-0.5 text-[11px] text-slate-400">${escapeHtml(gpu.brand)} mimarisi</div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 space-y-1.5 text-xs text-slate-300">
+          ${warnings.map(w => `<p>• ${escapeHtml(w)}</p>`).join("")}
+        </div>
+      `;
+    }
+
+    function renderAiMessages() {
+      const box = document.getElementById("aiMessagesBox");
+      box.innerHTML = state.aiHistory.map(m => `
+        <div class="rounded-xl p-2.5 leading-relaxed ${m.role === "user" ? "ml-6 bg-gradient-to-r from-pink-500/25 to-purple-500/25 text-pink-100 border border-pink-500/30" : "mr-4 bg-slate-900/95 text-slate-200 border border-slate-800"}">
+          <div class="mb-1 text-[10px] font-bold ${m.role === "user" ? "text-pink-300" : "text-cyan-300"}">${m.role === "user" ? "Sen" : "PortTakip AI"}</div>
+          <div>${escapeHtml(m.text)}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getLocalAiReply(q) {
+      const low = q.toLowerCase();
+      if (low.includes("güven") || low.includes("virüs") || low.includes("indir") || low.includes("repack")) {
+        return "İnternette paylaşılan 'GTA 6 PC indir' veya 209 GB sahte repack paketleri ciddi zararlı yazılım (malware) riski taşıyor. Bu sitede kesinlikle oyun dosyası paylaşılmaz; yalnızca açık kaynak GitHub gelişmeleri takip edilir.";
+      }
+      if (low.includes("en iyi") || low.includes("lider") || low.includes("hangisi")) {
+        return "30 Kasım 2026 itibarıyla açık kaynak lideri %90,0 ile VIctory-NVIDIA (RTX 5070'te FG kapalı 20 FPS, DLSS & Frame Gen). Orta segment NVIDIA kartlarda ise ScarlettPort RTX 3060'ta %71 performans artışı ve FSR 3 ekledi; AMD tarafında DexNom Ray Tracing çalıştıran ilk yapı.";
+      }
+      if (low.includes("3060") || low.includes("4060") || low.includes("5070") || low.includes("7900") || low.includes("fps") || low.includes("sistem")) {
+        return "Doğrulanmış testlere göre: RTX 5070'te VIctory-NVIDIA 20 FPS (FG kapalı, F1 ile 2x–6x DLSS FG), RTX 4060 Ti'da ScarlettPort 17,4 FPS ortalama (27,2 tepe), RX 7900 XTX'te DexNom 3–4 FPS veriyor. Kendi donanımın için üstteki 'Sistemim Oynatır mı?' sekmesinden detaylı analiz alabilirsin!";
+      }
+      if (low.includes("ne zaman") || low.includes("resmi")) {
+        return "GTA VI 19 Kasım 2026'da PS5 ve Xbox Series X|S için çıktı. Rockstar Games henüz resmi PC çıkış tarihi açıklamadı; tahminler en erken 2027'ye işaret ediyor.";
+      }
+      if (low.includes("multiplayer") || low.includes("online") || low.includes("tek")) {
+        return "Geliştirici TeK, CGBJ'nin özel çatalı üzerinde oyuncu/araç senkronizasyonu ve yakınlık tabanlı sesli sohbet içeren çok oyunculu demoyu 25–30 FPS'te gösterdi ve PortWatch VI görüntüleri doğruladı; ancak kod henüz halka açık değil.";
+      }
+      return "Şu an 30 Kasım 2026 güncel verileriyle çalışıyorum. Bana ekran kartını (ör. RTX 4060, 16 GB RAM), en iyi port projesini, multiplayer durumunu veya güvenlik detaylarını sorabilirsin!";
+    }
+
+    async function askPortTakipAi(question) {
+      state.aiHistory.push({ role: "user", text: question });
+      renderAiMessages();
+
+      const workerUrl = (state.aiWorkerUrl || "").trim();
+      if (/^https:\/\/.+/.test(workerUrl)) {
+        state.aiHistory.push({ role: "ai", text: "Düşünüyor..." });
+        renderAiMessages();
+        try {
+          const contextSummary = "Tarih: 30 Kas 2026. Liderler: VIctory-NVIDIA (%90, 20 FPS FG kapalı, RTX 5070), ScarlettPort (RTX 3060 +%71 FPS & FSR 3, RTX 4060 Ti 17.4 FPS), CGBJ (özel, ~25 FPS), DexNom (AMD RX 7900 XTX, Ray Tracing, 3-4 FPS), TeK (özel multiplayer 25-30 FPS). Güvenlik: sahte 209 GB repacklere dikkat.";
+          const res = await fetch(workerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question, context: contextSummary })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            state.aiHistory[state.aiHistory.length - 1].text = data.answer || getLocalAiReply(question);
+            renderAiMessages();
+            return;
+          }
+        } catch (e) {}
+        state.aiHistory[state.aiHistory.length - 1].text = getLocalAiReply(question);
+        renderAiMessages();
+        return;
+      }
+
+      setTimeout(() => {
+        state.aiHistory.push({ role: "ai", text: getLocalAiReply(question) });
+        renderAiMessages();
+      }, 280);
     }
 
     function bindEvents() {
@@ -2380,13 +2982,46 @@
       // Sohbet olayları
       document.getElementById("chatForm").addEventListener("submit", e => {
         e.preventDefault();
+        const now = Date.now();
+        if (now - state.lastChatSentAt < 2500) {
+          showToast("Lütfen mesaj göndermeden 2 saniye bekle.");
+          return;
+        }
         const input = document.getElementById("chatMessageInput");
-        const text = input.value.trim();
+        let text = input.value.trim();
         if (!text) return;
+        if (state.replyTo) {
+          text = `@${state.replyTo} ${text}`;
+          state.replyTo = null;
+          const bar = document.getElementById("replyPreviewBar");
+          bar.classList.add("hidden");
+          bar.classList.remove("flex");
+        }
+        state.lastChatSentAt = now;
         const author = document.getElementById("chatNickInput").value.trim() || "Misafir";
         const role = document.getElementById("chatRoleSelect").value;
         input.value = "";
         sendChatMessage(author, role, text);
+      });
+
+      document.getElementById("cancelReplyBtn").addEventListener("click", () => {
+        state.replyTo = null;
+        const bar = document.getElementById("replyPreviewBar");
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+      });
+
+      document.getElementById("toggleSoundBtn").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById("toggleSoundBtn").textContent = state.soundEnabled ? "🔊" : "🔇";
+        showToast(state.soundEnabled ? "Sohbet bildirim sesi açıldı." : "Sohbet sesi kapatıldı.");
+      });
+
+      window.addEventListener("pagehide", () => {
+        const base = getCleanFirebaseBase();
+        if (base) {
+          fetch(`${base}/presence/${state.sessionId}.json`, { method: "DELETE", keepalive: true }).catch(() => {});
+        }
       });
 
       document.getElementById("saveFirebaseUrlBtn").addEventListener("click", () => {
@@ -2527,7 +3162,7 @@ jobs:
       });
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["adminModal", "compareModal", "detailModal", "addRepoModal"].forEach(closeModal);
+          ["adminModal", "compareModal", "detailModal", "addRepoModal"].forEach(closeModal); document.getElementById("aiDrawer").classList.add("hidden"); document.getElementById("aiDrawer").classList.remove("flex");
         }
         if (e.shiftKey && e.key.toLowerCase() === "a" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
           openAdminModal();
@@ -2590,6 +3225,61 @@ jobs:
         syncLiveGitHub(false);
       });
 
+      // Sistem testi olayları
+      ["sysGpuSelect", "sysVramSelect", "sysCpuSelect", "sysRamSelect", "sysStorageSelect", "sysResSelect", "sysFgCheck"].forEach(id => {
+        document.getElementById(id).addEventListener("change", evaluateSystem);
+      });
+      document.getElementById("runSysCheckBtn").addEventListener("click", () => {
+        evaluateSystem();
+        showToast("Sistem analizi güncellendi!");
+      });
+      document.getElementById("askAiAboutSysBtn").addEventListener("click", () => {
+        const d = document.getElementById("aiDrawer");
+        d.classList.remove("hidden");
+        d.classList.add("flex");
+        const a = state.lastSysAnalysis;
+        const prompt = a
+          ? `Sistemim: ${a.gpu} (${a.vram} GB VRAM), ${a.ram} GB RAM, ${a.res}. GTA 6 PC portunda kaç FPS alırım ve hangi portu takip etmeliyim?`
+          : "Sistemim GTA 6 PC portunu oynatır mı?";
+        askPortTakipAi(prompt);
+      });
+
+      // PortTakip AI olayları
+      document.getElementById("openAiWidgetBtn").addEventListener("click", () => {
+        const d = document.getElementById("aiDrawer");
+        const open = d.classList.contains("hidden");
+        d.classList.toggle("hidden", !open);
+        d.classList.toggle("flex", open);
+        if (open) document.getElementById("aiInput").focus();
+      });
+      document.getElementById("closeAiDrawerBtn").addEventListener("click", () => {
+        const d = document.getElementById("aiDrawer");
+        d.classList.add("hidden");
+        d.classList.remove("flex");
+      });
+      document.querySelectorAll(".ai-quick-btn").forEach(btn => {
+        btn.addEventListener("click", () => askPortTakipAi(btn.getAttribute("data-ai-prompt")));
+      });
+      document.getElementById("aiForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("aiInput");
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = "";
+        askPortTakipAi(q);
+      });
+      document.getElementById("saveAiWorkerBtn").addEventListener("click", () => {
+        const val = document.getElementById("aiWorkerUrlInput").value.trim().replace(/\/+$/, "");
+        state.aiWorkerUrl = val;
+        try {
+          if (val) localStorage.setItem(AI_WORKER_KEY, val);
+          else localStorage.removeItem(AI_WORKER_KEY);
+        } catch (e) {}
+        const b = document.getElementById("aiModeBadge");
+        if (b) b.textContent = val ? "Canlı Gemini AI" : "Akıllı Yerel Mod";
+        showToast(val ? "Gemini AI köprüsü bağlandı!" : "Akıllı yerel moda dönüldü.");
+      });
+
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const payload = {
           updatedAt: new Date().toISOString(),
@@ -2617,6 +3307,16 @@ jobs:
     renderFeed();
     renderPoll();
     renderFaq();
+    try {
+      const savedAi = localStorage.getItem(AI_WORKER_KEY);
+      if (savedAi) state.aiWorkerUrl = savedAi;
+      const aiInp = document.getElementById("aiWorkerUrlInput");
+      if (aiInp && state.aiWorkerUrl) aiInp.value = state.aiWorkerUrl;
+      const b = document.getElementById("aiModeBadge");
+      if (b && state.aiWorkerUrl) b.textContent = "Canlı Gemini AI";
+    } catch (e) {}
+    evaluateSystem();
+    renderAiMessages();
     renderGpuBench("rtx5070");
     renderCommitsTab();
     bindEvents();
