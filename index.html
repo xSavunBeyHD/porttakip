@@ -507,10 +507,22 @@
               </div>
             </div>
 
-            <form id="chatForm" class="flex gap-2">
+            <div id="chatImagePreviewBar" class="mb-2 hidden items-center justify-between gap-2 rounded-xl border border-amber-400/40 bg-slate-950/90 p-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <img id="chatImagePreviewThumb" alt="Seçilen resim önizleme" class="h-10 w-10 rounded-lg object-cover border border-slate-700" />
+                <span class="truncate text-[11px] text-amber-200">Resim hazır (otomatik sıkıştırıldı)</span>
+              </div>
+              <button id="cancelChatImageBtn" type="button" class="rounded-md px-2 py-1 text-xs text-rose-300 hover:bg-slate-800">✕</button>
+            </div>
+
+            <form id="chatForm" class="flex items-center gap-1.5">
+              <input id="chatImageInput" type="file" accept="image/*" class="hidden" />
+              <button id="pickChatImageBtn" type="button" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-amber-300 transition hover:border-amber-400 hover:text-amber-200" title="Resim / Ekran görüntüsü ekle" aria-label="Resim ekle">
+                <i data-lucide="image-plus" class="h-4 w-4"></i>
+              </button>
               <label for="chatMessageInput" class="sr-only">Mesaj yaz</label>
-              <input id="chatMessageInput" type="text" maxlength="220" placeholder="Mesaj yazmak için yukarıya ismini yaz..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
-              <button type="submit" class="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 transition hover:brightness-110 active:scale-95">
+              <input id="chatMessageInput" type="text" maxlength="220" placeholder="Mesaj yazmak için yukarıya ismini yaz..." class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              <button type="submit" class="inline-flex shrink-0 items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-amber-500/20 transition hover:brightness-110 active:scale-95">
                 <i data-lucide="send" class="h-3.5 w-3.5"></i>
                 <span>Gönder</span>
               </button>
@@ -1093,6 +1105,14 @@
     </form>
   </div>
 
+  <!-- MODAL: SOHBET RESİM BÜYÜTME (LIGHTBOX) -->
+  <div id="imageLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] max-w-4xl">
+      <button id="closeLightboxBtn" type="button" class="absolute -top-3 -right-3 flex h-8 w-8 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-white hover:bg-rose-500" aria-label="Kapat">✕</button>
+      <img id="lightboxFullImg" alt="Büyütülmüş sohbet görseli" class="max-h-[85vh] max-w-full rounded-2xl border border-amber-400/40 object-contain shadow-2xl" />
+    </div>
+  </div>
+
   <!-- Toast Bildirimi -->
   <div id="toast" class="pointer-events-none fixed bottom-4 right-4 z-50 hidden rounded-xl border border-cyan-400/50 bg-slate-950/95 px-4 py-2.5 text-xs font-semibold text-cyan-200 shadow-2xl"></div>
 
@@ -1510,6 +1530,7 @@
     const FIREBASE_URL_KEY = "gta6_port_yarisi_firebase_url_v1";
     const AI_WORKER_KEY = "gta6_port_yarisi_ai_worker_v1";
     const ACCOUNT_KEY = "gta6_port_yarisi_account_v1";
+    const LIKED_MSGS_KEY = "gta6_port_yarisi_liked_msgs_v1";
     const ADMIN_AUTH_KEY = "gta6_port_yarisi_admin_v1";
     const ADMIN_PASSCODE = "portadmin2026";
 
@@ -1607,6 +1628,8 @@
       lastChatSentAt: 0,
       lastSeenChatCount: 0,
       lastChatSignature: "",
+      likedMsgIds: [],
+      pendingChatImage: null,
       presenceTimerId: null,
       chatTimerId: null,
       timerId: null,
@@ -1709,6 +1732,11 @@
         }
         if (localStorage.getItem(ADMIN_AUTH_KEY) === "1") {
           state.isAdmin = true;
+        }
+        const savedLikes = localStorage.getItem(LIKED_MSGS_KEY);
+        if (savedLikes) {
+          const parsedLikes = JSON.parse(savedLikes);
+          if (Array.isArray(parsedLikes)) state.likedMsgIds = parsedLikes;
         }
       } catch (e) {}
     }
@@ -2287,7 +2315,20 @@
                   <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
                 </div>
               </div>
-              <p class="mt-1 break-words text-[11px] leading-relaxed text-slate-200">${escapeHtml(m.text)}</p>
+              ${m.text ? `<p class="mt-1 break-words text-[11px] leading-relaxed text-slate-200">${escapeHtml(m.text)}</p>` : ""}
+              ${m.imageData && String(m.imageData).startsWith("data:image/") ? `
+                <button type="button" data-full-img="${escapeHtml(m.imageData)}" class="chat-img-zoom mt-1.5 block overflow-hidden rounded-xl border border-slate-700/80 hover:border-amber-400 transition">
+                  <img src="${escapeHtml(m.imageData)}" alt="Paylaşılan görsel" class="max-h-48 max-w-full rounded-xl object-cover" />
+                </button>
+              ` : ""}
+              ${!m.system ? `
+                <div class="mt-1.5 flex items-center gap-2">
+                  <button type="button" data-like-msg="${escapeHtml(m.id)}" class="chat-like-btn inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold transition ${state.likedMsgIds.includes(m.id) ? "border-rose-400/60 bg-rose-500/20 text-rose-200" : "border-slate-700/80 bg-slate-950/70 text-slate-400 hover:border-rose-400/50 hover:text-rose-200"}">
+                    <span>${state.likedMsgIds.includes(m.id) ? "❤️" : "🤍"}</span>
+                    <span>${Number(m.likes) || 0}</span>
+                  </button>
+                </div>
+              ` : ""}
             </div>
           </div>
         `;
@@ -2300,6 +2341,42 @@
           bar.classList.remove("hidden");
           bar.classList.add("flex");
           document.getElementById("chatMessageInput").focus();
+        });
+      });
+      container.querySelectorAll(".chat-like-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const msgId = btn.getAttribute("data-like-msg");
+          const target = state.chatMessages.find(x => x.id === msgId);
+          if (!target) return;
+          const already = state.likedMsgIds.includes(msgId);
+          if (already) {
+            state.likedMsgIds = state.likedMsgIds.filter(id => id !== msgId);
+            target.likes = Math.max(0, (Number(target.likes) || 0) - 1);
+          } else {
+            state.likedMsgIds.push(msgId);
+            target.likes = (Number(target.likes) || 0) + 1;
+          }
+          try { localStorage.setItem(LIKED_MSGS_KEY, JSON.stringify(state.likedMsgIds.slice(-200))); } catch (e) {}
+          state.lastChatSignature = "";
+          renderChat(false);
+          const base = getCleanFirebaseBase();
+          if (base && msgId) {
+            fetch(`${base}/chat/${encodeURIComponent(msgId)}/likes.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(target.likes)
+            }).catch(() => {});
+          }
+        });
+      });
+      container.querySelectorAll(".chat-img-zoom").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const src = btn.getAttribute("data-full-img");
+          if (!src) return;
+          document.getElementById("lightboxFullImg").src = src;
+          const m = document.getElementById("imageLightboxModal");
+          m.classList.remove("hidden");
+          m.classList.add("flex");
         });
       });
       container.querySelectorAll(".chat-del-btn").forEach(btn => {
@@ -2397,7 +2474,7 @@
         const list = Object.keys(data).map(k => ({ ...data[k], id: k }));
         list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
         if (list.length > 0) {
-          const sig = list.map(m => m.id + ":" + (m.ts || "")).join("|");
+          const sig = list.map(m => m.id + ":" + (m.ts || "") + ":" + (m.likes || 0)).join("|");
           if (sig === state.lastChatSignature) return;
           if (state.lastSeenChatCount > 0 && list.length > state.lastSeenChatCount) {
             playChatChime();
@@ -2410,12 +2487,14 @@
       } catch (e) {}
     }
 
-    async function sendChatMessage(author, role, text) {
+    async function sendChatMessage(author, role, text, imageData = null) {
       const msg = {
         id: "msg-" + Date.now(),
         author,
         role,
         text,
+        imageData: imageData || null,
+        likes: 0,
         time: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
         ts: Date.now(),
         system: false
@@ -3607,19 +3686,85 @@
         }
         const input = document.getElementById("chatMessageInput");
         let text = input.value.trim();
-        if (!text) return;
+        const imgData = state.pendingChatImage;
+        if (!text && !imgData) return;
         if (state.replyTo) {
-          text = `@${state.replyTo} ${text}`;
+          text = `@${state.replyTo} ${text}`.trim();
           state.replyTo = null;
           const bar = document.getElementById("replyPreviewBar");
           bar.classList.add("hidden");
           bar.classList.remove("flex");
         }
         state.lastChatSentAt = now;
+        state.pendingChatImage = null;
+        const imgBar = document.getElementById("chatImagePreviewBar");
+        imgBar.classList.add("hidden");
+        imgBar.classList.remove("flex");
+        document.getElementById("chatImageInput").value = "";
         const author = state.currentUser.username;
         const role = computeRankInfo(author, "İzleyici").name;
         input.value = "";
-        sendChatMessage(author, role, text);
+        sendChatMessage(author, role, text, imgData);
+      });
+
+      // Sohbete resim ekleme & otomatik sıkıştırma (Canvas -> JPEG ~40-70 KB)
+      document.getElementById("pickChatImageBtn").addEventListener("click", () => {
+        if (!state.currentUser) {
+          showToast("Resim göndermek için önce yukarıya ismini yazıp Kaydet butonuna bas!");
+          document.getElementById("authUserInput").focus();
+          return;
+        }
+        document.getElementById("chatImageInput").click();
+      });
+
+      document.getElementById("chatImageInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          showToast("Lütfen geçerli bir resim dosyası seç.");
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          showToast("Resim boyutu 10 MB'tan küçük olmalı.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 640;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL("image/jpeg", 0.72);
+            state.pendingChatImage = compressed;
+            document.getElementById("chatImagePreviewThumb").src = compressed;
+            const bar = document.getElementById("chatImagePreviewBar");
+            bar.classList.remove("hidden");
+            bar.classList.add("flex");
+            showToast("Resim hazır! Gönder butonuna basabilirsin.");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("cancelChatImageBtn").addEventListener("click", () => {
+        state.pendingChatImage = null;
+        document.getElementById("chatImageInput").value = "";
+        const bar = document.getElementById("chatImagePreviewBar");
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+      });
+
+      document.getElementById("closeLightboxBtn").addEventListener("click", () => closeModal("imageLightboxModal"));
+      document.getElementById("imageLightboxModal").addEventListener("click", e => {
+        if (e.target.id === "imageLightboxModal") closeModal("imageLightboxModal");
       });
 
       document.getElementById("cancelReplyBtn").addEventListener("click", () => {
@@ -3783,7 +3928,7 @@ jobs:
       });
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["adminModal", "compareModal", "detailModal", "addRepoModal"].forEach(closeModal); document.getElementById("aiDrawer").classList.add("hidden"); document.getElementById("aiDrawer").classList.remove("flex");
+          ["adminModal", "compareModal", "detailModal", "addRepoModal", "imageLightboxModal"].forEach(closeModal); document.getElementById("aiDrawer").classList.add("hidden"); document.getElementById("aiDrawer").classList.remove("flex");
         }
         if (e.shiftKey && e.key.toLowerCase() === "a" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
           openAdminModal();
