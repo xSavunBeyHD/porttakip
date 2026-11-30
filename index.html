@@ -386,42 +386,77 @@
               <div class="flex items-center gap-2">
                 <span id="chatOnlineCount" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">1 aktif</span>
                 <button id="toggleSoundBtn" type="button" class="rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-white" title="Mesaj sesini aç/kapat">🔊</button>
-                <button id="clearChatBtn" type="button" class="text-[11px] text-slate-400 hover:text-rose-300">Temizle</button>
+                <button id="clearChatBtn" type="button" class="hidden text-[11px] text-rose-400 hover:text-rose-300">Temizle</button>
               </div>
             </div>
+
+            <!-- Sabitlenen Günün Sorusu (Sohbeti Canlandırır) -->
+            <div class="mb-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-100">
+              <span class="font-bold text-amber-300">📌 Günün Konusu:</span>
+              <span id="pinnedTopicText">Sence GTA 6 PC portunda 60 FPS'i ilk hangi proje yakalar? Ekran kartını yaz!</span>
+            </div>
+
+            <!-- Hesap Giriş / Kayıt Alanı -->
+            <div id="chatAuthBox" class="mb-2.5 rounded-xl border border-pink-500/30 bg-slate-950/90 p-2.5">
+              <form id="chatRegisterForm" class="space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-pink-200">Sohbete Katıl (Hesap Oluştur / Giriş)</span>
+                  <span class="text-[10px] text-slate-400">Konuştukça rütbe atla!</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  <label for="authUserInput" class="sr-only">Kullanıcı Adı</label>
+                  <input id="authUserInput" type="text" maxlength="18" required placeholder="Kullanıcı adın..." class="col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
+                  <label for="authPinInput" class="sr-only">4 Haneli PIN</label>
+                  <input id="authPinInput" type="password" maxlength="12" required placeholder="Şifre / PIN" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
+                </div>
+                <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 py-1.5 text-xs font-bold text-white hover:brightness-110">Kaydol / Giriş Yap</button>
+              </form>
+            </div>
+
+            <!-- Giriş Yapılmış Kullanıcı Kartı & Rütbe İlerlemesi -->
+            <div id="chatUserBar" class="mb-2.5 hidden rounded-xl border border-slate-800 bg-slate-950/90 p-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <strong id="loggedUserName" class="truncate text-white"></strong>
+                  <span id="loggedUserRankBadge" class="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"></span>
+                </div>
+                <button id="logoutUserBtn" type="button" class="text-[10px] text-slate-400 hover:text-rose-300">Çıkış</button>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
+                <span id="loggedUserProgressText">0 mesaj · Sonraki rütbe: Çaylak (5)</span>
+              </div>
+              <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                <div id="loggedUserProgressBar" class="h-full rounded-full bg-gradient-to-r from-pink-500 to-cyan-400 transition-all" style="width: 10%"></div>
+              </div>
+            </div>
+
             <div id="replyPreviewBar" class="mb-2 hidden items-center justify-between gap-2 rounded-lg border border-pink-500/40 bg-pink-500/10 px-2.5 py-1.5 text-[11px] text-pink-200">
               <span id="replyPreviewText" class="truncate"></span>
               <button id="cancelReplyBtn" type="button" class="text-pink-300 hover:text-white">✕</button>
             </div>
 
-            <div class="mb-2.5 grid grid-cols-5 gap-2">
-              <label for="chatNickInput" class="sr-only">Rumuz</label>
-              <input id="chatNickInput" type="text" maxlength="20" placeholder="Rumuzun..." class="col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
-              <label for="chatRoleSelect" class="sr-only">Rozet</label>
-              <select id="chatRoleSelect" class="col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-slate-200 focus:border-pink-400 focus:outline-none">
-                <option value="İzleyici">İzleyici</option>
-                <option value="NVIDIA">NVIDIA</option>
-                <option value="AMD">AMD</option>
-                <option value="Geliştirici">Geliştirici</option>
-              </select>
-            </div>
+            <div id="chatMessagesContainer" class="scrollbar-thin mb-2.5 h-72 space-y-2 overflow-y-auto rounded-xl border border-slate-800/90 bg-slate-950/75 p-3"></div>
 
-            <div id="chatMessagesContainer" class="scrollbar-thin mb-3 h-80 space-y-2 overflow-y-auto rounded-xl border border-slate-800/90 bg-slate-950/75 p-3"></div>
+            <!-- En Aktif Konuşanlar (Mini Rütbe Sıralaması) -->
+            <div id="topChattersStrip" class="mb-2.5 hidden flex-wrap items-center gap-1.5 text-[10px] text-slate-400"></div>
 
-            <div class="mb-2.5 flex items-center justify-between gap-1">
-              <span class="text-[10px] font-medium text-slate-400">Hızlı tepki:</span>
+            <!-- Hızlı Sohbet Başlatıcılar + Emojiler -->
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-ice="Selam millet, portlarda son durum ne? 👋" class="icebreaker-btn rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 text-[10px] text-slate-300 hover:border-cyan-400 hover:text-white">Selam 👋</button>
+                <button type="button" data-ice="Benim sistemle kaç FPS alırım sizce? 🎮" class="icebreaker-btn rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 text-[10px] text-slate-300 hover:border-cyan-400 hover:text-white">Kaç FPS?</button>
+              </div>
               <div class="flex items-center gap-1" id="emojiReactionBar">
-                <button type="button" data-emoji="🔥" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-sm transition hover:scale-110 hover:border-pink-500/50">🔥</button>
-                <button type="button" data-emoji="🚀" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-sm transition hover:scale-110 hover:border-cyan-500/50">🚀</button>
-                <button type="button" data-emoji="⚡" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-sm transition hover:scale-110 hover:border-amber-500/50">⚡</button>
-                <button type="button" data-emoji="🎮" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-sm transition hover:scale-110 hover:border-emerald-500/50">🎮</button>
-                <button type="button" data-emoji="💀" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-sm transition hover:scale-110 hover:border-rose-500/50">💀</button>
+                <button type="button" data-emoji="🔥" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-xs transition hover:scale-110">🔥</button>
+                <button type="button" data-emoji="🚀" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-xs transition hover:scale-110">🚀</button>
+                <button type="button" data-emoji="⚡" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-xs transition hover:scale-110">⚡</button>
+                <button type="button" data-emoji="🎮" class="emoji-react-btn rounded-lg border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-xs transition hover:scale-110">🎮</button>
               </div>
             </div>
 
             <form id="chatForm" class="flex gap-2">
               <label for="chatMessageInput" class="sr-only">Mesaj yaz</label>
-              <input id="chatMessageInput" type="text" maxlength="220" placeholder="Port yarışı hakkında yaz..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
+              <input id="chatMessageInput" type="text" maxlength="220" placeholder="Mesaj yazmak için önce yukarıdan kaydol..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-pink-400 focus:outline-none" />
               <button type="submit" class="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-pink-500/20 transition hover:brightness-110 active:scale-95">
                 <i data-lucide="send" class="h-3.5 w-3.5"></i>
                 <span>Gönder</span>
@@ -788,6 +823,41 @@
             <label for="aiWorkerUrlInput" class="sr-only">Cloudflare Worker AI URL</label>
             <input id="aiWorkerUrlInput" type="url" placeholder="https://porttakip-ai.kullanici.workers.dev" class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-100 focus:border-cyan-400 focus:outline-none" />
             <button id="saveAiWorkerBtn" type="button" class="rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:brightness-110">Kaydet</button>
+          </div>
+        </div>
+
+        <!-- Admin Girişi & Üyelere Rütbe Verme -->
+        <div class="rounded-xl border border-amber-500/35 bg-amber-500/5 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">Admin &amp; Rütbe Yönetimi</span>
+            <span id="adminAuthStatusBadge" class="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-amber-300">Admin Girişi Yok</span>
+          </div>
+          <div class="flex gap-2">
+            <label for="adminSecretInput" class="sr-only">Admin Şifresi</label>
+            <input id="adminSecretInput" type="password" placeholder="Admin şifren (varsayılan: portadmin2026)" class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] text-white focus:border-amber-400 focus:outline-none" />
+            <button id="adminLoginBtn" type="button" class="rounded-lg bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-amber-400">Admin Ol</button>
+          </div>
+
+          <div id="adminRankControls" class="hidden space-y-2 border-t border-slate-800 pt-2.5">
+            <div class="text-[11px] font-semibold text-amber-200">Üyeye Özel Rütbe Ver</div>
+            <div class="grid grid-cols-5 gap-2">
+              <input id="targetRankUserInput" type="text" placeholder="Kullanıcı adı..." class="col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] text-white focus:border-amber-400 focus:outline-none" />
+              <select id="targetRankSelect" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-[11px] text-white focus:border-amber-400 focus:outline-none">
+                <option value="Moderatör">Moderatör</option>
+                <option value="Geliştirici">Geliştirici</option>
+                <option value="VIP">VIP</option>
+                <option value="Port Avcısı">Port Avcısı</option>
+                <option value="Admin">Admin</option>
+                <option value="">Otomatik (Sıfırla)</option>
+              </select>
+            </div>
+            <button id="assignRankBtn" type="button" class="w-full rounded-lg border border-amber-400/50 bg-amber-500/20 py-1.5 text-[11px] font-bold text-amber-200 hover:bg-amber-500/30">Rütbeyi Uygula</button>
+
+            <div class="text-[11px] font-semibold text-amber-200 pt-1">Günün Konusunu Değiştir</div>
+            <div class="flex gap-2">
+              <input id="adminTopicInput" type="text" placeholder="Yeni sohbet konusu..." class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] text-white focus:border-amber-400 focus:outline-none" />
+              <button id="saveTopicBtn" type="button" class="rounded-lg bg-emerald-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-emerald-400">Sabitle</button>
+            </div>
           </div>
         </div>
 
@@ -1334,6 +1404,17 @@
     const GH_CACHE_TTL_MS = 5 * 60 * 1000;
     const FIREBASE_URL_KEY = "gta6_port_yarisi_firebase_url_v1";
     const AI_WORKER_KEY = "gta6_port_yarisi_ai_worker_v1";
+    const ACCOUNT_KEY = "gta6_port_yarisi_account_v1";
+    const ADMIN_AUTH_KEY = "gta6_port_yarisi_admin_v1";
+    const ADMIN_PASSCODE = "portadmin2026";
+
+    const AUTO_RANKS = [
+      { min: 70, name: "Efsane", cls: "bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950" },
+      { min: 35, name: "Port Avcısı", cls: "bg-violet-500/25 text-violet-200 border border-violet-400/40" },
+      { min: 15, name: "Aktif Üye", cls: "bg-cyan-500/20 text-cyan-200 border border-cyan-400/30" },
+      { min: 5,  name: "Çaylak", cls: "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30" },
+      { min: 0,  name: "İzleyici", cls: "bg-slate-800 text-slate-300" }
+    ];
 
     const DEFAULT_COMMITS = [
       {
@@ -1410,6 +1491,9 @@
         { role: "ai", text: "Selam! Ben PortTakip AI. Bana ekran kartını/RAM'ini yazıp tahmini FPS sorabilir ya da VIctory-NVIDIA, ScarlettPort, DexNom ve son gelişmeler hakkında soru sorabilirsin." }
       ],
       lastSysAnalysis: null,
+      currentUser: null,
+      isAdmin: false,
+      usersDirectory: {},
       sessionId: "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36),
       onlineCount: 1,
       totalVisits: null,
@@ -1939,27 +2023,111 @@
       m.classList.add("flex");
     }
 
+    function computeRankInfo(username, fallbackRole) {
+      const key = String(username || "").toLowerCase();
+      const userRec = state.usersDirectory[key];
+      if (userRec && userRec.customRank) {
+        const cr = userRec.customRank;
+        if (cr === "Admin") return { name: "👑 Admin", cls: "bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950" };
+        if (cr === "Moderatör") return { name: "🛡️ Moderatör", cls: "bg-emerald-500/25 text-emerald-200 border border-emerald-400/40" };
+        if (cr === "Geliştirici") return { name: "⚡ Geliştirici", cls: "bg-violet-500/25 text-violet-200 border border-violet-400/40" };
+        if (cr === "VIP") return { name: "💎 VIP", cls: "bg-pink-500/25 text-pink-200 border border-pink-400/40" };
+        if (cr === "Port Avcısı") return { name: "🎯 Port Avcısı", cls: "bg-cyan-500/25 text-cyan-200 border border-cyan-400/40" };
+      }
+      const msgCount = userRec ? (userRec.msgCount || 0) : 0;
+      for (const r of AUTO_RANKS) {
+        if (msgCount >= r.min) return { name: r.name, cls: r.cls };
+      }
+      return { name: fallbackRole || "İzleyici", cls: "bg-slate-800 text-slate-300" };
+    }
+
+    function updateAccountUI() {
+      const authBox = document.getElementById("chatAuthBox");
+      const userBar = document.getElementById("chatUserBar");
+      const msgInput = document.getElementById("chatMessageInput");
+      const clearBtn = document.getElementById("clearChatBtn");
+      const adminBadge = document.getElementById("adminAuthStatusBadge");
+      const adminControls = document.getElementById("adminRankControls");
+
+      if (clearBtn) clearBtn.classList.toggle("hidden", !state.isAdmin);
+      if (adminBadge) {
+        adminBadge.textContent = state.isAdmin ? "Admin Aktif 👑" : "Admin Girişi Yok";
+        adminBadge.className = state.isAdmin
+          ? "rounded-full bg-amber-500/25 px-2 py-0.5 text-[10px] font-bold text-amber-200"
+          : "rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-amber-300";
+      }
+      if (adminControls) adminControls.classList.toggle("hidden", !state.isAdmin);
+
+      if (state.currentUser) {
+        authBox.classList.add("hidden");
+        userBar.classList.remove("hidden");
+        msgInput.placeholder = `${state.currentUser.username} olarak yaz...`;
+        document.getElementById("loggedUserName").textContent = state.currentUser.username;
+
+        const key = state.currentUser.username.toLowerCase();
+        const msgCount = state.usersDirectory[key]?.msgCount || state.currentUser.msgCount || 0;
+        const rank = computeRankInfo(state.currentUser.username, "İzleyici");
+        const badgeEl = document.getElementById("loggedUserRankBadge");
+        badgeEl.textContent = rank.name;
+        badgeEl.className = "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase " + rank.cls;
+
+        // Sonraki rütbeye ilerleme
+        const tiers = [5, 15, 35, 70];
+        const nextTier = tiers.find(t => t > msgCount);
+        const prevTier = [...tiers].reverse().find(t => t <= msgCount) || 0;
+        if (nextTier) {
+          const nextName = AUTO_RANKS.find(r => r.min === nextTier)?.name || "Üst Rütbe";
+          const pct = Math.max(6, Math.min(100, Math.round(((msgCount - prevTier) / (nextTier - prevTier)) * 100)));
+          document.getElementById("loggedUserProgressText").textContent = `${msgCount} mesaj · Sonraki: ${nextName} (${nextTier})`;
+          document.getElementById("loggedUserProgressBar").style.width = pct + "%";
+        } else {
+          document.getElementById("loggedUserProgressText").textContent = `${msgCount} mesaj · En yüksek rütbe!`;
+          document.getElementById("loggedUserProgressBar").style.width = "100%";
+        }
+      } else {
+        authBox.classList.remove("hidden");
+        userBar.classList.add("hidden");
+        msgInput.placeholder = "Mesaj yazmak için önce yukarıdan kaydol...";
+      }
+    }
+
+    function renderTopChatters() {
+      const strip = document.getElementById("topChattersStrip");
+      const entries = Object.values(state.usersDirectory || {})
+        .filter(u => u && u.username && (u.msgCount || 0) > 0)
+        .sort((a, b) => (b.msgCount || 0) - (a.msgCount || 0))
+        .slice(0, 3);
+      if (entries.length === 0) {
+        strip.classList.add("hidden");
+        strip.classList.remove("flex");
+        return;
+      }
+      strip.classList.remove("hidden");
+      strip.classList.add("flex");
+      strip.innerHTML = `<span class="text-slate-500">En aktif:</span>` + entries.map((u, i) => `
+        <span class="rounded-md border border-slate-800 bg-slate-900/90 px-2 py-0.5 text-slate-300">
+          ${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} <strong class="text-white">${escapeHtml(u.username)}</strong> (${u.msgCount})
+        </span>
+      `).join("");
+    }
+
     function renderChat() {
       const container = document.getElementById("chatMessagesContainer");
       document.getElementById("chatMsgCount").textContent = String(state.chatMessages.length);
-      const roleColors = {
-        "Sistem": "bg-cyan-500/20 text-cyan-300",
-        "NVIDIA": "bg-emerald-500/20 text-emerald-300",
-        "AMD": "bg-rose-500/20 text-rose-300",
-        "Geliştirici": "bg-violet-500/20 text-violet-300",
-        "İzleyici": "bg-pink-500/20 text-pink-300"
-      };
       container.innerHTML = state.chatMessages.map(m => {
-        const badgeCls = roleColors[m.role] || "bg-slate-800 text-slate-300";
+        const rank = m.system
+          ? { name: "Sistem", cls: "bg-cyan-500/20 text-cyan-300" }
+          : computeRankInfo(m.author, m.role);
         return `
           <div class="animate-enter rounded-xl border ${m.system ? "border-cyan-500/30 bg-cyan-500/10" : "border-slate-800/90 bg-slate-900/90"} p-2.5 text-xs">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <strong class="text-white">${escapeHtml(m.author)}</strong>
-                <span class="rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${badgeCls}">${escapeHtml(m.role)}</span>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <strong class="truncate text-white">${escapeHtml(m.author)}</strong>
+                <span class="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${rank.cls}">${escapeHtml(rank.name)}</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex shrink-0 items-center gap-2">
                 ${!m.system ? `<button type="button" data-reply-author="${escapeHtml(m.author)}" class="chat-reply-btn text-[10px] text-slate-400 hover:text-pink-300">Yanıtla</button>` : ""}
+                ${state.isAdmin && !m.system ? `<button type="button" data-del-msg="${escapeHtml(m.id)}" class="chat-del-btn text-[10px] text-rose-400 hover:text-rose-200" title="Mesajı sil">Sil</button>` : ""}
                 <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
               </div>
             </div>
@@ -1977,7 +2145,21 @@
           document.getElementById("chatMessageInput").focus();
         });
       });
+      container.querySelectorAll(".chat-del-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const msgId = btn.getAttribute("data-del-msg");
+          state.chatMessages = state.chatMessages.filter(x => x.id !== msgId);
+          renderChat();
+          const base = getCleanFirebaseBase();
+          if (base && msgId) {
+            fetch(`${base}/chat/${msgId}.json`, { method: "DELETE" }).catch(() => {});
+          }
+          showToast("Mesaj silindi.");
+        });
+      });
       container.scrollTop = container.scrollHeight;
+      updateAccountUI();
+      renderTopChatters();
     }
 
     function addSystemChatNote(text) {
@@ -2017,6 +2199,32 @@
       }
     }
 
+    async function fetchUsersAndTopic() {
+      const base = getCleanFirebaseBase();
+      if (!base) return;
+      try {
+        const [uRes, tRes] = await Promise.all([
+          fetch(`${base}/users.json`),
+          fetch(`${base}/stats/topic.json`)
+        ]);
+        if (uRes.ok) {
+          const uData = await uRes.json();
+          if (uData && typeof uData === "object") {
+            state.usersDirectory = uData;
+            updateAccountUI();
+            renderTopChatters();
+          }
+        }
+        if (tRes.ok) {
+          const tData = await tRes.json();
+          if (typeof tData === "string" && tData.trim()) {
+            const el = document.getElementById("pinnedTopicText");
+            if (el) el.textContent = tData;
+          }
+        }
+      } catch (e) {}
+    }
+
     async function fetchFirebaseChat() {
       const base = getCleanFirebaseBase();
       if (!base) return;
@@ -2025,7 +2233,7 @@
         if (!res.ok) return;
         const data = await res.json();
         if (!data || typeof data !== "object") return;
-        const list = Object.keys(data).map(k => ({ id: k, ...data[k] }));
+        const list = Object.keys(data).map(k => ({ ...data[k], id: k }));
         list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
         if (list.length > 0) {
           if (state.lastSeenChatCount > 0 && list.length > state.lastSeenChatCount) {
@@ -2048,9 +2256,25 @@
         ts: Date.now(),
         system: false
       };
+      const key = String(author || "").toLowerCase();
+      if (state.currentUser && state.currentUser.username.toLowerCase() === key) {
+        const cur = state.usersDirectory[key] || { username: state.currentUser.username, msgCount: 0 };
+        cur.msgCount = (cur.msgCount || 0) + 1;
+        state.usersDirectory[key] = cur;
+        state.currentUser.msgCount = cur.msgCount;
+        try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(state.currentUser)); } catch (e) {}
+      }
+
       const base = getCleanFirebaseBase();
       if (base) {
         try {
+          if (state.currentUser) {
+            fetch(`${base}/users/${encodeURIComponent(key)}/msgCount.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(state.usersDirectory[key]?.msgCount || 1)
+            }).catch(() => {});
+          }
           const res = await fetch(`${base}/chat.json`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -2174,12 +2398,14 @@
       }
       if (getCleanFirebaseBase()) {
         fetchFirebaseChat();
+        fetchUsersAndTopic();
         fetchFirebasePoll();
         pingPresence();
         trackTotalVisit();
         state.chatTimerId = setInterval(fetchFirebaseChat, 3500);
         state.presenceTimerId = setInterval(() => {
           pingPresence();
+          fetchUsersAndTopic();
           fetchFirebasePoll();
         }, 15000);
       }
@@ -2979,9 +3205,128 @@
         });
       });
 
+      // Hesap Kayıt / Giriş
+      document.getElementById("chatRegisterForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const username = document.getElementById("authUserInput").value.trim().replace(/[^a-zA-Z0-9_çğıöşüÇĞİÖŞÜ.-]/g, "");
+        const pin = document.getElementById("authPinInput").value.trim();
+        if (username.length < 2 || pin.length < 2) {
+          showToast("Kullanıcı adı ve şifre en az 2 karakter olmalı.");
+          return;
+        }
+        const key = username.toLowerCase();
+        const base = getCleanFirebaseBase();
+        if (base) {
+          try {
+            const res = await fetch(`${base}/users/${encodeURIComponent(key)}.json`);
+            if (res.ok) {
+              const existing = await res.json();
+              if (existing && existing.pin && existing.pin !== pin) {
+                showToast("Bu kullanıcı adı alınmış veya şifre hatalı!");
+                return;
+              }
+              const userObj = existing || { username, pin, msgCount: 0, customRank: state.isAdmin ? "Admin" : "" };
+              userObj.username = existing?.username || username;
+              userObj.pin = pin;
+              await fetch(`${base}/users/${encodeURIComponent(key)}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(userObj)
+              });
+              state.usersDirectory[key] = userObj;
+              state.currentUser = userObj;
+            }
+          } catch (err) {}
+        }
+        if (!state.currentUser || state.currentUser.username.toLowerCase() !== key) {
+          state.currentUser = { username, pin, msgCount: 0, customRank: state.isAdmin ? "Admin" : "" };
+          state.usersDirectory[key] = state.currentUser;
+        }
+        try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(state.currentUser)); } catch (err) {}
+        updateAccountUI();
+        renderChat();
+        showToast(`Hoş geldin, ${state.currentUser.username}!`);
+      });
+
+      document.getElementById("logoutUserBtn").addEventListener("click", () => {
+        state.currentUser = null;
+        try { localStorage.removeItem(ACCOUNT_KEY); } catch (e) {}
+        updateAccountUI();
+        showToast("Hesaptan çıkış yapıldı.");
+      });
+
+      // Hızlı sohbet başlatıcılar
+      document.querySelectorAll(".icebreaker-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("chatMessageInput");
+          inp.value = btn.getAttribute("data-ice");
+          inp.focus();
+        });
+      });
+
+      // Admin Girişi & Rütbe Verme
+      document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+        const pass = document.getElementById("adminSecretInput").value.trim();
+        if (pass !== ADMIN_PASSCODE) {
+          showToast("Admin şifresi hatalı!");
+          return;
+        }
+        state.isAdmin = true;
+        try { localStorage.setItem(ADMIN_AUTH_KEY, "1"); } catch (e) {}
+        if (state.currentUser) {
+          const key = state.currentUser.username.toLowerCase();
+          state.usersDirectory[key] = { ...(state.usersDirectory[key] || state.currentUser), customRank: "Admin" };
+          const base = getCleanFirebaseBase();
+          if (base) {
+            fetch(`${base}/users/${encodeURIComponent(key)}/customRank.json`, {
+              method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify("Admin")
+            }).catch(() => {});
+          }
+        }
+        updateAccountUI();
+        renderChat();
+        showToast("Admin yetkisi aktif edildi! 👑");
+      });
+
+      document.getElementById("assignRankBtn").addEventListener("click", async () => {
+        if (!state.isAdmin) return;
+        const uname = document.getElementById("targetRankUserInput").value.trim();
+        const rank = document.getElementById("targetRankSelect").value;
+        if (!uname) { showToast("Kullanıcı adı yazmalısın."); return; }
+        const key = uname.toLowerCase();
+        state.usersDirectory[key] = { ...(state.usersDirectory[key] || { username: uname, msgCount: 0 }), customRank: rank };
+        const base = getCleanFirebaseBase();
+        if (base) {
+          await fetch(`${base}/users/${encodeURIComponent(key)}/customRank.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rank)
+          }).catch(() => {});
+        }
+        renderChat();
+        showToast(rank ? `${uname} kullanıcısına '${rank}' rütbesi verildi!` : `${uname} otomatik rütbeye döndürüldü.`);
+      });
+
+      document.getElementById("saveTopicBtn").addEventListener("click", async () => {
+        if (!state.isAdmin) return;
+        const t = document.getElementById("adminTopicInput").value.trim();
+        if (!t) return;
+        document.getElementById("pinnedTopicText").textContent = t;
+        const base = getCleanFirebaseBase();
+        if (base) {
+          fetch(`${base}/stats/topic.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(t)
+          }).catch(() => {});
+        }
+        showToast("Günün konusu sabitlendi!");
+      });
+
       // Sohbet olayları
       document.getElementById("chatForm").addEventListener("submit", e => {
         e.preventDefault();
+        if (!state.currentUser) {
+          showToast("Mesaj yazmak için önce yukarıdan kullanıcı adı ve şifreyle kaydol!");
+          document.getElementById("authUserInput").focus();
+          return;
+        }
         const now = Date.now();
         if (now - state.lastChatSentAt < 2500) {
           showToast("Lütfen mesaj göndermeden 2 saniye bekle.");
@@ -2998,8 +3343,8 @@
           bar.classList.remove("flex");
         }
         state.lastChatSentAt = now;
-        const author = document.getElementById("chatNickInput").value.trim() || "Misafir";
-        const role = document.getElementById("chatRoleSelect").value;
+        const author = state.currentUser.username;
+        const role = computeRankInfo(author, "İzleyici").name;
         input.value = "";
         sendChatMessage(author, role, text);
       });
@@ -3036,11 +3381,14 @@
       });
 
       document.getElementById("clearChatBtn").addEventListener("click", () => {
+        if (!state.isAdmin) return;
+        const base = getCleanFirebaseBase();
+        if (base) fetch(`${base}/chat.json`, { method: "DELETE" }).catch(() => {});
         state.chatMessages = [{
           id: "sys-cleared-" + Date.now(),
           author: "Sistem",
           role: "Sistem",
-          text: "Sohbet geçmişi temizlendi. Yeni mesaj yazabilirsin!",
+          text: "Sohbet geçmişi yönetici tarafından temizlendi.",
           time: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
           system: true
         }];
@@ -3230,7 +3578,13 @@ jobs:
         document.getElementById(id).addEventListener("change", evaluateSystem);
       });
       document.getElementById("runSysCheckBtn").addEventListener("click", () => {
-        evaluateSystem();
+        try {
+      const savedAcct = localStorage.getItem(ACCOUNT_KEY);
+      if (savedAcct) state.currentUser = JSON.parse(savedAcct);
+      if (localStorage.getItem(ADMIN_AUTH_KEY) === "1") state.isAdmin = true;
+    } catch (e) {}
+    updateAccountUI();
+    evaluateSystem();
         showToast("Sistem analizi güncellendi!");
       });
       document.getElementById("askAiAboutSysBtn").addEventListener("click", () => {
