@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-11-30T15:15:09.167Z",
+  "updatedAt": "2026-11-30T16:59:17.109Z",
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 10413,
-      "forks": 3129,
-      "pushedAt": "2026-11-30T14:12:15Z",
+      "stars": 10539,
+      "forks": 3141,
+      "pushedAt": "2026-11-30T16:28:32Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
         "repo": "trustno1-coder/VIctory-NVIDIA",
-        "sha": "c71899d",
-        "message": "play: the 2026-11-30 bench set on by default (CARD_ALL, UAV_FOLD, waits, lazy compare, #3838 copy-back classes)\r",
+        "sha": "84bd61e",
+        "message": "Source launcher is scripts\\play-nvidia.ps1 (was play-foxhound.ps1); the Steam helper exe is gone, Steam starts victory.exe play; the launcher sets play's shader-key defaults so a preloaded cache is hit (#4067)",
         "author": "trustno1-coder",
-        "date": "2026-11-30T13:17:01Z",
-        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/c71899d9e862e1f3b1383f78b7f5cc42a2c2a9cf"
+        "date": "2026-11-30T16:17:39Z",
+        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/84bd61e2c73e84933796bf8ede1a3343e64b26b1"
       }
     },
     "DexNom/VIctory": {
       "httpStatus": 200,
-      "stars": 1715,
-      "forks": 249,
+      "stars": 1722,
+      "forks": 253,
       "pushedAt": "2026-11-27T19:44:12Z",
       "lastCommit": {
         "projectName": "DexNom",
@@ -33,7 +33,7 @@
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 676,
+      "stars": 679,
       "forks": 142,
       "pushedAt": "2026-11-29T01:52:25Z",
       "lastCommit": {
@@ -48,7 +48,7 @@
     },
     "fxceless/victory-fork": {
       "httpStatus": 200,
-      "stars": 3397,
+      "stars": 3398,
       "forks": 1013,
       "pushedAt": "2026-11-28T13:25:51Z",
       "lastCommit": {
@@ -63,8 +63,8 @@
     },
     "uiliannn/VItoriaBr": {
       "httpStatus": 200,
-      "stars": 252,
-      "forks": 62,
+      "stars": 253,
+      "forks": 61,
       "pushedAt": "2026-11-27T10:40:21Z",
       "lastCommit": {
         "projectName": "Uilian",
@@ -78,8 +78,8 @@
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14545,
-      "forks": 2671,
+      "stars": 14564,
+      "forks": 2679,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -93,9 +93,9 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8905,
-      "forks": 1247,
-      "pushedAt": "2026-11-30T15:12:43Z",
+      "stars": 8908,
+      "forks": 1249,
+      "pushedAt": "2026-11-30T16:48:11Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
@@ -111,11 +111,11 @@
     {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
-      "sha": "c71899d",
-      "message": "play: the 2026-11-30 bench set on by default (CARD_ALL, UAV_FOLD, waits, lazy compare, #3838 copy-back classes)\r",
+      "sha": "84bd61e",
+      "message": "Source launcher is scripts\\play-nvidia.ps1 (was play-foxhound.ps1); the Steam helper exe is gone, Steam starts victory.exe play; the launcher sets play's shader-key defaults so a preloaded cache is hit (#4067)",
       "author": "trustno1-coder",
-      "date": "2026-11-30T13:17:01Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/c71899d9e862e1f3b1383f78b7f5cc42a2c2a9cf"
+      "date": "2026-11-30T16:17:39Z",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/84bd61e2c73e84933796bf8ede1a3343e64b26b1"
     },
     {
       "projectName": "XCL",
