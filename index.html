@@ -1587,6 +1587,20 @@
         const fbInput = document.getElementById("firebaseUrlInput");
         if (fbInput && state.firebaseUrl) fbInput.value = state.firebaseUrl;
       } catch (e) {}
+
+      try {
+        const savedAcct = localStorage.getItem(ACCOUNT_KEY);
+        if (savedAcct) {
+          const parsedAcct = JSON.parse(savedAcct);
+          if (parsedAcct && parsedAcct.username) {
+            state.currentUser = parsedAcct;
+            state.usersDirectory[parsedAcct.username.toLowerCase()] = parsedAcct;
+          }
+        }
+        if (localStorage.getItem(ADMIN_AUTH_KEY) === "1") {
+          state.isAdmin = true;
+        }
+      } catch (e) {}
     }
 
     function saveCustomProjects() {
@@ -3587,13 +3601,7 @@ jobs:
         document.getElementById(id).addEventListener("change", evaluateSystem);
       });
       document.getElementById("runSysCheckBtn").addEventListener("click", () => {
-        try {
-      const savedAcct = localStorage.getItem(ACCOUNT_KEY);
-      if (savedAcct) state.currentUser = JSON.parse(savedAcct);
-      if (localStorage.getItem(ADMIN_AUTH_KEY) === "1") state.isAdmin = true;
-    } catch (e) {}
-    updateAccountUI();
-    evaluateSystem();
+            evaluateSystem();
         showToast("Sistem analizi güncellendi!");
       });
       document.getElementById("askAiAboutSysBtn").addEventListener("click", () => {
@@ -3664,6 +3672,7 @@ jobs:
 
     // Başlat
     loadPersistedData();
+    updateAccountUI();
     renderMilestones();
     renderProjects();
     renderChat();
