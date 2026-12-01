@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T13:07:53.225Z",
+  "updatedAt": "2026-12-01T16:14:31.946Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -102,9 +102,9 @@
       ],
       "verification": "portwatch",
       "stats": {
-        "stars": 11190,
-        "forks": 3306,
-        "openIssues": 2047,
+        "stars": 11284,
+        "forks": 3330,
+        "openIssues": 2110,
         "createdAt": "2026-11-25T23:35:29Z",
         "pushedAt": "2026-12-01T02:44:07Z",
         "archived": false,
@@ -217,7 +217,7 @@
       },
       "verification": "portwatch",
       "stats": {
-        "stars": 1737,
+        "stars": 1738,
         "forks": 254,
         "openIssues": 227,
         "createdAt": "2026-11-25T12:14:33Z",
@@ -713,9 +713,9 @@
         "fxceless/victory-gta6"
       ],
       "stats": {
-        "stars": 3393,
-        "forks": 1007,
-        "openIssues": 1225,
+        "stars": 3392,
+        "forks": 1005,
+        "openIssues": 1226,
         "createdAt": "2026-11-24T18:02:37Z",
         "pushedAt": "2026-12-01T09:21:14Z",
         "archived": false,
@@ -764,9 +764,9 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 14654,
-        "forks": 2701,
-        "openIssues": 2509,
+        "stars": 14660,
+        "forks": 2706,
+        "openIssues": 2499,
         "createdAt": "2026-11-23T21:47:25Z",
         "pushedAt": "2026-11-25T23:27:48Z",
         "commits7d": 100,
@@ -822,8 +822,8 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1842,
-        "forks": 121,
+        "stars": 1841,
+        "forks": 120,
         "openIssues": 54,
         "createdAt": "2026-11-21T08:08:39Z",
         "pushedAt": "2026-11-25T13:47:56Z",
@@ -880,11 +880,11 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 8947,
-        "forks": 1248,
-        "openIssues": 2009,
+        "stars": 8950,
+        "forks": 1246,
+        "openIssues": 1876,
         "createdAt": "2026-11-20T20:03:21Z",
-        "pushedAt": "2026-12-01T11:23:53Z",
+        "pushedAt": "2026-12-01T14:20:57Z",
         "commits7d": 100,
         "archived": false,
         "missing": false,
@@ -994,9 +994,9 @@
       "stats": {
         "stars": 419,
         "forks": 60,
-        "openIssues": 50,
+        "openIssues": 45,
         "createdAt": "2026-11-21T12:07:28Z",
-        "pushedAt": "2026-12-01T03:22:53Z",
+        "pushedAt": "2026-12-01T14:18:44Z",
         "commits7d": 100,
         "archived": false,
         "missing": false
@@ -1240,8 +1240,8 @@
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 11245,
-      "forks": 3320,
+      "stars": 11348,
+      "forks": 3339,
       "pushedAt": "2026-12-01T02:44:07Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
@@ -1263,8 +1263,8 @@
     },
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 2278,
-      "forks": 338,
+      "stars": 2457,
+      "forks": 358,
       "pushedAt": "2026-12-01T11:53:09Z",
       "lastCommit": {
         "projectName": "foxhound",
@@ -1310,36 +1310,42 @@
     },
     "ZigZagBoi1/ScarlettPort": {
       "httpStatus": 200,
-      "stars": 2018,
-      "forks": 271,
-      "pushedAt": "2026-11-30T19:23:59Z",
+      "stars": 2072,
+      "forks": 279,
+      "pushedAt": "2026-12-01T15:17:03Z",
       "lastCommit": {
         "projectName": "ScarlettPort",
         "repo": "ZigZagBoi1/ScarlettPort",
-        "sha": "3462484",
-        "message": "build(deps): bump actions/checkout from 4 to 7 (#878)",
-        "author": "dependabot[bot]",
-        "date": "2026-11-30T19:23:48Z",
-        "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/346248457c53b65c6185028544929ab3de6dd8b5",
+        "sha": "f89da8f",
+        "message": "Add RecompLauncher support: recomplauncher.json, release ZIP, badge (#893)",
+        "author": "Ruben Ripalda",
+        "date": "2026-12-01T15:17:03Z",
+        "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/f89da8fdf350bb3a87d82df10312cc96da2da09b",
         "files": [
-          {
-            "filename": ".github/workflows/ci.yml",
-            "status": "modified",
-            "additions": 6,
-            "deletions": 6
-          },
           {
             "filename": ".github/workflows/release.yml",
             "status": "modified",
-            "additions": 1,
+            "additions": 2,
             "deletions": 1
+          },
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 2,
+            "deletions": 0
+          },
+          {
+            "filename": "recomplauncher.json",
+            "status": "added",
+            "additions": 29,
+            "deletions": 0
           }
         ]
       }
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 695,
+      "stars": 696,
       "forks": 142,
       "pushedAt": "2026-11-29T01:52:25Z",
       "lastCommit": {
@@ -1362,8 +1368,8 @@
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14657,
-      "forks": 2703,
+      "stars": 14664,
+      "forks": 2710,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -1385,29 +1391,41 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8949,
-      "forks": 1248,
-      "pushedAt": "2026-12-01T13:02:18Z",
+      "stars": 8956,
+      "forks": 1246,
+      "pushedAt": "2026-12-01T16:13:40Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "b2b1f10",
-        "message": "Merge pull request #3156 from Raul-Paiva/d3d12x/residency-priorities",
-        "author": "throny",
-        "date": "2026-12-01T12:23:01Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/b2b1f109d27e746a62ec95b04dd1f9924452e682",
+        "sha": "6bfb5c5",
+        "message": "Merge pull request #3536 from lucsoft/pr/indirect-guard-dxc",
+        "author": "capy-ai[bot]",
+        "date": "2026-12-01T15:11:34Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/6bfb5c5153ccc23517daf30aa1071ddb0fadb53c",
         "files": [
           {
-            "filename": "crates/xcl/src/hle/d3d12x/sparse.rs",
+            "filename": "crates/xcl/src/gpu/recomp/pso.rs",
             "status": "modified",
-            "additions": 2,
-            "deletions": 0
+            "additions": 7,
+            "deletions": 2
           },
           {
-            "filename": "crates/xcl/src/hle/d3d12x/vram.rs",
+            "filename": "crates/xcl/src/hle/d3d12x/bind.rs",
             "status": "modified",
-            "additions": 148,
-            "deletions": 1
+            "additions": 34,
+            "deletions": 6
+          },
+          {
+            "filename": "crates/xcl/src/hle/d3d12x/indirect_guard.rs",
+            "status": "modified",
+            "additions": 66,
+            "deletions": 15
+          },
+          {
+            "filename": "crates/xcl/src/hle/d3d12x/real/dispatch_chain.rs",
+            "status": "modified",
+            "additions": 126,
+            "deletions": 5
           }
         ]
       }
@@ -1443,8 +1461,8 @@
     },
     "fxceless/victory-fork": {
       "httpStatus": 200,
-      "stars": 3393,
-      "forks": 1005,
+      "stars": 3396,
+      "forks": 1004,
       "pushedAt": "2026-12-01T09:21:14Z",
       "lastCommit": {
         "projectName": "hyphennn",
@@ -1472,7 +1490,7 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1841,
+      "stars": 1842,
       "forks": 120,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
@@ -1541,53 +1559,53 @@
     },
     "brcly/TuxBox": {
       "httpStatus": 200,
-      "stars": 420,
-      "forks": 60,
-      "pushedAt": "2026-12-01T03:22:53Z",
+      "stars": 419,
+      "forks": 61,
+      "pushedAt": "2026-12-01T16:10:16Z",
       "lastCommit": {
         "projectName": "TuxBox",
         "repo": "brcly/TuxBox",
-        "sha": "717a74c",
-        "message": "d3d12: pipeline direct index fix (#610)",
-        "author": "Pavel Kirilin",
-        "date": "2026-12-01T03:22:53Z",
-        "url": "https://github.com/brcly/TuxBox/commit/717a74c4af65d522e899d6c1a33fbd9d8eda357a",
+        "sha": "6010fc8",
+        "message": "xshader: let a loop around a shared exchange step over code with a wave vote",
+        "author": "brcly",
+        "date": "2026-12-01T16:10:06Z",
+        "url": "https://github.com/brcly/TuxBox/commit/6010fc8842175cae3ee7486748f68f608f727438",
         "files": [
           {
-            "filename": "examples/lanes/README.md",
-            "status": "modified",
-            "additions": 3,
+            "filename": "tools/check_compute_swizzle_loop_step.py",
+            "status": "added",
+            "additions": 164,
             "deletions": 0
           },
           {
-            "filename": "examples/lanes/selftest.cpp",
+            "filename": "tools/check_translator_gpu.py",
             "status": "modified",
-            "additions": 19,
-            "deletions": 4
+            "additions": 1,
+            "deletions": 0
           },
           {
-            "filename": "project_tuxbox/verify.py",
-            "status": "modified",
-            "additions": 6,
-            "deletions": 1
+            "filename": "tools/shader-compiler/examples/compute_swizzle_loop_step.rs",
+            "status": "added",
+            "additions": 17,
+            "deletions": 0
           },
           {
-            "filename": "runtime/d3d12/src/device/graphics.rs",
+            "filename": "tools/shader-compiler/examples/support/compute_swizzle_fixture.rs",
             "status": "modified",
-            "additions": 83,
-            "deletions": 3
+            "additions": 50,
+            "deletions": 0
           },
           {
-            "filename": "runtime/d3d12/src/device/mesh_table.rs",
-            "status": "modified",
-            "additions": 61,
-            "deletions": 22
+            "filename": "tools/shader-compiler/src/hlsl/driver/exchange_loop.rs",
+            "status": "added",
+            "additions": 62,
+            "deletions": 0
           },
           {
-            "filename": "tests/test_lanes_raster.py",
+            "filename": "tools/shader-compiler/src/hlsl/driver/mod.rs",
             "status": "modified",
-            "additions": 2,
-            "deletions": 2
+            "additions": 1,
+            "deletions": 0
           }
         ]
       }
@@ -1598,25 +1616,113 @@
   },
   "commits": [
     {
-      "projectName": "XCL",
-      "repo": "xcl-dev/xcl",
-      "sha": "b2b1f10",
-      "message": "Merge pull request #3156 from Raul-Paiva/d3d12x/residency-priorities",
-      "author": "throny",
-      "date": "2026-12-01T12:23:01Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/b2b1f109d27e746a62ec95b04dd1f9924452e682",
+      "projectName": "TuxBox",
+      "repo": "brcly/TuxBox",
+      "sha": "6010fc8",
+      "message": "xshader: let a loop around a shared exchange step over code with a wave vote",
+      "author": "brcly",
+      "date": "2026-12-01T16:10:06Z",
+      "url": "https://github.com/brcly/TuxBox/commit/6010fc8842175cae3ee7486748f68f608f727438",
       "files": [
         {
-          "filename": "crates/xcl/src/hle/d3d12x/sparse.rs",
+          "filename": "tools/check_compute_swizzle_loop_step.py",
+          "status": "added",
+          "additions": 164,
+          "deletions": 0
+        },
+        {
+          "filename": "tools/check_translator_gpu.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "tools/shader-compiler/examples/compute_swizzle_loop_step.rs",
+          "status": "added",
+          "additions": 17,
+          "deletions": 0
+        },
+        {
+          "filename": "tools/shader-compiler/examples/support/compute_swizzle_fixture.rs",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 0
+        },
+        {
+          "filename": "tools/shader-compiler/src/hlsl/driver/exchange_loop.rs",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0
+        },
+        {
+          "filename": "tools/shader-compiler/src/hlsl/driver/mod.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        }
+      ]
+    },
+    {
+      "projectName": "ScarlettPort",
+      "repo": "ZigZagBoi1/ScarlettPort",
+      "sha": "f89da8f",
+      "message": "Add RecompLauncher support: recomplauncher.json, release ZIP, badge (#893)",
+      "author": "Ruben Ripalda",
+      "date": "2026-12-01T15:17:03Z",
+      "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/f89da8fdf350bb3a87d82df10312cc96da2da09b",
+      "files": [
+        {
+          "filename": ".github/workflows/release.yml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1
+        },
+        {
+          "filename": "README.md",
           "status": "modified",
           "additions": 2,
           "deletions": 0
         },
         {
-          "filename": "crates/xcl/src/hle/d3d12x/vram.rs",
+          "filename": "recomplauncher.json",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0
+        }
+      ]
+    },
+    {
+      "projectName": "XCL",
+      "repo": "xcl-dev/xcl",
+      "sha": "6bfb5c5",
+      "message": "Merge pull request #3536 from lucsoft/pr/indirect-guard-dxc",
+      "author": "capy-ai[bot]",
+      "date": "2026-12-01T15:11:34Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/6bfb5c5153ccc23517daf30aa1071ddb0fadb53c",
+      "files": [
+        {
+          "filename": "crates/xcl/src/gpu/recomp/pso.rs",
           "status": "modified",
-          "additions": 148,
-          "deletions": 1
+          "additions": 7,
+          "deletions": 2
+        },
+        {
+          "filename": "crates/xcl/src/hle/d3d12x/bind.rs",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 6
+        },
+        {
+          "filename": "crates/xcl/src/hle/d3d12x/indirect_guard.rs",
+          "status": "modified",
+          "additions": 66,
+          "deletions": 15
+        },
+        {
+          "filename": "crates/xcl/src/hle/d3d12x/real/dispatch_chain.rs",
+          "status": "modified",
+          "additions": 126,
+          "deletions": 5
         }
       ]
     },
@@ -1702,53 +1808,6 @@
       ]
     },
     {
-      "projectName": "TuxBox",
-      "repo": "brcly/TuxBox",
-      "sha": "717a74c",
-      "message": "d3d12: pipeline direct index fix (#610)",
-      "author": "Pavel Kirilin",
-      "date": "2026-12-01T03:22:53Z",
-      "url": "https://github.com/brcly/TuxBox/commit/717a74c4af65d522e899d6c1a33fbd9d8eda357a",
-      "files": [
-        {
-          "filename": "examples/lanes/README.md",
-          "status": "modified",
-          "additions": 3,
-          "deletions": 0
-        },
-        {
-          "filename": "examples/lanes/selftest.cpp",
-          "status": "modified",
-          "additions": 19,
-          "deletions": 4
-        },
-        {
-          "filename": "project_tuxbox/verify.py",
-          "status": "modified",
-          "additions": 6,
-          "deletions": 1
-        },
-        {
-          "filename": "runtime/d3d12/src/device/graphics.rs",
-          "status": "modified",
-          "additions": 83,
-          "deletions": 3
-        },
-        {
-          "filename": "runtime/d3d12/src/device/mesh_table.rs",
-          "status": "modified",
-          "additions": 61,
-          "deletions": 22
-        },
-        {
-          "filename": "tests/test_lanes_raster.py",
-          "status": "modified",
-          "additions": 2,
-          "deletions": 2
-        }
-      ]
-    },
-    {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
       "sha": "5fabb46",
@@ -1762,29 +1821,6 @@
           "status": "modified",
           "additions": 367,
           "deletions": 92
-        }
-      ]
-    },
-    {
-      "projectName": "ScarlettPort",
-      "repo": "ZigZagBoi1/ScarlettPort",
-      "sha": "3462484",
-      "message": "build(deps): bump actions/checkout from 4 to 7 (#878)",
-      "author": "dependabot[bot]",
-      "date": "2026-11-30T19:23:48Z",
-      "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/346248457c53b65c6185028544929ab3de6dd8b5",
-      "files": [
-        {
-          "filename": ".github/workflows/ci.yml",
-          "status": "modified",
-          "additions": 6,
-          "deletions": 6
-        },
-        {
-          "filename": ".github/workflows/release.yml",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
         }
       ]
     },
