@@ -1,10 +1,1247 @@
 {
-  "updatedAt": "2026-12-01T05:52:14.227Z",
+  "updatedAt": "2026-12-01T07:28:18.186Z",
+  "source": "PortWatch VI & Lab + GitHub",
+  "portwatchProjects": [
+    {
+      "id": "kelvaroq",
+      "name": "Kelvaroq",
+      "repo": "stellarr-studio/kelvaroq",
+      "branch": "main",
+      "proof": {
+        "label": "36-minute external playtest",
+        "url": "https://github.com/fablinoo/kelvaroq#external-playtest-one-36-minute-session"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "Kelvaroq is a public Rust runtime built on VIctory and victory-fork. It adds rendering patches and measured submission improvements, and runs GTA VI through the prologue and first mission.",
+      "highlights": [
+        "Public source under GPL-3.0, with pinned upstream revisions and a documented patch series",
+        "The prologue is playable at about 10 fps, with 7-8 fps in heavier views",
+        "An external 36-minute RTX 4090 playtest reached the first mission without a crash"
+      ],
+      "blockers": [
+        "CPU submission and synchronization remain the main bottleneck",
+        "Missing shader pipelines, 7% dropped draws and VRAM pressure remain",
+        "One-session stability evidence and two-platform performance measurements are limited"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.25,
+        "render": 0.25,
+        "fps": 10,
+        "stability": 0.8
+      },
+      "basedOn": [
+        "marvis",
+        "victory-gta6"
+      ],
+      "stats": {
+        "stars": 694,
+        "forks": 142,
+        "openIssues": 28,
+        "createdAt": "2026-11-24T22:58:04Z",
+        "pushedAt": "2026-11-29T01:52:25Z",
+        "archived": false,
+        "missing": false,
+        "commits7d": 58,
+        "mentions7d": 1
+      },
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "2f7b5ad956cf8fa3cce5476b7689e433eb3dcb72942fd516e96d2cceb02ce693",
+      "readmeChangedAt": "2026-11-29"
+    },
+    {
+      "id": "victory-nvidia",
+      "name": "VIctory-NVIDIA",
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "branch": "main",
+      "tier": "tracked",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "An NVIDIA fork of VIctory on readmet3xt-lab's foxhound, with DLSS, frame generation and an in-game settings menu. PortWatch has verified it: about as playable as the leaders, at 20 fps without frame generation and without crashes.",
+      "highlights": [
+        "Platform in its README: GeForce RTX 5070 12 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11",
+        "20 fps without frame generation, no crashes, verified by PortWatch. README: 26-30 fps in the opening",
+        "DLSS upscaling and frame generation, 2x to 6x on RTX 50 cards, switched from an in-game F1 menu"
+      ],
+      "blockers": [
+        "No ray tracing by default; switching it on gives about 3 fps and a broken picture",
+        "Stutters, worst on a first run while shaders compile; frame generation needs an RTX 40 or later",
+        "Mostly foxhound's code; its release exe is unsigned and can't be checked against the source, so build it yourself"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.75,
+        "fps": 20,
+        "stability": 1
+      },
+      "basedOn": [
+        "marvis",
+        "victory-gta6",
+        "avatarmanz"
+      ],
+      "verification": "portwatch",
+      "stats": {
+        "stars": 11030,
+        "forks": 3266,
+        "openIssues": 1995,
+        "createdAt": "2026-11-25T23:35:29Z",
+        "pushedAt": "2026-12-01T02:44:07Z",
+        "archived": false,
+        "missing": false,
+        "commits7d": 100,
+        "mentions7d": 1
+      },
+      "assessedAt": "2026-11-27",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "fcd40c61526bf2610c3e8569ca90744c13648b930dc954fb5869fe5ba73e9e97",
+      "readmeChangedAt": "2026-12-01"
+    },
+    {
+      "id": "belobug",
+      "name": "Belobug",
+      "repo": null,
+      "nuked": {
+        "at": "2026-11-27",
+        "note": "Repository and GitHub account removed by GitHub on Nov 27 for a Terms of Service violation, confirmed by PortWatch. Its progress still counts in our overall number.",
+        "show": true,
+        "keepScore": true
+      },
+      "basedOn": [
+        "marvis"
+      ],
+      "evidence": "Verified by PortWatch",
+      "related": [
+        "Belobug/VIctory-Belobug-AMD"
+      ],
+      "link": "news/2026-11-27-belobug-dmca.html",
+      "byline": "Removed by GitHub · was public, based on VIctory",
+      "proof": {
+        "label": "Belo Top Dawg",
+        "url": "https://www.reddit.com/r/FitGirlRepack/comments/1y67xnd/belo_top_dawg/"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "AMD"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "Belobug's VIctory fork for AMD Radeon is very playable: about 22 fps on average with no crashes, and story progress rated 80%. Its code and GitHub account were removed by GitHub on 27 Nov for a Terms of Service violation, which PortWatch has confirmed.",
+      "highlights": [
+        "Platform: AMD Radeon RX 9070 XT 16 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11",
+        "Very playable: about 22 fps on average and no crashes, using about 30 GB of RAM and 12 GB of video memory",
+        "Lit open world with textures, people, vehicles, vegetation, water and sky; its picture is rated just below DexNom's",
+        "Owner reports ray-traced lighting now working on AMD",
+        "Plays through missions; story progress rated 80%, level with CGBJ",
+        "Built on VIctory's main and upstream pull requests"
+      ],
+      "blockers": [
+        "Code and GitHub account removed by GitHub on 27 Nov for a Terms of Service violation; nobody outside can test it",
+        "Its last public README reported 5-7 fps and called the build \"not playable yet\"",
+        "Tested on one AMD PC only; nothing on NVIDIA or Intel yet"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.8,
+        "fps": 22,
+        "stability": 1
+      },
+      "verification": "portwatch",
+      "stats": {},
+      "assessedAt": "2026-11-27",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "dexnom",
+      "name": "DexNom",
+      "repo": "DexNom/VIctory",
+      "branch": "main",
+      "tier": "tracked",
+      "gpu": [
+        "AMD"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "DexNom Runtime, a fork of VIctory for AMD Radeon, tested on a Radeon RX 7900 XTX. It builds on ZSlayerHQ's victory-world-runtime with its own fixes for shaders, texture streaming and GPU memory. PortWatch has seen it running with ray-traced lighting working, the first AMD build on our board to get it. Its picture is the best-rated on our board, though lighting and materials still have problems, and it plays through missions at about 3-4 fps (about 1 fps with ray tracing on), rarely crashing.",
+      "highlights": [
+        "Platform: AMD Radeon RX 7900 XTX, Windows x64",
+        "Ray-traced lighting working, seen by PortWatch: the first AMD build on our board to get it",
+        "Best-rated picture on our board; plays through missions",
+        "Translates 25,742 of the 25,758 shaders in its test archive; all 2,191 vertex shaders pass Microsoft's DXIL validator (its report)",
+        "Builds from source with its own Setup.cmd; no prebuilt downloads; GPL-3.0"
+      ],
+      "blockers": [
+        "About 1 fps with ray-traced lighting on; 3.5-4 fps indoors in Chapter 1's city without it (its test report)",
+        "Its README still calls ray-traced lighting experimental, and its test report finds interior lighting wrong (overexposed doorways, dark objects)",
+        "Tested on one AMD card only; not yet reproduced by others"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.5,
+        "render": 0.85,
+        "fps": 3,
+        "stability": 0.7
+      },
+      "verification": "portwatch",
+      "stats": {
+        "stars": 1738,
+        "forks": 256,
+        "openIssues": 227,
+        "createdAt": "2026-11-25T12:14:33Z",
+        "pushedAt": "2026-12-01T04:33:10Z",
+        "archived": false,
+        "missing": false,
+        "commits7d": 100
+      },
+      "assessedAt": "2026-11-25",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "dafbf225661daa776185c8501fe3750e82f1d347773ee283da9c3676f91b7847",
+      "readmeChangedAt": "2026-12-01"
+    },
+    {
+      "id": "zettrox",
+      "name": "ZETTROX",
+      "avatar": "assets/img/efforts/zettrox.jpg",
+      "repo": "Zettrox/ztrx",
+      "branch": "main",
+      "nuked": {
+        "at": "2026-11-25",
+        "note": "GitHub repo and the Zettrox account gone on Nov 25 (HTTP 404 by 17:26 UTC). No DMCA notice is published yet."
+      },
+      "proof": {
+        "label": "Watch the first kill",
+        "url": "https://www.reddit.com/r/FitGirlRepack/comments/1y4u9v2/first_kill/"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "ZETTROX's build of VIctory and hyphennn's victory-fork for NVIDIA cards. It plays from Lucia's prologue into Jason's first mission, \"Gone Fishing\", where PortWatch verified the first kill with a gun in GTA VI on PC. Rendering is still poor and it runs at about 2 fps, but it's playable and almost never crashes.",
+      "highlights": [
+        "Plays from Lucia's prologue into Jason's first mission, \"Gone Fishing\"",
+        "The first kill with a gun in GTA VI on PC, verified by PortWatch",
+        "Almost never crashes: its README reports 1 h 30 min+ without a crash",
+        "Prologue cleared: the first build on our board to reach that story step"
+      ],
+      "blockers": [
+        "Rendering is still poor: anything in shadow is black and bright scenes overexpose",
+        "Runs at about 2 fps (1-3 in its README)",
+        "Code published on 25 Nov; not yet reproduced by others"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.1,
+        "render": 0.3,
+        "fps": 2,
+        "stability": 0.8
+      },
+      "verification": "self-reported",
+      "stats": {
+        "stars": 1499,
+        "forks": 290,
+        "openIssues": 146,
+        "createdAt": "2026-11-25T01:12:08Z",
+        "pushedAt": "2026-11-25T01:12:15Z",
+        "archived": false,
+        "missing": true,
+        "commits7d": 100,
+        "missingStatus": 404
+      },
+      "assessedAt": "2026-11-25",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "2eb9e3fd0ccda3c2cb44d01b019007b3fe221061ae73aac011c9c3e4fa231490"
+    },
+    {
+      "id": "vitoriabr",
+      "name": "Uilian",
+      "repo": "uiliannn/VItoriaBr",
+      "branch": "main",
+      "tier": "tracked",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "Uilian's VItoriaBr, built on hyphennn's victory-fork with his own NVIDIA work and streamed live on YouTube. On stream it reaches Jason's first mission, \"Gone Fishing\", with poor rendering, up to 4 fps and few crashes.",
+      "highlights": [
+        "Reaches Jason's first mission, \"Gone Fishing\", on his live streams",
+        "Few crashes on stream",
+        "Menus, intro and saves at 30 fps on an NVIDIA RTX 5060 Ti (README)"
+      ],
+      "blockers": [
+        "Rendering is poor; shadowed areas are dark",
+        "Up to 4 fps",
+        "Its code now matches victory-fork's except for two small changes"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.1,
+        "render": 0.2,
+        "fps": 4,
+        "stability": 0.4
+      },
+      "verification": "self-reported",
+      "stats": {
+        "stars": 253,
+        "forks": 60,
+        "openIssues": 92,
+        "createdAt": "2026-11-24T10:05:17Z",
+        "pushedAt": "2026-11-27T10:40:21Z",
+        "archived": false,
+        "missing": true,
+        "commits7d": 100,
+        "missingStatus": 404
+      },
+      "assessedAt": "2026-11-25",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "e92cb924b01b32c4a4988a972f311800858447488a7c0e25b875a99d19f69849",
+      "readmeChangedAt": "2026-11-26"
+    },
+    {
+      "id": "avatarmanz",
+      "name": "AvatarManz",
+      "avatar": "assets/img/efforts/avatarmanz.jpg",
+      "repo": null,
+      "nuked": {
+        "at": "2026-11-27",
+        "note": "Repository and GitHub account removed by GitHub on Nov 27 for a Terms of Service violation, as with Belobug, confirmed by PortWatch. Its progress still counts in our overall number.",
+        "show": true,
+        "keepScore": true
+      },
+      "basedOn": [
+        "victory-gta6",
+        "dexnom",
+        "marvis",
+        "belobug"
+      ],
+      "evidence": "Verified by PortWatch",
+      "related": [
+        "avatarmanz/VIctory-7900XTX"
+      ],
+      "byline": "Removed by GitHub · was public, based on VIctory",
+      "proof": {
+        "label": "Video on Reddit",
+        "url": "https://www.reddit.com/r/FitGirlRepack/comments/1y5k8xu/actually_playable/"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "AMD"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "AvatarManz's VIctory fork for the AMD Radeon RX 7900 XTX, verified by PortWatch at about 16 fps on average, with sound. Its code and GitHub account were removed by GitHub on 27 Nov for a Terms of Service violation, as Belobug's were, which PortWatch has confirmed.",
+      "highlights": [
+        "Platform: AMD Radeon RX 7900 XTX, Intel Core i9-12900K, 64 GB RAM, Windows 11",
+        "About 16 fps on average in game, verified by PortWatch. Its README: 13-20 fps indoors in the prologue, 19-22 on the first boat mission, 30 in menus",
+        "41 minutes in one session without a crash (its README); sound works",
+        "Brought victory-fork, DexNom and Belobug together on VIctory, history and credits kept; GPL-3.0-or-later"
+      ],
+      "blockers": [
+        "Code and GitHub account removed by GitHub on 27 Nov for a Terms of Service violation; nobody outside can test it",
+        "Busy street chases drop to 6-10 fps, with single frames far longer; outdoors on foot runs at about 11-17 fps (its README)",
+        "Used 40-46 GB of memory (64 GB of RAM recommended); tested on one PC only, not reproduced by others"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.5,
+        "render": 0.7,
+        "fps": 16,
+        "stability": 0.9
+      },
+      "verification": "portwatch",
+      "stats": {},
+      "assessedAt": "2026-11-27",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "notnozy",
+      "name": "NotNozy",
+      "repo": null,
+      "basedOn": [],
+      "evidence": "Rumble stream",
+      "byline": "Streamed on Rumble · code not public",
+      "proof": {
+        "label": "Watch on Rumble",
+        "url": "https://rumble.com/v7iv98i-gta6-modding-stream.html"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "AMD"
+      ],
+      "summary": "A private build shown on NotNozy's \"GTA6 Modding Stream\" on Rumble. It looks about the same as AvatarManz's build; the owner rates its story progress at 80%. It runs on an AMD card. Code not public, and what it builds on isn't known.",
+      "highlights": [
+        "Looks about the same as AvatarManz's build, the leader on our board",
+        "Owner rates story progress at 80%",
+        "Runs on an AMD card"
+      ],
+      "blockers": [
+        "No measured frame rate, crash record or test PC given: the values follow AvatarManz's build, which it looks about the same as",
+        "Code is private, so nobody outside can test or reproduce it"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.7,
+        "fps": 16,
+        "stability": 0.9
+      },
+      "verification": "self-reported",
+      "stats": {},
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "doomsday",
+      "name": "Doomsday",
+      "avatar": "assets/img/efforts/doomsday.jpg",
+      "repo": null,
+      "basedOn": [],
+      "evidence": "Verified by PortWatch",
+      "byline": "Working in private · built on JoshuuDev's victory-amd",
+      "proof": {
+        "label": "Doomsday on X",
+        "url": "https://x.com/Stu9ao"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "AMD",
+        "NVIDIA"
+      ],
+      "summary": "A private group's build on JoshuuDev's victory-amd fork of VIctory, verified by PortWatch. It runs GTA VI with ray-traced lighting at about 3-5 fps, almost never crashes, and the owner rates its story progress at 80%. The in-game phone renders really well, and the map menu runs at a higher frame rate. It's built mostly for AMD and also works on NVIDIA, at a lower frame rate. Code not public.",
+      "highlights": [
+        "Ray-traced lighting at about 3-5 fps, verified by PortWatch",
+        "Almost never crashes; owner rates story progress at 80%",
+        "The in-game phone renders really well; the map menu runs at a higher frame rate",
+        "Runs mostly on AMD; also works on NVIDIA at a lower frame rate"
+      ],
+      "blockers": [
+        "Ray-traced lighting works, but textures look worse than DexNom's",
+        "About 3-5 fps",
+        "Code is private, so nobody outside can test or reproduce it"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.7,
+        "fps": 4,
+        "stability": 0.8
+      },
+      "verification": "portwatch",
+      "stats": {},
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "darkworldhm",
+      "name": "darkworldhm",
+      "repo": null,
+      "basedOn": [
+        "marvis"
+      ],
+      "evidence": "Rumble stream",
+      "byline": "Streamed on Rumble · built on a VIctory fork (which one isn't known)",
+      "proof": {
+        "label": "Watch on Rumble",
+        "url": "https://rumble.com/v7iwggw-gta-6-mooding-pc.html"
+      },
+      "tier": "tracked",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "summary": "A build shown on darkworldhm's Rumble stream on 25 Nov, running GTA VI's free roam at about 12-15 fps, swinging between 5 and 24: the highest frame rate on our board. The owner rates its story progress at 80%, and it hasn't crashed so far. The picture looks alright, with some texture or ray-tracing glitches. Reportedly on an NVIDIA RTX 50-series card. It's built on VIctory, but which fork isn't known. Code not public.",
+      "highlights": [
+        "About 12-15 fps in free roam, up to 24: the highest frame rate on our board",
+        "Owner rates story progress at 80%",
+        "No crashes seen so far"
+      ],
+      "blockers": [
+        "Frame rate swings between about 5 and 24 fps",
+        "Some texture or ray-tracing glitches",
+        "Code is private, so nobody outside can test or reproduce it"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.7,
+        "fps": 15,
+        "stability": 0.7
+      },
+      "verification": "self-reported",
+      "stats": {},
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "suri",
+      "name": "suri",
+      "avatar": "assets/img/efforts/suri.jpg",
+      "repo": null,
+      "basedOn": [
+        "victory-gta6"
+      ],
+      "evidence": "Confirmed by PortWatch",
+      "byline": "Working in private · built on hyphennn's victory-fork",
+      "tier": "tracked",
+      "summary": "A private build on hyphennn's victory-fork of VIctory. PortWatch confirmed a player moving around Lucia's prologue at about 3 fps; the owner now rates its story progress at 80%. Code is not public.",
+      "highlights": [
+        "PortWatch confirmed a player moving around, at about 3 fps",
+        "Owner rates story progress at 80%"
+      ],
+      "blockers": [
+        "Runs at about 3 fps",
+        "PortWatch only confirmed the prologue; 80% story progress is the owner's rating",
+        "Code is private, so nobody outside can test or reproduce it"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.7,
+        "fps": 3,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "stats": {},
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "omonkey",
+      "name": "omonkey",
+      "avatar": "assets/img/efforts/omonkey.jpg",
+      "repo": null,
+      "nuked": {
+        "at": "2026-11-25",
+        "note": "Taken down on Nov 25 (the owner's report). Its code was never public; Swaggely's Rumble channel, where it was streamed, still loaded at 18:18 UTC."
+      },
+      "basedOn": [
+        "victory-gta6"
+      ],
+      "evidence": "Live streams on Rumble",
+      "link": "news/2026-11-24-omonkey-shaders-prison.html",
+      "byline": "Streamed on Rumble by Swaggely · built on hyphennn's victory-fork (formerly victory-gta6)",
+      "tier": "tracked",
+      "summary": "A developer who streams all his work live on Rumble, through Swaggely's channel. GTA VI's shaders have started loading properly, and a player moves slowly around the opening prison scene at about 5 fps. No public code.",
+      "highlights": [
+        "GTA VI's shaders have started to load properly",
+        "A player moves around slowly in the opening scene, Lucia's prison",
+        "All of the development is streamed live on Rumble"
+      ],
+      "blockers": [
+        "Stuck in the opening prison scene",
+        "Runs at about 5 fps",
+        "No public code or build, so nobody can test it outside the streams"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0,
+        "render": 0.5,
+        "fps": 5,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "stats": {},
+      "assessedAt": "2026-11-24",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "cgbj",
+      "name": "CGBJ",
+      "avatar": "assets/img/efforts/cgbj.png",
+      "repo": null,
+      "basedOn": [
+        "marvis",
+        "xcl"
+      ],
+      "evidence": "Checked by PortWatch with the group",
+      "proof": {
+        "label": "Watch video",
+        "url": "https://v.redd.it/137k5pow5w3i1"
+      },
+      "link": "news/2026-11-24-cgbj-in-game.html",
+      "byline": "Private code · based on VIctory and XCL",
+      "tier": "tracked",
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "Private VIctory/XCL build, PortWatch-verified. Owner rates story progress at 80%, rendering 0.7 and stability 0.85. It averages 25 fps with 8 GB system RAM and 16 GB VRAM. Its code was public briefly and is offline now.",
+      "highlights": [
+        "Owner ratings: 80% story, rendering 0.7, stability 0.85",
+        "25 fps gameplay average"
+      ],
+      "blockers": [
+        "Minor visual glitches remain",
+        "Gameplay does not sustain 30 fps; 25 fps is the reported average",
+        "Code is private, so nobody outside the group can test or reproduce it"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0.8,
+        "render": 0.7,
+        "fps": 25,
+        "stability": 0.85
+      },
+      "verification": "portwatch",
+      "stats": {},
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": []
+    },
+    {
+      "id": "victory-gta6",
+      "name": "hyphennn",
+      "repo": "fxceless/victory-fork",
+      "branch": "main",
+      "tier": "tracked",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "hyphennn's fork of VIctory (formerly victory-gta6), with his own rendering and speed fixes. On his Rumble streams the prologue plays with ray-traced lighting, detailed textures and hair at about 3 fps; the README still lists shadows as black. Self-reported.",
+      "highlights": [
+        "Streams show the prologue with ray-traced lighting, detailed textures and hair",
+        "README: the first gameplay scene renders, with HUD, pause menu and pad input working",
+        "Its own fixes to meshlet culling, descriptor tables and untranslated shaders, on top of VIctory"
+      ],
+      "blockers": [
+        "About 3 fps on the streams; its README now measures 8-10 fps in the first rooms, with optional switches",
+        "The README hasn't caught up with the streams: it says shadows are black and ray tracing lights nothing yet",
+        "Tested on one PC (RTX 4070); not reproduced by others yet"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0,
+        "render": 0.7,
+        "fps": 3,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "related": [
+        "fxceless/victory-gta6"
+      ],
+      "stats": {
+        "stars": 3391,
+        "forks": 1008,
+        "openIssues": 1233,
+        "createdAt": "2026-11-24T18:02:37Z",
+        "pushedAt": "2026-11-28T13:25:51Z",
+        "archived": false,
+        "missing": false,
+        "commits7d": 100
+      },
+      "assessedAt": "2026-11-24",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "b7c800f74842c1d266e7f10d0ebb5c9548c379b8b83ba16248431d3002295221",
+      "readmeChangedAt": "2026-11-28"
+    },
+    {
+      "id": "marvis",
+      "name": "VIctory",
+      "repo": "Marvisak/VIctory",
+      "branch": "main",
+      "tier": "tracked",
+      "gpu": [
+        "AMD"
+      ],
+      "approach": "Compatibility layer",
+      "target": "GTA VI only",
+      "summary": "Marvis's Rust layer runs GTA VI natively. The owner reports controlled gameplay is now reachable, though the build remains unstable; the README still says it is not playable and reports about 1 fps in the world.",
+      "highlights": [
+        "README reports first-boot screens, intro video, start screen and saves working at 30 fps",
+        "Intro cutscene drawn textured and lit, with hair, sky and depth of field",
+        "Owner reports player-controlled gameplay is now reachable, but remains unstable"
+      ],
+      "blockers": [
+        "About 1 fps; ray-traced shadows and indirect light are missing",
+        "Tested on one machine (AMD RX 6700 XT); not reproduced by others yet",
+        "README still says not playable; the new gameplay report has not yet been reproduced"
+      ],
+      "provenOn": null,
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 1,
+        "playable": 1,
+        "story": 0,
+        "render": 0,
+        "fps": 1,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "stats": {
+        "stars": 14633,
+        "forks": 2701,
+        "openIssues": 2505,
+        "createdAt": "2026-11-23T21:47:25Z",
+        "pushedAt": "2026-11-25T23:27:48Z",
+        "commits7d": 100,
+        "archived": false,
+        "missing": false,
+        "mentions7d": 1
+      },
+      "assessedAt": "2026-11-26",
+      "assessedBy": "manual",
+      "claims": [],
+      "readmeSha": "7aa3bf9a409402b32f6d645b36cf90277c790b174f7264d210f018959dc41402",
+      "readmeChangedAt": "2026-11-26"
+    },
+    {
+      "id": "xbox-emulator",
+      "name": "xbox-emulator",
+      "repo": "omonkeyz/xbox-emulator",
+      "branch": "main",
+      "tier": "watchlist",
+      "approach": "Compatibility runtime",
+      "target": "Any Xbox Series game",
+      "summary": "Rust runtime that runs dumped Xbox Series builds as normal Windows processes, continuing the TomBox project. It reports Trackmania races driving at about 60 fps and Terraria reaching its world, plus Fortnite's lobby. Self-reported.",
+      "highlights": [
+        "Reports Trackmania races driving at ~60 fps with keyboard and controller",
+        "Reports Terraria reaching its world at 60 fps; Fortnite boots to the Battle Royale lobby",
+        "Already examined GTA VI's 26,503 shaders: a 4,000-shader sample disassembles cleanly"
+      ],
+      "blockers": [
+        "A third of GTA VI vertex shaders translate; its mesh shaders need the executable's binding data",
+        "3D scenes still wrong: black video and streamed textures, dark lighting passes",
+        "GTA VI not run: the executable is missing"
+      ],
+      "groundwork": {
+        "loader": 0.85,
+        "shaders": 0.35,
+        "graphics": 0.7,
+        "proven": 0.8
+      },
+      "provenOn": "Trackmania: races drive; Terraria: in-world; Fortnite: lobby (self-reported)",
+      "gta": {
+        "loads": 0,
+        "boots": 0,
+        "menu": 0,
+        "world": 0,
+        "playable": 0,
+        "story": 0,
+        "render": 0,
+        "fps": 0,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "related": [
+        "drycheetah84/TomBox"
+      ],
+      "stats": {
+        "stars": 1841,
+        "forks": 121,
+        "openIssues": 54,
+        "createdAt": "2026-11-21T08:08:39Z",
+        "pushedAt": "2026-11-25T13:47:56Z",
+        "commits7d": 100,
+        "archived": false,
+        "missing": false
+      },
+      "assessedAt": "2026-11-23",
+      "assessedBy": "claude",
+      "readmeSha": "bd169712dd4dc6d36ca44a2e90a599351c7f52e4dc94c164993f2d4792a0d650",
+      "claims": [],
+      "readmeChangedAt": "2026-11-23"
+    },
+    {
+      "id": "xcl",
+      "name": "XCL",
+      "repo": "xcl-dev/xcl",
+      "branch": "main",
+      "tier": "tracked",
+      "gpu": [
+        "AMD",
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "Any Xbox Series game",
+      "summary": "Wine-style layer running game code natively. On its main branch GTA VI gets past its menus into the world for several testers, but the screen stays on a loading spinner and a GPU watchdog ends the run. Unverified.",
+      "highlights": [
+        "Several testers' runs reach GTA VI's world: the game's own state reads \"Game Running\", peds and vehicles spawned",
+        "Menus at 30 fps; past them the intro video plays and the world streams in",
+        "All 26,698 RDNA2 programs in GTA VI's shader pack become HLSL; samples compile to DXIL"
+      ],
+      "blockers": [
+        "README: an unmerged NVIDIA branch reaches the world at about 5 fps, with parts of the picture missing",
+        "The game's GPU watchdog ends each run 3 to 14 minutes in, on AMD and NVIDIA",
+        "Pipeline builds fall behind at world load, and BCPack-compressed textures aren't decoded yet"
+      ],
+      "groundwork": {
+        "loader": 0.9,
+        "shaders": 0.9,
+        "graphics": 0.85,
+        "proven": 0.9
+      },
+      "provenOn": "Minecraft Preview and Unicorn Overlord: playable",
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 1,
+        "world": 0.5,
+        "playable": 0,
+        "story": 0,
+        "render": 0,
+        "fps": 0,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "stats": {
+        "stars": 8941,
+        "forks": 1249,
+        "openIssues": 2019,
+        "createdAt": "2026-11-20T20:03:21Z",
+        "pushedAt": "2026-12-01T05:17:01Z",
+        "commits7d": 100,
+        "archived": false,
+        "missing": false,
+        "mentions7d": 1
+      },
+      "assessedAt": "2026-11-24",
+      "assessedBy": "claude",
+      "readmeSha": "6a9843d204e49eda9048ca9b6f638269ea2e939727bffedd6eae40792baa6b05",
+      "claims": [],
+      "readmeChangedAt": "2026-12-01"
+    },
+    {
+      "id": "scarlettx",
+      "name": "ScarlettX",
+      "repo": "Freminet/ScarlettX",
+      "branch": "main",
+      "tier": "watchlist",
+      "approach": "HLE emulator",
+      "target": "Any Xbox Series game",
+      "summary": "Clean-room high-level emulator of the Scarlett OS and GDK runtime. It reports two retail Xbox Series games, Concept Destruction and Unicorn Overlord, playable on Windows.",
+      "highlights": [
+        "Concept Destruction and Unicorn Overlord reported playable on a hardware GPU",
+        "281 of 422 tracked functions done; 42 of 46 Concept Destruction bring-up milestones",
+        "Controller input, audio output and saves work in Concept Destruction"
+      ],
+      "blockers": [
+        "No RDNA2 shader lifting yet (0%). GTA VI ships precompiled console shaders",
+        "Xbox unified memory and full kernelx not started",
+        "Game results are self-reported and not yet reproduced"
+      ],
+      "groundwork": {
+        "loader": 0.8,
+        "shaders": 0,
+        "graphics": 0.6,
+        "proven": 0.85
+      },
+      "provenOn": "Concept Destruction and Unicorn Overlord: playable",
+      "gta": {
+        "loads": 0,
+        "boots": 0,
+        "menu": 0,
+        "world": 0,
+        "playable": 0,
+        "story": 0,
+        "render": 0,
+        "fps": 0,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "stats": {
+        "stars": 268,
+        "forks": 26,
+        "openIssues": 38,
+        "createdAt": "2026-11-20T06:54:47Z",
+        "pushedAt": "2026-11-22T10:38:07Z",
+        "commits7d": 0,
+        "archived": false,
+        "missing": false
+      },
+      "assessedAt": "2026-11-22",
+      "assessedBy": "claude",
+      "readmeSha": "d6881fdffe0e3afee79751e1cc5e23b817bce89a59041b24a509f90e208c1dec",
+      "claims": [],
+      "readmeChangedAt": "2026-11-22"
+    },
+    {
+      "id": "tuxbox",
+      "name": "TuxBox",
+      "repo": "brcly/TuxBox",
+      "branch": "main",
+      "tier": "watchlist",
+      "gpu": [
+        "NVIDIA"
+      ],
+      "approach": "Compatibility layer",
+      "target": "Any Xbox Series game",
+      "summary": "Native-first layer for unpacked Xbox Series games, tested mostly on Linux through Proton. GTA VI reported its own state as \"Game Running\" in the story intro before crashing after about ten minutes, but no picture past the player-selection prompt is shown. Self-reported.",
+      "highlights": [
+        "A recorded GTA VI run reached the story intro script (\"Game Running\", frame 10,146) before crashing",
+        "The Matrix Awakens reached the highway chase and open city in Linux tests at reduced settings",
+        "Ships a small test game (Lanes) that uses its Xbox graphics, memory and input libraries"
+      ],
+      "blockers": [
+        "Images, input and frame times of the story-intro run aren't verified; the crash cause is unknown",
+        "12,087 of 16,868 captured GTA VI shader requests compile; large compute shaders take minutes",
+        "Windows support still in development; results not yet reproduced"
+      ],
+      "groundwork": {
+        "loader": 0.6,
+        "shaders": 0.3,
+        "graphics": 0.5,
+        "proven": 0.6
+      },
+      "provenOn": "The Matrix Awakens: menu + cinematic (Linux)",
+      "gta": {
+        "loads": 1,
+        "boots": 1,
+        "menu": 0,
+        "world": 0,
+        "playable": 0,
+        "story": 0,
+        "render": 0,
+        "fps": 0,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "stats": {
+        "stars": 416,
+        "forks": 60,
+        "openIssues": 44,
+        "createdAt": "2026-11-21T12:07:28Z",
+        "pushedAt": "2026-12-01T03:22:53Z",
+        "commits7d": 100,
+        "archived": false,
+        "missing": false
+      },
+      "assessedAt": "2026-11-25",
+      "assessedBy": "claude",
+      "readmeSha": "30e1b5ed1aad449b063df3bc85c3c6a9a944ccae4ba4771c75a58d19d12e9098",
+      "claims": [],
+      "readmeChangedAt": "2026-12-01"
+    },
+    {
+      "id": "americas-recomp",
+      "name": "americas-recomp",
+      "repo": "realdody/americas-recomp",
+      "branch": "xbox-series",
+      "tier": "tracked",
+      "approach": "Relinker + shader recompiler",
+      "target": "GTA VI first",
+      "summary": "Fork of AnyPS5 that tested whether the PS5 port tool's RDNA2 shader recompiler can handle the Xbox game. Taken offline on Nov 23: the repo answers 404, its owner's account is still active, and no DMCA notice is published.",
+      "nuked": {
+        "at": "2026-11-23",
+        "note": "GitHub repo gone since about 22:00 UTC on Nov 23 (HTTP 404). Its owner's account is still active and no DMCA notice is published, so it was likely deleted or made private."
+      },
+      "highlights": [
+        "Valid SPIR-V for 100% of vertex, 99.97% of pixel, 99.99% of mesh and 99.6% of compute shaders",
+        "Recompiled shaders checked bit-for-bit against an independent CPU interpreter on a GPU",
+        "xgameruntime stand-in implements 388 of 398 methods; all 611 DLL imports resolve"
+      ],
+      "blockers": [
+        "Repository gone from GitHub since Nov 23 (HTTP 404); its owner's account is still active",
+        "No frame rendered yet",
+        "Vertex layout, blend and descriptor state come from the executable"
+      ],
+      "groundwork": {
+        "loader": 0.65,
+        "shaders": 0.9,
+        "graphics": 0.3,
+        "proven": 0
+      },
+      "provenOn": null,
+      "gta": {
+        "loads": 0,
+        "boots": 0,
+        "menu": 0,
+        "world": 0,
+        "playable": 0,
+        "story": 0,
+        "render": 0,
+        "fps": 0,
+        "stability": "unknown"
+      },
+      "verification": "self-reported",
+      "related": [
+        "boykopovar/AnyPS5"
+      ],
+      "stats": {
+        "stars": 586,
+        "forks": 89,
+        "openIssues": 22,
+        "createdAt": "2026-11-20T15:33:20Z",
+        "pushedAt": "2026-11-23T10:03:50Z",
+        "commits7d": 100,
+        "archived": false,
+        "missing": true,
+        "missingStatus": 404
+      },
+      "assessedAt": "2026-11-23",
+      "assessedBy": "claude",
+      "readmeSha": "12c7930af7957f9fe62fdcb2d904d17e36f7e458bc85494d874e1e60177abace",
+      "claims": [],
+      "readmeChangedAt": "2026-11-22"
+    }
+  ],
+  "portwatchNews": [
+    {
+      "id": "2026-11-29-portwatch-lab",
+      "date": "2026-11-29",
+      "publishedAt": "2026-11-29T22:14:22Z",
+      "category": "Lab",
+      "title": "PortWatch Lab is here: test GTA VI's PC builds yourself",
+      "dek": "Run a build on your own PC, report how it went, and help us build a community score, starting with VIctory-NVIDIA and DexNom.",
+      "body": [
+        "PortWatch Lab is open. Until now, every number on our board came from us: we read the code, watched the footage and checked the claims. The Lab brings in the people who actually run these builds. Log in with your Fluxer account, save your PC's specs once, then tell us how a build ran on your machine.",
+        "Every test follows one rule, so results from different PCs can be compared: rendered at 1440p and upscaled to a 4K output (DLSS or FSR on Quality, XeSS on Ultra Quality), with no frame generation of any kind. Ray tracing can be on or off, as long as you say which. A screenshot or a frame-time log backs your report up.",
+        "Reports become a community score for each build, shown in a new experimental bar under our main one. It's a trial: while it collects data, it doesn't change the main progress bar or the race. Testers earn levels on our Fluxer server as their reports hold up, and Trusted Testers can put new builds forward.",
+        "The first two builds open for testing are VIctory-NVIDIA and DexNom. Join the PortWatch Lab server on Fluxer, a free, open-source Discord alternative, to compare results, get help and hear when new builds open."
+      ],
+      "sources": [
+        {
+          "outlet": "PortWatch Lab",
+          "title": "Test a build",
+          "url": "https://portwatch-vi.xyz/lab/"
+        },
+        {
+          "outlet": "Fluxer",
+          "title": "Join the PortWatch Lab server",
+          "url": "https://fluxer.gg/OnlxqoHf"
+        }
+      ],
+      "image": null,
+      "by": "announcement"
+    },
+    {
+      "id": "2026-11-27-belobug-dmca",
+      "date": "2026-11-27",
+      "publishedAt": "2026-11-27T18:33:11Z",
+      "category": "Takedown",
+      "title": "Exclusive: GitHub removes Belobug's GTA VI build over its Terms of Service",
+      "dek": "The repository and GitHub account behind the best-rated build on our board are gone. PortWatch has confirmed that GitHub removed them for violating its Terms of Service.",
+      "body": [
+        "Belobug's GTA VI build has been taken off GitHub. The Belobug/VIctory-Belobug-AMD repository and the Belobug account behind it both stopped loading on Friday, and PortWatch has confirmed that GitHub removed them for violating its Terms of Service.",
+        "It was the build to beat: a fork of Marvis's VIctory for AMD Radeon cards, very playable at about 22 fps on average with no crashes, and among the furthest into the story on our board. It had over 4,000 stars and 1,200 forks, and at 91.3% it was the top-rated build we track.",
+        "GitHub hasn't said publicly which of its rules the build broke. Unlike DMCA notices, which it posts in a public log, removals under its Terms of Service aren't published. We'll update this article if we learn more.",
+        "Belobug's card on our board is now marked as nuked and no longer ranked, so VIctory-NVIDIA, at 90%, leads the race. The progress it made still counts: our overall number stays at 91.3%. Don't go looking for copies of Belobug's code: forks of a removed repository can go too, and unofficial downloads often carry malware."
+      ],
+      "sources": [
+        {
+          "outlet": "GitHub",
+          "title": "GitHub Terms of Service",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+        },
+        {
+          "outlet": "PortWatch",
+          "title": "We've seen Belobug's AMD build, and it's way ahead",
+          "url": "https://portwatch-vi.xyz/news/2026-11-25-belobug-way-ahead.html"
+        }
+      ],
+      "image": null,
+      "by": "report"
+    },
+    {
+      "id": "2026-11-26-multiplayer-running",
+      "date": "2026-11-26",
+      "publishedAt": "2026-11-26T22:42:00Z",
+      "category": "Port",
+      "title": "Exclusive: GTA VI multiplayer is running on PC",
+      "dek": "TeK's group has players, cars and proximity voice chat working at a stable 25 to 30 fps, on a private fork of CGBJ's build. PortWatch has verified the video is real.",
+      "body": [
+        "GTA VI multiplayer is running on PC. On Thursday evening TeK (@TeKGameR950) posted a video on X of what the group calls working multiplayer: player characters and vehicles together in the world, with proximity voice chat, so you hear the players near you. PortWatch has verified that the video is real.",
+        "It runs at a stable 25 to 30 frames per second. The build is a private fork of CGBJ's, the VIctory and XCL build that averages 25 fps in single-player, and the group has only just started on multiplayer.",
+        "Until now, every build we track has been single-player: getting GTA VI's story to run on PC at all has taken everyone's effort. Multiplayer means separate copies of the game agreeing on where every player and car is, and no build on our board had shown that before.",
+        "The code is private, so nobody outside the group can try it yet. It isn't on our board either: we rate each build on its own, and this one doesn't have ratings of its own yet."
+      ],
+      "sources": [
+        {
+          "outlet": "X",
+          "title": "TeK's video: GTA VI working multiplayer, characters, vehicles and proximity voice chat",
+          "url": "https://x.com/TeKGameR950/status/2126015173274312796"
+        },
+        {
+          "outlet": "Reddit",
+          "title": "\"GTA 6 multiplayer before GTA 6 multiplayer\", the video on r/FitGirlRepack",
+          "url": "https://www.reddit.com/r/FitGirlRepack/comments/1y6drp0/gta_6_multiplayer_before_gta_6_multiplayer/"
+        }
+      ],
+      "image": null,
+      "by": "report"
+    },
+    {
+      "id": "2026-11-25-belobug-way-ahead",
+      "date": "2026-11-25",
+      "publishedAt": "2026-11-25T11:02:05Z",
+      "category": "Port",
+      "title": "We've seen Belobug's AMD build, and it's way ahead",
+      "dek": "GTA VI's open world looks close to the retail game on an all-AMD PC, and it plays through missions. It runs at about 3 fps, but nothing else on our board looks like it.",
+      "body": [
+        "We've seen Belobug's build of GTA VI running, and the PortWatch team thinks it's way ahead of every other build we track. The open world renders lit, with textures, people, vehicles, vegetation, water and sky, and it looks close to the retail game, just very slowly. It plays through missions, and it rarely crashes.",
+        "It went straight to #1 on our board at 77.4%, more than 13 points clear of ZETTROX's 64.2%, which led until this morning. Its rendering is rated 0.85 on our scale, the highest we've given any build, and its story progress 0.5 (\"First act\"). The next best picture, suri's private build, is at 0.8; ZETTROX's, which draws anything in shadow black, is at 0.3.",
+        "It's built for AMD Radeon, while ZETTROX's, the previous leader, is tuned for NVIDIA. Belobug runs it on a Radeon RX 9070 XT 16 GB with a Ryzen 7 9800X3D, 64 GB of RAM and Windows 11. It's a fork of Marvis's VIctory, following its main branch plus upstream pull requests, and its README says no code from hyphennn's victory-fork is in it. Belobug's own fixes include a stand-in for the game's ray-traced indirect light, which left leaves magenta and indoor scenes in coloured blocks, a fix for lines along every triangle on car paint, glass and skin, and a change that cut the GPU time of one heavy scene from 225 to about 80 milliseconds a frame.",
+        "It isn't fast. The README puts it at 3 to 5 frames per second, about 3 while driving, and still calls it \"not playable yet\" for that reason. Parts of moving vehicles get left behind or stretched, distant trees aren't drawn, shade is flat, and it needs about 22 GB of RAM and more video memory than a 16 GB card has. It has run on one PC so far; nobody has tried it on NVIDIA or Intel.",
+        "The code is public, as Belobug/VIctory-Belobug-AMD, under VIctory's GPL-3.0 licence, so others with AMD cards can try it. It contains no game files: you need your own copy of the game.",
+        "Update, 2026-11-27: GitHub removed Belobug's repository and account for violating its Terms of Service, which PortWatch has confirmed. Its card on our board is now marked as nuked."
+      ],
+      "sources": [
+        {
+          "outlet": "GitHub",
+          "title": "VIctory-Belobug-AMD, Belobug's build and its README",
+          "url": "https://github.com/Belobug/VIctory-Belobug-AMD"
+        },
+        {
+          "outlet": "GitHub",
+          "title": "VIctory, the layer it builds on",
+          "url": "https://github.com/Marvisak/VIctory"
+        }
+      ],
+      "image": null,
+      "by": "report"
+    },
+    {
+      "id": "2026-11-25-zettrox-no-crashes",
+      "date": "2026-11-25",
+      "publishedAt": "2026-11-25T03:00:13Z",
+      "category": "Port",
+      "title": "ZETTROX's GTA VI build looks uncrashable so far",
+      "dek": "It hasn't crashed once from Lucia's prologue to Jason's first mission, and it's slowly heading for free roam. Something in it is different.",
+      "body": [
+        "ZETTROX's build of GTA VI hasn't crashed yet. It has played from Lucia's prologue into Jason's first mission, \"Gone Fishing\", where it showed the first kill with a gun in GTA VI on PC, and it hasn't gone down once along the way. Its README reports more than an hour and a half in one session without a crash.",
+        "That's rare this early. Running a game built for other hardware usually means crashing, and often. ZETTROX's is the only build on our board rated better than \"Crashes sometimes\": on Wednesday its stability went from 0.5 to 0.8 (\"Rarely crashes\"), which puts it first at 64.2%.",
+        "It's also slowly getting toward free roam, the point where the story lets go and the open world is yours. That takes patience: the build runs at 1 to 3 frames per second, and the picture is still poor, with anything in shadow drawn black and bright scenes overexposed.",
+        "What keeps it running isn't clear yet. Like Uilian's VItoriaBr, it's based on VIctory and hyphennn's victory-fork, with ZETTROX's own work for NVIDIA cards, tested on an RTX 3050. Unlike most builds this far along, its code is public, as Zettrox/ztrx, so anyone can compare it with victory-fork and find what's different."
+      ],
+      "sources": [
+        {
+          "outlet": "GitHub",
+          "title": "ztrx, ZETTROX's build and its stability notes",
+          "url": "https://github.com/Zettrox/ztrx"
+        },
+        {
+          "outlet": "Reddit",
+          "title": "\"first kill\", the recording from Gone Fishing",
+          "url": "https://www.reddit.com/r/FitGirlRepack/comments/1y4u9v2/first_kill/"
+        }
+      ],
+      "image": null,
+      "by": "report"
+    },
+    {
+      "id": "2026-11-25-prologue-gone-fishing",
+      "date": "2026-11-25",
+      "publishedAt": "2026-11-25T00:38:35Z",
+      "category": "Port",
+      "title": "GTA VI builds clear Lucia's prologue and reach Jason's first mission",
+      "dek": "Private builds now play through the opening and into \"Gone Fishing\", though most still render badly and vehicles rarely work.",
+      "body": [
+        "Several private PC builds of GTA VI can now play through Lucia's prologue and carry on into Jason's first mission, \"Gone Fishing\". Until now, the furthest builds we track had only reached the prologue itself, so this is the deepest into the story anyone has reported.",
+        "It's rough. Most builds still render the world badly, and vehicles don't work most of the time: in Gone Fishing the boat often can't be steered. On some builds, the map in the pause menu opens.",
+        "We can't say yet whose builds these are. The people getting this far are working in private, and most of them appear to build on hyphennn's victory-fork, the public fork of VIctory behind the top of our board. Their own changes aren't public, so nobody else can test them.",
+        "\"Prologue cleared\" is the first step of our story track, but no score changes until we know which builds did it. If yours is one of them, open an issue on our GitHub with a link to a recording or a stream."
+      ],
+      "sources": [
+        {
+          "outlet": "GitHub",
+          "title": "victory-fork, hyphennn's public fork of VIctory",
+          "url": "https://github.com/fxceless/victory-fork"
+        }
+      ],
+      "image": null,
+      "by": "report"
+    }
+  ],
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 11042,
-      "forks": 3269,
+      "stars": 11076,
+      "forks": 3280,
       "pushedAt": "2026-12-01T02:44:07Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
@@ -13,7 +1250,15 @@
         "message": "README: What this fork brings covers every release, fix and project change so far (22 releases, 801 merged PRs)",
         "author": "trustno1-coder",
         "date": "2026-12-01T02:44:05Z",
-        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b"
+        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 367,
+            "deletions": 92
+          }
+        ]
       }
     },
     "DexNom/VIctory": {
@@ -28,12 +1273,20 @@
         "message": "Mark project as outdated in README",
         "author": "DexNom",
         "date": "2026-12-01T04:33:09Z",
-        "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6"
+        "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          }
+        ]
       }
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 695,
+      "stars": 697,
       "forks": 142,
       "pushedAt": "2026-11-29T01:52:25Z",
       "lastCommit": {
@@ -43,13 +1296,21 @@
         "message": "Merge pull request #40 from stellarr-studio/readme-fluxer-link",
         "author": "Fabien MARIE",
         "date": "2026-11-29T01:52:24Z",
-        "url": "https://github.com/stellarr-studio/kelvaroq/commit/6fdf85a5f99d09cf4eb9e5ac6e9fe2f41e178817"
+        "url": "https://github.com/stellarr-studio/kelvaroq/commit/6fdf85a5f99d09cf4eb9e5ac6e9fe2f41e178817",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 6,
+            "deletions": 6
+          }
+        ]
       }
     },
     "fxceless/victory-fork": {
       "httpStatus": 200,
       "stars": 3391,
-      "forks": 1008,
+      "forks": 1009,
       "pushedAt": "2026-11-28T13:25:51Z",
       "lastCommit": {
         "projectName": "hyphennn",
@@ -58,7 +1319,45 @@
         "message": "The run-403 build with the water fixed: VIctory-NVIDIA 959dcaf, ray tracing on by default, the water's own light on",
         "author": "fxceless",
         "date": "2026-11-28T13:25:44Z",
-        "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f"
+        "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 28,
+            "deletions": 143
+          },
+          {
+            "filename": "apps/victory/src/play.rs",
+            "status": "modified",
+            "additions": 5,
+            "deletions": 12
+          },
+          {
+            "filename": "crates/victory-formats/src/texture.rs",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "crates/victory-gpu/src/capture.rs",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 59
+          },
+          {
+            "filename": "crates/victory-gpu/src/compose.rs",
+            "status": "modified",
+            "additions": 0,
+            "deletions": 20
+          },
+          {
+            "filename": "crates/victory-gpu/src/copystat.rs",
+            "status": "modified",
+            "additions": 12,
+            "deletions": 85
+          }
+        ]
       }
     },
     "uiliannn/VItoriaBr": {
@@ -66,8 +1365,8 @@
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14635,
-      "forks": 2702,
+      "stars": 14640,
+      "forks": 2706,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -76,26 +1375,235 @@
         "message": "update readme",
         "author": "Marvis",
         "date": "2026-11-25T23:27:42Z",
-        "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0"
+        "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 4,
+            "deletions": 3
+          }
+        ]
       }
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8941,
-      "forks": 1249,
-      "pushedAt": "2026-12-01T05:51:48Z",
+      "stars": 8947,
+      "forks": 1250,
+      "pushedAt": "2026-12-01T07:26:16Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "d0832e6",
-        "message": "D3D12.X: XCL_DUMP_ON=<file> dumps the next frames each time the file appears (#3458)",
-        "author": "lucsoft",
-        "date": "2026-11-30T23:17:41Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/d0832e614fa7d6ae027bb4feb27ccb9121f54a8f"
+        "sha": "493dbd3",
+        "message": "Merge pull request #3380 from Kalmarv/fix/wave32-graphics-spill-shadows",
+        "author": "throny",
+        "date": "2026-12-01T07:22:30Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/493dbd3dd0cd50b4c3e8d28f73ab9b504fcd8158",
+        "files": [
+          {
+            "filename": "crates/xcl/src/gpu/dxil/kernel.rs",
+            "status": "modified",
+            "additions": 4,
+            "deletions": 4
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/emit.rs",
+            "status": "modified",
+            "additions": 15,
+            "deletions": 7
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/mod.rs",
+            "status": "modified",
+            "additions": 6,
+            "deletions": 6
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/tests.rs",
+            "status": "modified",
+            "additions": 118,
+            "deletions": 0
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/upper_lanes.rs",
+            "status": "modified",
+            "additions": 92,
+            "deletions": 19
+          }
+        ]
       }
+    },
+    "Zettrox/ztrx": {
+      "httpStatus": 404
+    },
+    "omonkeyz/xbox-emulator": {
+      "httpStatus": 200,
+      "stars": 1841,
+      "forks": 121,
+      "pushedAt": "2026-11-25T13:47:56Z",
+      "lastCommit": {
+        "projectName": "xbox-emulator",
+        "repo": "omonkeyz/xbox-emulator",
+        "sha": "a618736",
+        "message": "Merge #347: tombox-xshader: size structured buffer elements from the FSSM stride (stacked on #289)",
+        "author": "omonkey",
+        "date": "2026-11-25T13:10:51Z",
+        "url": "https://github.com/omonkeyz/xbox-emulator/commit/a618736df799d21d9a565d08893355fc3c96fdf5",
+        "files": []
+      }
+    },
+    "Freminet/ScarlettX": {
+      "httpStatus": 200,
+      "stars": 268,
+      "forks": 26,
+      "pushedAt": "2026-11-22T10:38:07Z",
+      "lastCommit": {
+        "projectName": "ScarlettX",
+        "repo": "Freminet/ScarlettX",
+        "sha": "01c642c",
+        "message": "Frame pacing: --fcap N replaces --uncapped; status refresh for fullscreen, rumble and pacing",
+        "author": "Lau",
+        "date": "2026-11-22T10:38:04Z",
+        "url": "https://github.com/Freminet/ScarlettX/commit/01c642cf62a6d9978f535e2c438c488ebcb4cd39",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 3,
+            "deletions": 3
+          },
+          {
+            "filename": "docs/status.html",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "docs/status.svg",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "docs/status_concept_destruction.svg",
+            "status": "modified",
+            "additions": 25,
+            "deletions": 25
+          },
+          {
+            "filename": "include/scarlettx/core/config.h",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "src/main.cpp",
+            "status": "modified",
+            "additions": 9,
+            "deletions": 3
+          }
+        ]
+      }
+    },
+    "brcly/TuxBox": {
+      "httpStatus": 200,
+      "stars": 417,
+      "forks": 60,
+      "pushedAt": "2026-12-01T03:22:53Z",
+      "lastCommit": {
+        "projectName": "TuxBox",
+        "repo": "brcly/TuxBox",
+        "sha": "717a74c",
+        "message": "d3d12: pipeline direct index fix (#610)",
+        "author": "Pavel Kirilin",
+        "date": "2026-12-01T03:22:53Z",
+        "url": "https://github.com/brcly/TuxBox/commit/717a74c4af65d522e899d6c1a33fbd9d8eda357a",
+        "files": [
+          {
+            "filename": "examples/lanes/README.md",
+            "status": "modified",
+            "additions": 3,
+            "deletions": 0
+          },
+          {
+            "filename": "examples/lanes/selftest.cpp",
+            "status": "modified",
+            "additions": 19,
+            "deletions": 4
+          },
+          {
+            "filename": "project_tuxbox/verify.py",
+            "status": "modified",
+            "additions": 6,
+            "deletions": 1
+          },
+          {
+            "filename": "runtime/d3d12/src/device/graphics.rs",
+            "status": "modified",
+            "additions": 83,
+            "deletions": 3
+          },
+          {
+            "filename": "runtime/d3d12/src/device/mesh_table.rs",
+            "status": "modified",
+            "additions": 61,
+            "deletions": 22
+          },
+          {
+            "filename": "tests/test_lanes_raster.py",
+            "status": "modified",
+            "additions": 2,
+            "deletions": 2
+          }
+        ]
+      }
+    },
+    "realdody/americas-recomp": {
+      "httpStatus": 404
     }
   },
   "commits": [
+    {
+      "projectName": "XCL",
+      "repo": "xcl-dev/xcl",
+      "sha": "493dbd3",
+      "message": "Merge pull request #3380 from Kalmarv/fix/wave32-graphics-spill-shadows",
+      "author": "throny",
+      "date": "2026-12-01T07:22:30Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/493dbd3dd0cd50b4c3e8d28f73ab9b504fcd8158",
+      "files": [
+        {
+          "filename": "crates/xcl/src/gpu/dxil/kernel.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4
+        },
+        {
+          "filename": "crates/xcl/src/gpu/recomp/emit.rs",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 7
+        },
+        {
+          "filename": "crates/xcl/src/gpu/recomp/mod.rs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6
+        },
+        {
+          "filename": "crates/xcl/src/gpu/recomp/tests.rs",
+          "status": "modified",
+          "additions": 118,
+          "deletions": 0
+        },
+        {
+          "filename": "crates/xcl/src/gpu/recomp/upper_lanes.rs",
+          "status": "modified",
+          "additions": 92,
+          "deletions": 19
+        }
+      ]
+    },
     {
       "projectName": "DexNom",
       "repo": "DexNom/VIctory",
@@ -103,7 +1611,62 @@
       "message": "Mark project as outdated in README",
       "author": "DexNom",
       "date": "2026-12-01T04:33:09Z",
-      "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6"
+      "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        }
+      ]
+    },
+    {
+      "projectName": "TuxBox",
+      "repo": "brcly/TuxBox",
+      "sha": "717a74c",
+      "message": "d3d12: pipeline direct index fix (#610)",
+      "author": "Pavel Kirilin",
+      "date": "2026-12-01T03:22:53Z",
+      "url": "https://github.com/brcly/TuxBox/commit/717a74c4af65d522e899d6c1a33fbd9d8eda357a",
+      "files": [
+        {
+          "filename": "examples/lanes/README.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0
+        },
+        {
+          "filename": "examples/lanes/selftest.cpp",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 4
+        },
+        {
+          "filename": "project_tuxbox/verify.py",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 1
+        },
+        {
+          "filename": "runtime/d3d12/src/device/graphics.rs",
+          "status": "modified",
+          "additions": 83,
+          "deletions": 3
+        },
+        {
+          "filename": "runtime/d3d12/src/device/mesh_table.rs",
+          "status": "modified",
+          "additions": 61,
+          "deletions": 22
+        },
+        {
+          "filename": "tests/test_lanes_raster.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        }
+      ]
     },
     {
       "projectName": "VIctory-NVIDIA",
@@ -112,16 +1675,15 @@
       "message": "README: What this fork brings covers every release, fix and project change so far (22 releases, 801 merged PRs)",
       "author": "trustno1-coder",
       "date": "2026-12-01T02:44:05Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b"
-    },
-    {
-      "projectName": "XCL",
-      "repo": "xcl-dev/xcl",
-      "sha": "d0832e6",
-      "message": "D3D12.X: XCL_DUMP_ON=<file> dumps the next frames each time the file appears (#3458)",
-      "author": "lucsoft",
-      "date": "2026-11-30T23:17:41Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/d0832e614fa7d6ae027bb4feb27ccb9121f54a8f"
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 367,
+          "deletions": 92
+        }
+      ]
     },
     {
       "projectName": "Kelvaroq",
@@ -130,7 +1692,15 @@
       "message": "Merge pull request #40 from stellarr-studio/readme-fluxer-link",
       "author": "Fabien MARIE",
       "date": "2026-11-29T01:52:24Z",
-      "url": "https://github.com/stellarr-studio/kelvaroq/commit/6fdf85a5f99d09cf4eb9e5ac6e9fe2f41e178817"
+      "url": "https://github.com/stellarr-studio/kelvaroq/commit/6fdf85a5f99d09cf4eb9e5ac6e9fe2f41e178817",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6
+        }
+      ]
     },
     {
       "projectName": "hyphennn",
@@ -139,7 +1709,45 @@
       "message": "The run-403 build with the water fixed: VIctory-NVIDIA 959dcaf, ray tracing on by default, the water's own light on",
       "author": "fxceless",
       "date": "2026-11-28T13:25:44Z",
-      "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f"
+      "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 143
+        },
+        {
+          "filename": "apps/victory/src/play.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 12
+        },
+        {
+          "filename": "crates/victory-formats/src/texture.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "crates/victory-gpu/src/capture.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 59
+        },
+        {
+          "filename": "crates/victory-gpu/src/compose.rs",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 20
+        },
+        {
+          "filename": "crates/victory-gpu/src/copystat.rs",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 85
+        }
+      ]
     },
     {
       "projectName": "VIctory (Ana Depo)",
@@ -148,7 +1756,72 @@
       "message": "update readme",
       "author": "Marvis",
       "date": "2026-11-25T23:27:42Z",
-      "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0"
+      "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3
+        }
+      ]
+    },
+    {
+      "projectName": "xbox-emulator",
+      "repo": "omonkeyz/xbox-emulator",
+      "sha": "a618736",
+      "message": "Merge #347: tombox-xshader: size structured buffer elements from the FSSM stride (stacked on #289)",
+      "author": "omonkey",
+      "date": "2026-11-25T13:10:51Z",
+      "url": "https://github.com/omonkeyz/xbox-emulator/commit/a618736df799d21d9a565d08893355fc3c96fdf5",
+      "files": []
+    },
+    {
+      "projectName": "ScarlettX",
+      "repo": "Freminet/ScarlettX",
+      "sha": "01c642c",
+      "message": "Frame pacing: --fcap N replaces --uncapped; status refresh for fullscreen, rumble and pacing",
+      "author": "Lau",
+      "date": "2026-11-22T10:38:04Z",
+      "url": "https://github.com/Freminet/ScarlettX/commit/01c642cf62a6d9978f535e2c438c488ebcb4cd39",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3
+        },
+        {
+          "filename": "docs/status.html",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "docs/status.svg",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "docs/status_concept_destruction.svg",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 25
+        },
+        {
+          "filename": "include/scarlettx/core/config.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "src/main.cpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 3
+        }
+      ]
     }
   ]
 }
