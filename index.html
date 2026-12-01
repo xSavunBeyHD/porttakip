@@ -88,6 +88,36 @@
     .race-car-wrap.parked {
       animation: carIdle 1.6s ease-in-out infinite;
     }
+    /* Sinematik Canlı Güncelleme (Merged) Ekran Kartı */
+    .merged-script-title {
+      font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.75);
+    }
+    .merged-big-num {
+      font-style: italic;
+      letter-spacing: -0.04em;
+      text-shadow: 4px 5px 0px #10b981, 0 0 26px rgba(16, 185, 129, 0.45);
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .type-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.05em;
+      background: #34d399;
+      vertical-align: -0.15em;
+      margin-left: 3px;
+      animation: cursorBlink 0.75s infinite;
+    }
+    @keyframes overlayDrain {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .overlay-progress-drain {
+      animation: overlayDrain 6.5s linear forwards;
+    }
     .pulse-dot {
       animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
@@ -289,7 +319,10 @@
             <span id="liveAlertText" class="ml-1 text-slate-100"></span>
           </div>
         </div>
-        <button id="dismissLiveAlertBtn" type="button" class="rounded-lg border border-amber-400/30 px-2 py-0.5 text-[10px] text-amber-200 hover:bg-amber-500/20">Gizle</button>
+        <div class="flex items-center gap-1.5">
+          <button id="replayOverlayBtn" type="button" class="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200 hover:bg-emerald-500/25">🎬 Ekranda Göster</button>
+          <button id="dismissLiveAlertBtn" type="button" class="rounded-lg border border-amber-400/30 px-2 py-0.5 text-[10px] text-amber-200 hover:bg-amber-500/20">Gizle</button>
+        </div>
       </div>
       <div id="liveAlertFiles" class="mt-2 flex flex-wrap gap-1.5"></div>
     </section>
@@ -311,7 +344,7 @@
           <i data-lucide="trending-up" class="h-4 w-4 text-cyan-400"></i>
         </div>
         <div id="kpiTop3Avg" class="mt-2 text-2xl font-black text-white">%0,0</div>
-        <p class="mt-1 text-xs text-slate-400">PortWatch VI ölçeği (28 Kas 2026)</p>
+        <p id="kpiScaleSub" class="mt-1 text-xs text-amber-300/90">PortWatch Lab · Canlı Test Ölçeği</p>
       </div>
 
       <div class="glass-card glass-card-interactive animate-enter rounded-xl p-4" style="animation-delay: 0.16s">
@@ -319,7 +352,7 @@
           <span>Oyunu Başlatan</span>
           <i data-lucide="cpu" class="h-4 w-4 text-pink-400"></i>
         </div>
-        <div class="mt-2 text-2xl font-black text-white"><span id="kpiBootCount">0</span> / 41</div>
+        <div class="mt-2 text-2xl font-black text-white"><span id="kpiBootCount">0</span> / <span id="kpiTotalTracked">41</span></div>
         <p class="mt-1 text-xs text-slate-400">Toplam 41 topluluk girişimi</p>
       </div>
 
@@ -1103,6 +1136,40 @@
       <input id="aiInput" type="text" maxlength="300" placeholder="Sistemini veya portları sor..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
       <button id="aiSendBtn" type="submit" class="rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:brightness-110">Sor</button>
     </form>
+  </div>
+
+  <!-- SİNEMATİK CANLI GÜNCELLEME (MERGED) EKRAN OVERLAY -->
+  <div id="cinematicUpdateOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05070e]/92 p-6 backdrop-blur-md">
+    <div class="animate-modal relative w-full max-w-2xl overflow-hidden rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-[#0b101d] via-[#090c16] to-[#0d1424] p-7 sm:p-10 shadow-2xl shadow-emerald-500/20">
+      <button id="closeCinematicOverlayBtn" type="button" class="absolute top-4 right-4 rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 text-xs text-slate-300 hover:border-emerald-400 hover:text-white">Kapat ✕</button>
+
+      <div class="flex items-center gap-3">
+        <span class="merged-script-title text-3xl font-bold text-emerald-300 sm:text-4xl">Merged</span>
+        <span id="cinematicProjectBadge" class="rounded-lg border border-cyan-400/60 bg-cyan-500/15 px-3 py-1 text-xs font-black uppercase tracking-wider text-cyan-200">XCL</span>
+      </div>
+
+      <div id="cinematicBigId" class="merged-big-num mt-2 text-5xl font-black text-white sm:text-7xl">#3380</div>
+
+      <p class="mt-4 min-h-[3.5rem] text-lg font-extrabold leading-snug text-slate-100 sm:text-2xl">
+        <span id="cinematicTypedMsg"></span><span class="type-cursor"></span>
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-4 text-sm font-bold">
+        <div class="flex items-center gap-2.5">
+          <div id="cinematicAuthorAvatar" class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-sm font-black text-slate-950 shadow-lg">K</div>
+          <span id="cinematicAuthorName" class="text-white">Geliştirici</span>
+        </div>
+        <div class="flex items-center gap-2.5 font-mono text-sm">
+          <span id="cinematicAddCount" class="text-emerald-400">+0</span>
+          <span id="cinematicDelCount" class="text-rose-400">-0</span>
+          <span id="cinematicFileCount" class="text-slate-400">0 dosya</span>
+        </div>
+      </div>
+
+      <div class="absolute inset-x-0 bottom-0 h-1 bg-slate-800">
+        <div id="cinematicProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400"></div>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: SOHBET RESİM BÜYÜTME (LIGHTBOX) -->
@@ -2953,7 +3020,74 @@
       m.classList.remove("flex");
     }
 
+    let cinematicTimer = null;
+    let typewriterTimer = null;
+    let lastShownCinematicSha = "";
+    let latestBannerCommit = null;
+
+    function closeCinematicOverlay() {
+      const ov = document.getElementById("cinematicUpdateOverlay");
+      if (!ov) return;
+      ov.classList.add("hidden");
+      ov.classList.remove("flex");
+      if (cinematicTimer) clearTimeout(cinematicTimer);
+      if (typewriterTimer) clearInterval(typewriterTimer);
+    }
+
+    function triggerCinematicUpdate(commit, force = false) {
+      if (!commit || state.reduceMotion) return;
+      if (!force && commit.sha && commit.sha === lastShownCinematicSha) return;
+      lastShownCinematicSha = commit.sha || "";
+
+      const ov = document.getElementById("cinematicUpdateOverlay");
+      if (!ov) return;
+      if (cinematicTimer) clearTimeout(cinematicTimer);
+      if (typewriterTimer) clearInterval(typewriterTimer);
+
+      const msg = String(commit.message || "Yeni geliştirme yüklendi");
+      const prMatch = msg.match(/#(\d{2,6})/);
+      const bigId = prMatch ? ("#" + prMatch[1]) : ("#" + String(commit.sha || "NEW").toUpperCase());
+
+      let totalAdd = 0, totalDel = 0, fileCount = 0;
+      if (Array.isArray(commit.files) && commit.files.length > 0) {
+        fileCount = commit.files.length;
+        commit.files.forEach(f => {
+          totalAdd += Number(f.additions) || 0;
+          totalDel += Number(f.deletions) || 0;
+        });
+      }
+
+      document.getElementById("cinematicProjectBadge").textContent = commit.projectName || "PORT";
+      document.getElementById("cinematicBigId").textContent = bigId;
+      document.getElementById("cinematicAuthorName").textContent = commit.author || "Geliştirici";
+      document.getElementById("cinematicAuthorAvatar").textContent = String(commit.author || "G").charAt(0).toUpperCase();
+      document.getElementById("cinematicAddCount").textContent = `+${totalAdd}`;
+      document.getElementById("cinematicDelCount").textContent = `-${totalDel}`;
+      document.getElementById("cinematicFileCount").textContent = `${fileCount} dosya`;
+
+      const typedEl = document.getElementById("cinematicTypedMsg");
+      typedEl.textContent = "";
+
+      const bar = document.getElementById("cinematicProgressBar");
+      bar.classList.remove("overlay-progress-drain");
+      void bar.offsetWidth;
+      bar.classList.add("overlay-progress-drain");
+
+      ov.classList.remove("hidden");
+      ov.classList.add("flex");
+
+      let i = 0;
+      typewriterTimer = setInterval(() => {
+        i += 2;
+        typedEl.textContent = msg.slice(0, i);
+        if (i >= msg.length) clearInterval(typewriterTimer);
+      }, 28);
+
+      cinematicTimer = setTimeout(closeCinematicOverlay, 6500);
+    }
+
     function showLiveUpdateBanner(commit) {
+      latestBannerCommit = commit;
       const banner = document.getElementById("liveUpdateAlertBanner");
       const textEl = document.getElementById("liveAlertText");
       const filesEl = document.getElementById("liveAlertFiles");
@@ -2983,20 +3117,125 @@
       } catch (e) {}
     }
 
-    function applyLiveDataPayload(payload) {
-      if (!payload || !payload.repos) return false;
-      let updated = 0;
-      state.projects.forEach(p => {
-        if (p.repo && payload.repos[p.repo]) {
-          p.live = { ...p.live, ...payload.repos[p.repo] };
-          updated++;
+    function normalizePortWatchProject(raw, idx) {
+      const name = raw.name || raw.title || raw.id || ("Proje #" + (idx + 1));
+      const id = String(raw.id || name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      let repo = raw.repo || raw.github || null;
+      if (repo && repo.includes("github.com/")) {
+        repo = repo.split("github.com/")[1].replace(/\/+$/, "").split("/").slice(0, 2).join("/");
+      }
+      if (repo && !/^[^/\s]+\/[^/\s]+$/.test(repo)) repo = null;
+
+      // Gerçek PortWatch Lab puanını önceliklendir, yoksa genel puanı al
+      const scoreRaw = raw.lab_score ?? raw.labScore ?? raw.community_score ?? raw.score ?? raw.progress ?? raw.pct ?? 0;
+      const progress = Math.max(0, Math.min(100, Number(scoreRaw) || 0));
+
+      const statusRaw = String(raw.status || raw.state || "").toLowerCase();
+      let status = "active";
+      if (raw.nuked || raw.removed || raw.dmca || statusRaw.includes("nuk") || statusRaw.includes("remov") || statusRaw.includes("dmca")) {
+        status = "removed";
+      } else if (raw.private || raw.is_private || statusRaw.includes("priv") || !repo) {
+        status = "private";
+      }
+
+      const gpuRaw = Array.isArray(raw.gpus) ? raw.gpus.join(" & ") : (raw.gpu || raw.vendor || "NVIDIA & AMD");
+      const gpu = String(gpuRaw).toUpperCase().includes("AMD") && String(gpuRaw).toUpperCase().includes("NVIDIA")
+        ? "AMD & NVIDIA"
+        : String(gpuRaw).toUpperCase().includes("AMD") ? "AMD" : "NVIDIA";
+
+      const msRaw = String(raw.milestone || raw.stage || (progress >= 50 ? "Oynanabilir" : progress >= 30 ? "Ana Menü" : "Geliştirme"));
+      const msMap = {
+        "playable": "Oynanabilir",
+        "in the world": "Oyun Dünyası",
+        "main menu": "Ana Menü",
+        "first frame": "İlk Kare",
+        "exe runs": "Exe Çalışıyor",
+        "groundwork": "Temel Altyapı",
+        "complete": "Tamamlandı"
+      };
+      const milestone = msMap[msRaw.toLowerCase()] || msRaw;
+
+      const fpsNum = Number(raw.fps_avg ?? raw.fps ?? raw.median_fps ?? 0) || 0;
+      const fpsText = raw.fps_text || (fpsNum > 0 ? `${fpsNum} FPS (Lab)` : (raw.lab_reports ? `${raw.lab_reports} Lab testi` : "Test ediliyor"));
+      const summary = raw.summary || raw.description || (Array.isArray(raw.what_works) ? raw.what_works.slice(0, 2).join(" · ") : "PortWatch Lab topluluk testlerinden canlı senkronize edildi.");
+
+      return {
+        id: "pw-" + id,
+        name,
+        repo,
+        progress: Number(progress.toFixed(1)),
+        milestone,
+        gpu,
+        status,
+        verified: Boolean(raw.verified || raw.lab_score || raw.labScore || raw.lab_reports),
+        fpsText,
+        fpsNumeric: fpsNum,
+        hardware: raw.hardware || (raw.lab_reports ? `${raw.lab_reports} gerçek oyuncu testi (1440p→4K)` : `${gpu} PC`),
+        summary,
+        sourceUrl: repo ? `https://github.com/${repo}` : (raw.url || "https://portwatch-vi.xyz/lab/"),
+        live: {
+          stars: raw.stars ?? null,
+          forks: raw.forks ?? null,
+          pushedAt: raw.pushed_at || raw.last_push || null,
+          httpStatus: status === "removed" ? 404 : (repo ? 200 : "private"),
+          lastCommit: raw.lastCommit || null
         }
-      });
+      };
+    }
+
+    function updateDynamicKpis() {
+      const activeList = state.projects.filter(p => p.status !== "removed" && (Number(p.progress) || 0) > 0)
+        .sort((a, b) => b.progress - a.progress);
+      if (activeList.length > 0) {
+        const top3 = activeList.slice(0, 3);
+        const avg = top3.reduce((acc, p) => acc + p.progress, 0) / top3.length;
+        const avgEl = document.getElementById("kpiTop3Avg");
+        if (avgEl) avgEl.textContent = "%" + avg.toFixed(1).replace(".", ",");
+
+        const leader = activeList[0];
+        const lName = document.getElementById("kpiLeaderName");
+        const lSub = document.getElementById("kpiLeaderSub");
+        if (lName) lName.textContent = leader.name;
+        if (lSub) lSub.textContent = `%${leader.progress.toFixed(1).replace(".", ",")} · ${leader.fpsText}`;
+      }
+      const totalEl = document.getElementById("kpiTotalTracked");
+      if (totalEl) totalEl.textContent = String(Math.max(state.projects.length, 41));
+    }
+
+    function applyLiveDataPayload(payload) {
+      if (!payload) return false;
+      let updated = 0;
+
+      // 1) Eğer PortWatch VI / Lab canlı proje listesi geldiyse liderlik tablosunu gerçek puanlarla güncelle
+      if (Array.isArray(payload.portwatchProjects) && payload.portwatchProjects.length > 0) {
+        const customIds = new Set();
+        try {
+          const rawC = localStorage.getItem(STORAGE_KEY);
+          if (rawC) JSON.parse(rawC).forEach(c => customIds.add(c.id));
+        } catch (e) {}
+        const userCustom = state.projects.filter(p => customIds.has(p.id));
+        const normalized = payload.portwatchProjects.map((item, i) => normalizePortWatchProject(item, i));
+        state.projects = [...normalized, ...userCustom];
+        const subEl = document.getElementById("kpiScaleSub");
+        if (subEl) subEl.textContent = "PortWatch Lab · Canlı Oyuncu Testleri";
+        updated += normalized.length;
+      }
+
+      // 2) Depo bazlı canlı GitHub yıldız/fork/commit verilerini birleştir
+      if (payload.repos) {
+        state.projects.forEach(p => {
+          if (p.repo && payload.repos[p.repo]) {
+            p.live = { ...p.live, ...payload.repos[p.repo] };
+            updated++;
+          }
+        });
+      }
+
+      // 3) Son commit & değişen dosyaları üst şeride ve yan akışa aktar
       if (Array.isArray(payload.commits) && payload.commits.length > 0) {
         state.liveCommits = payload.commits;
         const latest = payload.commits[0];
         if (latest) showLiveUpdateBanner(latest);
-        // Ufak commit & dosya değişikliklerini sağdaki "Ne Değişti?" akışına da aktar
         const existingIds = new Set(state.dynamicEvents.map(e => e.id));
         payload.commits.slice(0, 6).forEach(c => {
           const evId = `bot-c-${c.repo}-${c.sha}`;
@@ -3015,7 +3254,44 @@
           }
         });
       }
+
+      // 4) PortWatch canlı haber akışı varsa ekle
+      if (Array.isArray(payload.portwatchNews) && payload.portwatchNews.length > 0) {
+        const existingIds = new Set(state.dynamicEvents.map(e => e.id));
+        payload.portwatchNews.slice(0, 5).forEach((n, idx) => {
+          const evId = `pw-news-${n.id || idx}`;
+          if (!existingIds.has(evId)) {
+            state.dynamicEvents.push({
+              id: evId,
+              time: n.date ? formatRelativeTime(n.date) : "PortWatch",
+              category: "ranking",
+              title: n.title || "PortWatch Güncellemesi",
+              detail: n.summary || n.body || "",
+              url: n.url || "https://portwatch-vi.xyz/lab/"
+            });
+          }
+        });
+      }
+
+      if (updated > 0) updateDynamicKpis();
       return updated > 0;
+    }
+
+    async function tryDirectPortWatchFallback() {
+      try {
+        const res = await fetch("https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json");
+        if (!res.ok) return false;
+        const data = await res.json();
+        const list = data.efforts || data.projects || data.builds || data.entries || [];
+        if (Array.isArray(list) && list.length > 0) {
+          applyLiveDataPayload({
+            portwatchProjects: list.slice(0, 20),
+            portwatchNews: Array.isArray(data.news) ? data.news.slice(0, 5) : []
+          });
+          return true;
+        }
+      } catch (e) {}
+      return false;
     }
 
     async function syncLiveGitHub(manual = false) {
@@ -3035,6 +3311,9 @@
           const localRes = await fetch("./live-data.json?t=" + Date.now());
           if (localRes.ok) {
             const localJson = await localRes.json();
+            if (!Array.isArray(localJson.portwatchProjects) || localJson.portwatchProjects.length === 0) {
+              await tryDirectPortWatchFallback();
+            }
             if (applyLiveDataPayload(localJson)) {
               const tStr = localJson.updatedAt ? formatRelativeTime(localJson.updatedAt) : new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
               document.getElementById("lastSyncTime").textContent = tStr;
@@ -3072,6 +3351,7 @@
         } catch (e) {}
       }
 
+      await tryDirectPortWatchFallback();
       // 3) Doğrudan GitHub API (token varsa 5.000/saat, yoksa 60/saat)
       const headers = { "Accept": "application/vnd.github+json" };
       if (state.ghToken) headers["Authorization"] = "Bearer " + state.ghToken;
@@ -3147,6 +3427,7 @@
                   url: commitObj.url
                 });
                 addSystemChatNote(`Yeni Commit (${p.name}): ${commitObj.message}`);
+                triggerCinematicUpdate(commitObj, false);
               }
             }
           }
@@ -3465,6 +3746,14 @@
       document.getElementById("syncNowBtn").addEventListener("click", () => syncLiveGitHub(true));
       document.getElementById("dismissLiveAlertBtn").addEventListener("click", () => {
         document.getElementById("liveUpdateAlertBanner").classList.add("hidden");
+      });
+      document.getElementById("replayOverlayBtn").addEventListener("click", () => {
+        const c = latestBannerCommit || state.liveCommits[0];
+        if (c) triggerCinematicUpdate(c, true);
+      });
+      document.getElementById("closeCinematicOverlayBtn").addEventListener("click", closeCinematicOverlay);
+      document.getElementById("cinematicUpdateOverlay").addEventListener("click", e => {
+        if (e.target.id === "cinematicUpdateOverlay") closeCinematicOverlay();
       });
       document.getElementById("syncNowBtnSecondary").addEventListener("click", () => syncLiveGitHub(true));
       document.getElementById("refreshIntervalSelect").addEventListener("change", () => {
@@ -3928,7 +4217,7 @@ jobs:
       });
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
-          ["adminModal", "compareModal", "detailModal", "addRepoModal", "imageLightboxModal"].forEach(closeModal); document.getElementById("aiDrawer").classList.add("hidden"); document.getElementById("aiDrawer").classList.remove("flex");
+          ["adminModal", "compareModal", "detailModal", "addRepoModal", "imageLightboxModal"].forEach(closeModal); closeCinematicOverlay(); document.getElementById("aiDrawer").classList.add("hidden"); document.getElementById("aiDrawer").classList.remove("flex");
         }
         if (e.shiftKey && e.key.toLowerCase() === "a" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
           openAdminModal();
