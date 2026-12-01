@@ -18,10 +18,9 @@ jobs:
           const fs = require("fs");
           const defaultRepos = [
             { name: "VIctory-NVIDIA", repo: "trustno1-coder/VIctory-NVIDIA" },
-            { name: "DexNom", repo: "DexNom/VIctory" },
+            { name: "foxhound", repo: "readmet3xt-lab/foxhound" },
+            { name: "ScarlettPort", repo: "ZigZagBoi1/ScarlettPort" },
             { name: "Kelvaroq", repo: "stellarr-studio/kelvaroq" },
-            { name: "hyphennn", repo: "fxceless/victory-fork" },
-            { name: "Uilian", repo: "uiliannn/VItoriaBr" },
             { name: "VIctory (Ana Depo)", repo: "Marvisak/VIctory" },
             { name: "XCL", repo: "xcl-dev/xcl" }
           ];
