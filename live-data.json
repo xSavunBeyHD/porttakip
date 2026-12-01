@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T07:39:44.622Z",
+  "updatedAt": "2026-12-01T13:07:53.225Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -45,7 +45,7 @@
         "victory-gta6"
       ],
       "stats": {
-        "stars": 694,
+        "stars": 696,
         "forks": 142,
         "openIssues": 28,
         "createdAt": "2026-11-24T22:58:04Z",
@@ -102,9 +102,9 @@
       ],
       "verification": "portwatch",
       "stats": {
-        "stars": 11030,
-        "forks": 3266,
-        "openIssues": 1995,
+        "stars": 11190,
+        "forks": 3306,
+        "openIssues": 2047,
         "createdAt": "2026-11-25T23:35:29Z",
         "pushedAt": "2026-12-01T02:44:07Z",
         "archived": false,
@@ -217,8 +217,8 @@
       },
       "verification": "portwatch",
       "stats": {
-        "stars": 1738,
-        "forks": 256,
+        "stars": 1737,
+        "forks": 254,
         "openIssues": 227,
         "createdAt": "2026-11-25T12:14:33Z",
         "pushedAt": "2026-12-01T04:33:10Z",
@@ -713,11 +713,11 @@
         "fxceless/victory-gta6"
       ],
       "stats": {
-        "stars": 3391,
-        "forks": 1008,
-        "openIssues": 1233,
+        "stars": 3393,
+        "forks": 1007,
+        "openIssues": 1225,
         "createdAt": "2026-11-24T18:02:37Z",
-        "pushedAt": "2026-11-28T13:25:51Z",
+        "pushedAt": "2026-12-01T09:21:14Z",
         "archived": false,
         "missing": false,
         "commits7d": 100
@@ -725,8 +725,8 @@
       "assessedAt": "2026-11-24",
       "assessedBy": "manual",
       "claims": [],
-      "readmeSha": "b7c800f74842c1d266e7f10d0ebb5c9548c379b8b83ba16248431d3002295221",
-      "readmeChangedAt": "2026-11-28"
+      "readmeSha": "61fa62530bc725507314df09f9a0b13bbd8e7e2e000f7eb2bc643855adc05822",
+      "readmeChangedAt": "2026-12-01"
     },
     {
       "id": "marvis",
@@ -764,9 +764,9 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 14633,
+        "stars": 14654,
         "forks": 2701,
-        "openIssues": 2505,
+        "openIssues": 2509,
         "createdAt": "2026-11-23T21:47:25Z",
         "pushedAt": "2026-11-25T23:27:48Z",
         "commits7d": 100,
@@ -822,7 +822,7 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1841,
+        "stars": 1842,
         "forks": 121,
         "openIssues": 54,
         "createdAt": "2026-11-21T08:08:39Z",
@@ -880,11 +880,11 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 8941,
-        "forks": 1249,
-        "openIssues": 2019,
+        "stars": 8947,
+        "forks": 1248,
+        "openIssues": 2009,
         "createdAt": "2026-11-20T20:03:21Z",
-        "pushedAt": "2026-12-01T05:17:01Z",
+        "pushedAt": "2026-12-01T11:23:53Z",
         "commits7d": 100,
         "archived": false,
         "missing": false,
@@ -935,7 +935,7 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 268,
+        "stars": 270,
         "forks": 26,
         "openIssues": 38,
         "createdAt": "2026-11-20T06:54:47Z",
@@ -992,9 +992,9 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 416,
+        "stars": 419,
         "forks": 60,
-        "openIssues": 44,
+        "openIssues": 50,
         "createdAt": "2026-11-21T12:07:28Z",
         "pushedAt": "2026-12-01T03:22:53Z",
         "commits7d": 100,
@@ -1240,8 +1240,8 @@
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 11080,
-      "forks": 3283,
+      "stars": 11245,
+      "forks": 3320,
       "pushedAt": "2026-12-01T02:44:07Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
@@ -1263,31 +1263,55 @@
     },
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 2021,
-      "forks": 296,
-      "pushedAt": "2026-12-01T02:44:41Z",
+      "stars": 2278,
+      "forks": 338,
+      "pushedAt": "2026-12-01T11:53:09Z",
       "lastCommit": {
         "projectName": "foxhound",
         "repo": "readmet3xt-lab/foxhound",
-        "sha": "297f58a",
-        "message": "bcpack_study: also count the blocks that change with the dictionaries zeroed",
+        "sha": "94c3c5f",
+        "message": "Ray-tracing notes and four comments name programs by role and no place",
         "author": "readmet3xt-lab",
-        "date": "2026-12-01T02:44:40Z",
-        "url": "https://github.com/readmet3xt-lab/foxhound/commit/297f58aee64f5141e6601909702ffeaf264565fc",
+        "date": "2026-12-01T11:43:45Z",
+        "url": "https://github.com/readmet3xt-lab/foxhound/commit/94c3c5f31748dbe11f7632b6f1e608f6c956a9f9",
         "files": [
           {
-            "filename": "crates/victory-formats/examples/bcpack_study.rs",
+            "filename": "crates/victory-gpu/src/host.rs",
             "status": "modified",
-            "additions": 28,
-            "deletions": 4
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "crates/victory-gpu/src/shadow.rs",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "crates/victory-hle/src/modules/xmem.rs",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "crates/victory-loader/src/console_insn.rs",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          },
+          {
+            "filename": "docs/fork-ray-tracing.md",
+            "status": "modified",
+            "additions": 11,
+            "deletions": 10
           }
         ]
       }
     },
     "ZigZagBoi1/ScarlettPort": {
       "httpStatus": 200,
-      "stars": 1954,
-      "forks": 262,
+      "stars": 2018,
+      "forks": 271,
       "pushedAt": "2026-11-30T19:23:59Z",
       "lastCommit": {
         "projectName": "ScarlettPort",
@@ -1315,7 +1339,7 @@
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 697,
+      "stars": 695,
       "forks": 142,
       "pushedAt": "2026-11-29T01:52:25Z",
       "lastCommit": {
@@ -1338,8 +1362,8 @@
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14640,
-      "forks": 2706,
+      "stars": 14657,
+      "forks": 2703,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -1361,47 +1385,29 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8947,
-      "forks": 1249,
-      "pushedAt": "2026-12-01T07:39:32Z",
+      "stars": 8949,
+      "forks": 1248,
+      "pushedAt": "2026-12-01T13:02:18Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "493dbd3",
-        "message": "Merge pull request #3380 from Kalmarv/fix/wave32-graphics-spill-shadows",
+        "sha": "b2b1f10",
+        "message": "Merge pull request #3156 from Raul-Paiva/d3d12x/residency-priorities",
         "author": "throny",
-        "date": "2026-12-01T07:22:30Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/493dbd3dd0cd50b4c3e8d28f73ab9b504fcd8158",
+        "date": "2026-12-01T12:23:01Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/b2b1f109d27e746a62ec95b04dd1f9924452e682",
         "files": [
           {
-            "filename": "crates/xcl/src/gpu/dxil/kernel.rs",
+            "filename": "crates/xcl/src/hle/d3d12x/sparse.rs",
             "status": "modified",
-            "additions": 4,
-            "deletions": 4
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/emit.rs",
-            "status": "modified",
-            "additions": 15,
-            "deletions": 7
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/mod.rs",
-            "status": "modified",
-            "additions": 6,
-            "deletions": 6
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/tests.rs",
-            "status": "modified",
-            "additions": 118,
+            "additions": 2,
             "deletions": 0
           },
           {
-            "filename": "crates/xcl/src/gpu/recomp/upper_lanes.rs",
+            "filename": "crates/xcl/src/hle/d3d12x/vram.rs",
             "status": "modified",
-            "additions": 92,
-            "deletions": 19
+            "additions": 148,
+            "deletions": 1
           }
         ]
       }
@@ -1409,7 +1415,7 @@
     "DexNom/VIctory": {
       "httpStatus": 200,
       "stars": 1738,
-      "forks": 256,
+      "forks": 254,
       "pushedAt": "2026-12-01T04:33:10Z",
       "lastCommit": {
         "projectName": "DexNom",
@@ -1437,53 +1443,29 @@
     },
     "fxceless/victory-fork": {
       "httpStatus": 200,
-      "stars": 3391,
-      "forks": 1008,
-      "pushedAt": "2026-11-28T13:25:51Z",
+      "stars": 3393,
+      "forks": 1005,
+      "pushedAt": "2026-12-01T09:21:14Z",
       "lastCommit": {
         "projectName": "hyphennn",
         "repo": "fxceless/victory-fork",
-        "sha": "368967f",
-        "message": "The run-403 build with the water fixed: VIctory-NVIDIA 959dcaf, ray tracing on by default, the water's own light on",
+        "sha": "597e8fa",
+        "message": "Build-Shaders.cmd: every shader and pipeline of the title made ahead of play",
         "author": "fxceless",
-        "date": "2026-11-28T13:25:44Z",
-        "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f",
+        "date": "2026-12-01T09:21:16Z",
+        "url": "https://github.com/fxceless/victory-fork/commit/597e8fa8f34c3690a1b826cea348d28218cef854",
         "files": [
+          {
+            "filename": "Build-Shaders.cmd",
+            "status": "added",
+            "additions": 77,
+            "deletions": 0
+          },
           {
             "filename": "README.md",
             "status": "modified",
-            "additions": 28,
-            "deletions": 143
-          },
-          {
-            "filename": "apps/victory/src/play.rs",
-            "status": "modified",
             "additions": 5,
-            "deletions": 12
-          },
-          {
-            "filename": "crates/victory-formats/src/texture.rs",
-            "status": "modified",
-            "additions": 1,
-            "deletions": 1
-          },
-          {
-            "filename": "crates/victory-gpu/src/capture.rs",
-            "status": "modified",
-            "additions": 1,
-            "deletions": 59
-          },
-          {
-            "filename": "crates/victory-gpu/src/compose.rs",
-            "status": "modified",
-            "additions": 0,
-            "deletions": 20
-          },
-          {
-            "filename": "crates/victory-gpu/src/copystat.rs",
-            "status": "modified",
-            "additions": 12,
-            "deletions": 85
+            "deletions": 2
           }
         ]
       }
@@ -1491,7 +1473,7 @@
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
       "stars": 1841,
-      "forks": 121,
+      "forks": 120,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
         "projectName": "xbox-emulator",
@@ -1506,7 +1488,7 @@
     },
     "Freminet/ScarlettX": {
       "httpStatus": 200,
-      "stars": 268,
+      "stars": 270,
       "forks": 26,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
@@ -1559,7 +1541,7 @@
     },
     "brcly/TuxBox": {
       "httpStatus": 200,
-      "stars": 417,
+      "stars": 420,
       "forks": 60,
       "pushedAt": "2026-12-01T03:22:53Z",
       "lastCommit": {
@@ -1618,41 +1600,87 @@
     {
       "projectName": "XCL",
       "repo": "xcl-dev/xcl",
-      "sha": "493dbd3",
-      "message": "Merge pull request #3380 from Kalmarv/fix/wave32-graphics-spill-shadows",
+      "sha": "b2b1f10",
+      "message": "Merge pull request #3156 from Raul-Paiva/d3d12x/residency-priorities",
       "author": "throny",
-      "date": "2026-12-01T07:22:30Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/493dbd3dd0cd50b4c3e8d28f73ab9b504fcd8158",
+      "date": "2026-12-01T12:23:01Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/b2b1f109d27e746a62ec95b04dd1f9924452e682",
       "files": [
         {
-          "filename": "crates/xcl/src/gpu/dxil/kernel.rs",
+          "filename": "crates/xcl/src/hle/d3d12x/sparse.rs",
           "status": "modified",
-          "additions": 4,
-          "deletions": 4
-        },
-        {
-          "filename": "crates/xcl/src/gpu/recomp/emit.rs",
-          "status": "modified",
-          "additions": 15,
-          "deletions": 7
-        },
-        {
-          "filename": "crates/xcl/src/gpu/recomp/mod.rs",
-          "status": "modified",
-          "additions": 6,
-          "deletions": 6
-        },
-        {
-          "filename": "crates/xcl/src/gpu/recomp/tests.rs",
-          "status": "modified",
-          "additions": 118,
+          "additions": 2,
           "deletions": 0
         },
         {
-          "filename": "crates/xcl/src/gpu/recomp/upper_lanes.rs",
+          "filename": "crates/xcl/src/hle/d3d12x/vram.rs",
           "status": "modified",
-          "additions": 92,
-          "deletions": 19
+          "additions": 148,
+          "deletions": 1
+        }
+      ]
+    },
+    {
+      "projectName": "foxhound",
+      "repo": "readmet3xt-lab/foxhound",
+      "sha": "94c3c5f",
+      "message": "Ray-tracing notes and four comments name programs by role and no place",
+      "author": "readmet3xt-lab",
+      "date": "2026-12-01T11:43:45Z",
+      "url": "https://github.com/readmet3xt-lab/foxhound/commit/94c3c5f31748dbe11f7632b6f1e608f6c956a9f9",
+      "files": [
+        {
+          "filename": "crates/victory-gpu/src/host.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "crates/victory-gpu/src/shadow.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "crates/victory-hle/src/modules/xmem.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "crates/victory-loader/src/console_insn.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "docs/fork-ray-tracing.md",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 10
+        }
+      ]
+    },
+    {
+      "projectName": "hyphennn",
+      "repo": "fxceless/victory-fork",
+      "sha": "597e8fa",
+      "message": "Build-Shaders.cmd: every shader and pipeline of the title made ahead of play",
+      "author": "fxceless",
+      "date": "2026-12-01T09:21:16Z",
+      "url": "https://github.com/fxceless/victory-fork/commit/597e8fa8f34c3690a1b826cea348d28218cef854",
+      "files": [
+        {
+          "filename": "Build-Shaders.cmd",
+          "status": "added",
+          "additions": 77,
+          "deletions": 0
+        },
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2
         }
       ]
     },
@@ -1721,23 +1749,6 @@
       ]
     },
     {
-      "projectName": "foxhound",
-      "repo": "readmet3xt-lab/foxhound",
-      "sha": "297f58a",
-      "message": "bcpack_study: also count the blocks that change with the dictionaries zeroed",
-      "author": "readmet3xt-lab",
-      "date": "2026-12-01T02:44:40Z",
-      "url": "https://github.com/readmet3xt-lab/foxhound/commit/297f58aee64f5141e6601909702ffeaf264565fc",
-      "files": [
-        {
-          "filename": "crates/victory-formats/examples/bcpack_study.rs",
-          "status": "modified",
-          "additions": 28,
-          "deletions": 4
-        }
-      ]
-    },
-    {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
       "sha": "5fabb46",
@@ -1791,53 +1802,6 @@
           "status": "modified",
           "additions": 6,
           "deletions": 6
-        }
-      ]
-    },
-    {
-      "projectName": "hyphennn",
-      "repo": "fxceless/victory-fork",
-      "sha": "368967f",
-      "message": "The run-403 build with the water fixed: VIctory-NVIDIA 959dcaf, ray tracing on by default, the water's own light on",
-      "author": "fxceless",
-      "date": "2026-11-28T13:25:44Z",
-      "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f",
-      "files": [
-        {
-          "filename": "README.md",
-          "status": "modified",
-          "additions": 28,
-          "deletions": 143
-        },
-        {
-          "filename": "apps/victory/src/play.rs",
-          "status": "modified",
-          "additions": 5,
-          "deletions": 12
-        },
-        {
-          "filename": "crates/victory-formats/src/texture.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        },
-        {
-          "filename": "crates/victory-gpu/src/capture.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 59
-        },
-        {
-          "filename": "crates/victory-gpu/src/compose.rs",
-          "status": "modified",
-          "additions": 0,
-          "deletions": 20
-        },
-        {
-          "filename": "crates/victory-gpu/src/copystat.rs",
-          "status": "modified",
-          "additions": 12,
-          "deletions": 85
         }
       ]
     },
