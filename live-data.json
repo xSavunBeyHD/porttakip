@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-11-30T16:59:17.109Z",
+  "updatedAt": "2026-12-01T05:52:14.227Z",
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 10539,
-      "forks": 3141,
-      "pushedAt": "2026-11-30T16:28:32Z",
+      "stars": 11042,
+      "forks": 3269,
+      "pushedAt": "2026-12-01T02:44:07Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
         "repo": "trustno1-coder/VIctory-NVIDIA",
-        "sha": "84bd61e",
-        "message": "Source launcher is scripts\\play-nvidia.ps1 (was play-foxhound.ps1); the Steam helper exe is gone, Steam starts victory.exe play; the launcher sets play's shader-key defaults so a preloaded cache is hit (#4067)",
+        "sha": "5fabb46",
+        "message": "README: What this fork brings covers every release, fix and project change so far (22 releases, 801 merged PRs)",
         "author": "trustno1-coder",
-        "date": "2026-11-30T16:17:39Z",
-        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/84bd61e2c73e84933796bf8ede1a3343e64b26b1"
+        "date": "2026-12-01T02:44:05Z",
+        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b"
       }
     },
     "DexNom/VIctory": {
       "httpStatus": 200,
-      "stars": 1722,
-      "forks": 253,
-      "pushedAt": "2026-11-27T19:44:12Z",
+      "stars": 1738,
+      "forks": 256,
+      "pushedAt": "2026-12-01T04:33:10Z",
       "lastCommit": {
         "projectName": "DexNom",
         "repo": "DexNom/VIctory",
-        "sha": "4ad8692",
-        "message": "Revise README header and project description",
+        "sha": "5683783",
+        "message": "Mark project as outdated in README",
         "author": "DexNom",
-        "date": "2026-11-27T19:44:12Z",
-        "url": "https://github.com/DexNom/VIctory/commit/4ad869278a348826516e9c3255ff3fd5a947c7c7"
+        "date": "2026-12-01T04:33:09Z",
+        "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6"
       }
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 679,
+      "stars": 695,
       "forks": 142,
       "pushedAt": "2026-11-29T01:52:25Z",
       "lastCommit": {
@@ -48,8 +48,8 @@
     },
     "fxceless/victory-fork": {
       "httpStatus": 200,
-      "stars": 3398,
-      "forks": 1013,
+      "stars": 3391,
+      "forks": 1008,
       "pushedAt": "2026-11-28T13:25:51Z",
       "lastCommit": {
         "projectName": "hyphennn",
@@ -62,24 +62,12 @@
       }
     },
     "uiliannn/VItoriaBr": {
-      "httpStatus": 200,
-      "stars": 253,
-      "forks": 61,
-      "pushedAt": "2026-11-27T10:40:21Z",
-      "lastCommit": {
-        "projectName": "Uilian",
-        "repo": "uiliannn/VItoriaBr",
-        "sha": "15779f8",
-        "message": "victory-gpu: treat None adapter as software in is_software_adapter",
-        "author": "uiliannn",
-        "date": "2026-11-27T10:40:16Z",
-        "url": "https://github.com/uiliannn/VItoriaBr/commit/15779f8197fe846b0cdf4509c15a8ef00433e216"
-      }
+      "httpStatus": 404
     },
     "Marvisak/VIctory": {
       "httpStatus": 200,
-      "stars": 14564,
-      "forks": 2679,
+      "stars": 14635,
+      "forks": 2702,
       "pushedAt": "2026-11-25T23:27:48Z",
       "lastCommit": {
         "projectName": "VIctory (Ana Depo)",
@@ -93,38 +81,47 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8908,
+      "stars": 8941,
       "forks": 1249,
-      "pushedAt": "2026-11-30T16:48:11Z",
+      "pushedAt": "2026-12-01T05:51:48Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "9dfbe3e",
-        "message": "Merge pull request #1221 from b3IKK/kernelx/free-physical-pages-lazy-unmark",
-        "author": "Prime1997",
-        "date": "2026-11-30T09:21:05Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/9dfbe3ea6653a9c76ef3ea0d66187a4b5407483b"
+        "sha": "d0832e6",
+        "message": "D3D12.X: XCL_DUMP_ON=<file> dumps the next frames each time the file appears (#3458)",
+        "author": "lucsoft",
+        "date": "2026-11-30T23:17:41Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/d0832e614fa7d6ae027bb4feb27ccb9121f54a8f"
       }
     }
   },
   "commits": [
     {
+      "projectName": "DexNom",
+      "repo": "DexNom/VIctory",
+      "sha": "5683783",
+      "message": "Mark project as outdated in README",
+      "author": "DexNom",
+      "date": "2026-12-01T04:33:09Z",
+      "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6"
+    },
+    {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
-      "sha": "84bd61e",
-      "message": "Source launcher is scripts\\play-nvidia.ps1 (was play-foxhound.ps1); the Steam helper exe is gone, Steam starts victory.exe play; the launcher sets play's shader-key defaults so a preloaded cache is hit (#4067)",
+      "sha": "5fabb46",
+      "message": "README: What this fork brings covers every release, fix and project change so far (22 releases, 801 merged PRs)",
       "author": "trustno1-coder",
-      "date": "2026-11-30T16:17:39Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/84bd61e2c73e84933796bf8ede1a3343e64b26b1"
+      "date": "2026-12-01T02:44:05Z",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b"
     },
     {
       "projectName": "XCL",
       "repo": "xcl-dev/xcl",
-      "sha": "9dfbe3e",
-      "message": "Merge pull request #1221 from b3IKK/kernelx/free-physical-pages-lazy-unmark",
-      "author": "Prime1997",
-      "date": "2026-11-30T09:21:05Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/9dfbe3ea6653a9c76ef3ea0d66187a4b5407483b"
+      "sha": "d0832e6",
+      "message": "D3D12.X: XCL_DUMP_ON=<file> dumps the next frames each time the file appears (#3458)",
+      "author": "lucsoft",
+      "date": "2026-11-30T23:17:41Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/d0832e614fa7d6ae027bb4feb27ccb9121f54a8f"
     },
     {
       "projectName": "Kelvaroq",
@@ -143,24 +140,6 @@
       "author": "fxceless",
       "date": "2026-11-28T13:25:44Z",
       "url": "https://github.com/fxceless/victory-fork/commit/368967f8fea2a982cea134c5a051b2afe7d9fc8f"
-    },
-    {
-      "projectName": "DexNom",
-      "repo": "DexNom/VIctory",
-      "sha": "4ad8692",
-      "message": "Revise README header and project description",
-      "author": "DexNom",
-      "date": "2026-11-27T19:44:12Z",
-      "url": "https://github.com/DexNom/VIctory/commit/4ad869278a348826516e9c3255ff3fd5a947c7c7"
-    },
-    {
-      "projectName": "Uilian",
-      "repo": "uiliannn/VItoriaBr",
-      "sha": "15779f8",
-      "message": "victory-gpu: treat None adapter as software in is_software_adapter",
-      "author": "uiliannn",
-      "date": "2026-11-27T10:40:16Z",
-      "url": "https://github.com/uiliannn/VItoriaBr/commit/15779f8197fe846b0cdf4509c15a8ef00433e216"
     },
     {
       "projectName": "VIctory (Ana Depo)",
