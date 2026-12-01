@@ -1,7 +1,7 @@
 name: Canli GitHub Verilerini Guncelle
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Depolari tara ve live-data.json olustur
+      - name: PortWatch Lab ve GitHub depolarini tara
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node -e '
           const fs = require("fs");
-          const repos = [
+          const defaultRepos = [
             { name: "VIctory-NVIDIA", repo: "trustno1-coder/VIctory-NVIDIA" },
             { name: "DexNom", repo: "DexNom/VIctory" },
             { name: "Kelvaroq", repo: "stellarr-studio/kelvaroq" },
@@ -26,30 +26,80 @@ jobs:
             { name: "XCL", repo: "xcl-dev/xcl" }
           ];
           (async () => {
-            const out = { updatedAt: new Date().toISOString(), repos: {}, commits: [] };
+            const out = {
+              updatedAt: new Date().toISOString(),
+              source: "PortWatch VI & Lab + GitHub",
+              portwatchProjects: [],
+              portwatchNews: [],
+              repos: {},
+              commits: []
+            };
             const h = { Accept: "application/vnd.github+json", Authorization: "Bearer " + process.env.GH_TOKEN };
-            for (const item of repos) {
-              const r = await fetch("https://api.github.com/repos/" + item.repo, { headers: h });
-              if (r.status === 404) { out.repos[item.repo] = { httpStatus: 404 }; continue; }
-              if (!r.ok) continue;
-              const j = await r.json();
-              let lastCommit = null;
-              const cr = await fetch("https://api.github.com/repos/" + item.repo + "/commits?per_page=1", { headers: h });
-              if (cr.ok) {
-                const cj = await cr.json();
-                if (cj[0]) {
-                  lastCommit = {
-                    projectName: item.name, repo: item.repo,
-                    sha: cj[0].sha.slice(0,7),
-                    message: cj[0].commit.message.split("\n")[0],
-                    author: cj[0].commit.author.name,
-                    date: cj[0].commit.author.date,
-                    url: cj[0].html_url
-                  };
-                  out.commits.push(lastCommit);
+
+            // 1) PortWatch VI & Lab acik kaynak data/tracker.json verisini cek
+            try {
+              const pwRes = await fetch("https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/tracker.json");
+              if (pwRes.ok) {
+                const pw = await pwRes.json();
+                const list = pw.efforts || pw.projects || pw.builds || pw.entries || [];
+                if (Array.isArray(list)) {
+                  out.portwatchProjects = list.slice(0, 20);
+                }
+                if (Array.isArray(pw.news)) {
+                  out.portwatchNews = pw.news.slice(0, 6);
                 }
               }
-              out.repos[item.repo] = { httpStatus: 200, stars: j.stargazers_count, forks: j.forks_count, pushedAt: j.pushed_at, lastCommit };
+            } catch (e) {}
+
+            // 2) Takip edilen depolari (PortWatch + varsayilanlar) birlestirip canli commit & degisen dosyalari tara
+            const repoMap = new Map();
+            defaultRepos.forEach(r => repoMap.set(r.repo.toLowerCase(), r));
+            out.portwatchProjects.forEach(p => {
+              let r = p.repo || p.github || "";
+              if (r.includes("github.com/")) r = r.split("github.com/")[1].replace(/\/+$/, "").split("/").slice(0,2).join("/");
+              if (/^[^/\s]+\/[^/\s]+$/.test(r) && !repoMap.has(r.toLowerCase()) && repoMap.size < 14) {
+                repoMap.set(r.toLowerCase(), { name: p.name || p.title || r, repo: r });
+              }
+            });
+
+            for (const item of repoMap.values()) {
+              try {
+                const r = await fetch("https://api.github.com/repos/" + item.repo, { headers: h });
+                if (r.status === 404) { out.repos[item.repo] = { httpStatus: 404 }; continue; }
+                if (!r.ok) continue;
+                const j = await r.json();
+                let lastCommit = null;
+                const cr = await fetch("https://api.github.com/repos/" + item.repo + "/commits?per_page=1", { headers: h });
+                if (cr.ok) {
+                  const cj = await cr.json();
+                  if (cj[0]) {
+                    let changedFiles = [];
+                    const dr = await fetch("https://api.github.com/repos/" + item.repo + "/commits/" + cj[0].sha, { headers: h });
+                    if (dr.ok) {
+                      const dj = await dr.json();
+                      if (Array.isArray(dj.files)) {
+                        changedFiles = dj.files.slice(0, 6).map(f => ({
+                          filename: f.filename,
+                          status: f.status,
+                          additions: f.additions || 0,
+                          deletions: f.deletions || 0
+                        }));
+                      }
+                    }
+                    lastCommit = {
+                      projectName: item.name, repo: item.repo,
+                      sha: cj[0].sha.slice(0,7),
+                      message: cj[0].commit.message.split("\n")[0],
+                      author: cj[0].commit.author.name,
+                      date: cj[0].commit.author.date,
+                      url: cj[0].html_url,
+                      files: changedFiles
+                    };
+                    out.commits.push(lastCommit);
+                  }
+                }
+                out.repos[item.repo] = { httpStatus: 200, stars: j.stargazers_count, forks: j.forks_count, pushedAt: j.pushed_at, lastCommit };
+              } catch (e) {}
             }
             out.commits.sort((a,b) => new Date(b.date) - new Date(a.date));
             fs.writeFileSync("live-data.json", JSON.stringify(out, null, 2));
@@ -59,5 +109,5 @@ jobs:
           git config user.name "porttakip-bot"
           git config user.email "bot@users.noreply.github.com"
           git add live-data.json
-          git diff --staged --quiet || git commit -m "Canli GitHub verileri guncellendi"
+          git diff --staged --quiet || git commit -m "PortWatch Lab ve GitHub verileri guncellendi"
           git push
