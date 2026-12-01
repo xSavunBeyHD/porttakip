@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T07:28:18.186Z",
+  "updatedAt": "2026-12-01T07:39:44.622Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -1240,8 +1240,8 @@
   "repos": {
     "trustno1-coder/VIctory-NVIDIA": {
       "httpStatus": 200,
-      "stars": 11076,
-      "forks": 3280,
+      "stars": 11080,
+      "forks": 3283,
       "pushedAt": "2026-12-01T02:44:07Z",
       "lastCommit": {
         "projectName": "VIctory-NVIDIA",
@@ -1261,22 +1261,51 @@
         ]
       }
     },
-    "DexNom/VIctory": {
+    "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 1738,
-      "forks": 256,
-      "pushedAt": "2026-12-01T04:33:10Z",
+      "stars": 2021,
+      "forks": 296,
+      "pushedAt": "2026-12-01T02:44:41Z",
       "lastCommit": {
-        "projectName": "DexNom",
-        "repo": "DexNom/VIctory",
-        "sha": "5683783",
-        "message": "Mark project as outdated in README",
-        "author": "DexNom",
-        "date": "2026-12-01T04:33:09Z",
-        "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6",
+        "projectName": "foxhound",
+        "repo": "readmet3xt-lab/foxhound",
+        "sha": "297f58a",
+        "message": "bcpack_study: also count the blocks that change with the dictionaries zeroed",
+        "author": "readmet3xt-lab",
+        "date": "2026-12-01T02:44:40Z",
+        "url": "https://github.com/readmet3xt-lab/foxhound/commit/297f58aee64f5141e6601909702ffeaf264565fc",
         "files": [
           {
-            "filename": "README.md",
+            "filename": "crates/victory-formats/examples/bcpack_study.rs",
+            "status": "modified",
+            "additions": 28,
+            "deletions": 4
+          }
+        ]
+      }
+    },
+    "ZigZagBoi1/ScarlettPort": {
+      "httpStatus": 200,
+      "stars": 1954,
+      "forks": 262,
+      "pushedAt": "2026-11-30T19:23:59Z",
+      "lastCommit": {
+        "projectName": "ScarlettPort",
+        "repo": "ZigZagBoi1/ScarlettPort",
+        "sha": "3462484",
+        "message": "build(deps): bump actions/checkout from 4 to 7 (#878)",
+        "author": "dependabot[bot]",
+        "date": "2026-11-30T19:23:48Z",
+        "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/346248457c53b65c6185028544929ab3de6dd8b5",
+        "files": [
+          {
+            "filename": ".github/workflows/ci.yml",
+            "status": "modified",
+            "additions": 6,
+            "deletions": 6
+          },
+          {
+            "filename": ".github/workflows/release.yml",
             "status": "modified",
             "additions": 1,
             "deletions": 1
@@ -1307,10 +1336,109 @@
         ]
       }
     },
+    "Marvisak/VIctory": {
+      "httpStatus": 200,
+      "stars": 14640,
+      "forks": 2706,
+      "pushedAt": "2026-11-25T23:27:48Z",
+      "lastCommit": {
+        "projectName": "VIctory (Ana Depo)",
+        "repo": "Marvisak/VIctory",
+        "sha": "63bcca4",
+        "message": "update readme",
+        "author": "Marvis",
+        "date": "2026-11-25T23:27:42Z",
+        "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 4,
+            "deletions": 3
+          }
+        ]
+      }
+    },
+    "xcl-dev/xcl": {
+      "httpStatus": 200,
+      "stars": 8947,
+      "forks": 1249,
+      "pushedAt": "2026-12-01T07:39:32Z",
+      "lastCommit": {
+        "projectName": "XCL",
+        "repo": "xcl-dev/xcl",
+        "sha": "493dbd3",
+        "message": "Merge pull request #3380 from Kalmarv/fix/wave32-graphics-spill-shadows",
+        "author": "throny",
+        "date": "2026-12-01T07:22:30Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/493dbd3dd0cd50b4c3e8d28f73ab9b504fcd8158",
+        "files": [
+          {
+            "filename": "crates/xcl/src/gpu/dxil/kernel.rs",
+            "status": "modified",
+            "additions": 4,
+            "deletions": 4
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/emit.rs",
+            "status": "modified",
+            "additions": 15,
+            "deletions": 7
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/mod.rs",
+            "status": "modified",
+            "additions": 6,
+            "deletions": 6
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/tests.rs",
+            "status": "modified",
+            "additions": 118,
+            "deletions": 0
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/upper_lanes.rs",
+            "status": "modified",
+            "additions": 92,
+            "deletions": 19
+          }
+        ]
+      }
+    },
+    "DexNom/VIctory": {
+      "httpStatus": 200,
+      "stars": 1738,
+      "forks": 256,
+      "pushedAt": "2026-12-01T04:33:10Z",
+      "lastCommit": {
+        "projectName": "DexNom",
+        "repo": "DexNom/VIctory",
+        "sha": "5683783",
+        "message": "Mark project as outdated in README",
+        "author": "DexNom",
+        "date": "2026-12-01T04:33:09Z",
+        "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6",
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1
+          }
+        ]
+      }
+    },
+    "Zettrox/ztrx": {
+      "httpStatus": 404
+    },
+    "uiliannn/VItoriaBr": {
+      "httpStatus": 404
+    },
     "fxceless/victory-fork": {
       "httpStatus": 200,
       "stars": 3391,
-      "forks": 1009,
+      "forks": 1008,
       "pushedAt": "2026-11-28T13:25:51Z",
       "lastCommit": {
         "projectName": "hyphennn",
@@ -1359,82 +1487,6 @@
           }
         ]
       }
-    },
-    "uiliannn/VItoriaBr": {
-      "httpStatus": 404
-    },
-    "Marvisak/VIctory": {
-      "httpStatus": 200,
-      "stars": 14640,
-      "forks": 2706,
-      "pushedAt": "2026-11-25T23:27:48Z",
-      "lastCommit": {
-        "projectName": "VIctory (Ana Depo)",
-        "repo": "Marvisak/VIctory",
-        "sha": "63bcca4",
-        "message": "update readme",
-        "author": "Marvis",
-        "date": "2026-11-25T23:27:42Z",
-        "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0",
-        "files": [
-          {
-            "filename": "README.md",
-            "status": "modified",
-            "additions": 4,
-            "deletions": 3
-          }
-        ]
-      }
-    },
-    "xcl-dev/xcl": {
-      "httpStatus": 200,
-      "stars": 8947,
-      "forks": 1250,
-      "pushedAt": "2026-12-01T07:26:16Z",
-      "lastCommit": {
-        "projectName": "XCL",
-        "repo": "xcl-dev/xcl",
-        "sha": "493dbd3",
-        "message": "Merge pull request #3380 from Kalmarv/fix/wave32-graphics-spill-shadows",
-        "author": "throny",
-        "date": "2026-12-01T07:22:30Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/493dbd3dd0cd50b4c3e8d28f73ab9b504fcd8158",
-        "files": [
-          {
-            "filename": "crates/xcl/src/gpu/dxil/kernel.rs",
-            "status": "modified",
-            "additions": 4,
-            "deletions": 4
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/emit.rs",
-            "status": "modified",
-            "additions": 15,
-            "deletions": 7
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/mod.rs",
-            "status": "modified",
-            "additions": 6,
-            "deletions": 6
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/tests.rs",
-            "status": "modified",
-            "additions": 118,
-            "deletions": 0
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/upper_lanes.rs",
-            "status": "modified",
-            "additions": 92,
-            "deletions": 19
-          }
-        ]
-      }
-    },
-    "Zettrox/ztrx": {
-      "httpStatus": 404
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
@@ -1669,6 +1721,23 @@
       ]
     },
     {
+      "projectName": "foxhound",
+      "repo": "readmet3xt-lab/foxhound",
+      "sha": "297f58a",
+      "message": "bcpack_study: also count the blocks that change with the dictionaries zeroed",
+      "author": "readmet3xt-lab",
+      "date": "2026-12-01T02:44:40Z",
+      "url": "https://github.com/readmet3xt-lab/foxhound/commit/297f58aee64f5141e6601909702ffeaf264565fc",
+      "files": [
+        {
+          "filename": "crates/victory-formats/examples/bcpack_study.rs",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 4
+        }
+      ]
+    },
+    {
       "projectName": "VIctory-NVIDIA",
       "repo": "trustno1-coder/VIctory-NVIDIA",
       "sha": "5fabb46",
@@ -1682,6 +1751,29 @@
           "status": "modified",
           "additions": 367,
           "deletions": 92
+        }
+      ]
+    },
+    {
+      "projectName": "ScarlettPort",
+      "repo": "ZigZagBoi1/ScarlettPort",
+      "sha": "3462484",
+      "message": "build(deps): bump actions/checkout from 4 to 7 (#878)",
+      "author": "dependabot[bot]",
+      "date": "2026-11-30T19:23:48Z",
+      "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/346248457c53b65c6185028544929ab3de6dd8b5",
+      "files": [
+        {
+          "filename": ".github/workflows/ci.yml",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6
+        },
+        {
+          "filename": ".github/workflows/release.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
         }
       ]
     },
