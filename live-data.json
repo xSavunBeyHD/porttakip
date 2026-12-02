@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T16:14:31.946Z",
+  "updatedAt": "2026-12-02T04:53:42.207Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -45,21 +45,21 @@
         "victory-gta6"
       ],
       "stats": {
-        "stars": 696,
-        "forks": 142,
+        "stars": 703,
+        "forks": 140,
         "openIssues": 28,
         "createdAt": "2026-11-24T22:58:04Z",
-        "pushedAt": "2026-11-29T01:52:25Z",
+        "pushedAt": "2026-12-01T19:11:32Z",
         "archived": false,
         "missing": false,
-        "commits7d": 58,
+        "commits7d": 48,
         "mentions7d": 1
       },
       "assessedAt": "2026-11-26",
       "assessedBy": "manual",
       "claims": [],
-      "readmeSha": "2f7b5ad956cf8fa3cce5476b7689e433eb3dcb72942fd516e96d2cceb02ce693",
-      "readmeChangedAt": "2026-11-29"
+      "readmeSha": "571ba13c682a480ded656750d235745de243c4fb5cf9c8fe30fe7815f7a8508d",
+      "readmeChangedAt": "2026-12-01"
     },
     {
       "id": "victory-nvidia",
@@ -102,21 +102,31 @@
       ],
       "verification": "portwatch",
       "stats": {
-        "stars": 11284,
-        "forks": 3330,
-        "openIssues": 2110,
+        "stars": 11369,
+        "forks": 3345,
+        "openIssues": 2163,
         "createdAt": "2026-11-25T23:35:29Z",
-        "pushedAt": "2026-12-01T02:44:07Z",
+        "pushedAt": "2026-12-01T16:33:09Z",
         "archived": false,
-        "missing": false,
+        "missing": true,
         "commits7d": 100,
-        "mentions7d": 1
+        "mentions7d": 1,
+        "missingStatus": 451,
+        "dmca": {
+          "date": "2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md"
+        }
       },
       "assessedAt": "2026-11-27",
       "assessedBy": "manual",
       "claims": [],
       "readmeSha": "fcd40c61526bf2610c3e8569ca90744c13648b930dc954fb5869fe5ba73e9e97",
-      "readmeChangedAt": "2026-12-01"
+      "readmeChangedAt": "2026-12-01",
+      "nuked": {
+        "at": "2026-12-01",
+        "note": "Disabled on Dec 1 by Take-Two's DMCA notice against trustno1-coder/VIctory-NVIDIA and its fork network (HTTP 451). Retired from PortWatch Lab.",
+        "show": true
+      }
     },
     {
       "id": "belobug",
@@ -223,14 +233,20 @@
         "createdAt": "2026-11-25T12:14:33Z",
         "pushedAt": "2026-12-01T04:33:10Z",
         "archived": false,
-        "missing": false,
-        "commits7d": 100
+        "missing": true,
+        "commits7d": 100,
+        "missingStatus": 451
       },
       "assessedAt": "2026-11-25",
       "assessedBy": "manual",
       "claims": [],
       "readmeSha": "dafbf225661daa776185c8501fe3750e82f1d347773ee283da9c3676f91b7847",
-      "readmeChangedAt": "2026-12-01"
+      "readmeChangedAt": "2026-12-01",
+      "nuked": {
+        "at": "2026-12-01",
+        "note": "Disabled on Dec 1 inside VIctory's fork network by Take-Two's DMCA notice against Marvisak/VIctory (HTTP 451). Retired from PortWatch Lab.",
+        "show": true
+      }
     },
     {
       "id": "zettrox",
@@ -713,20 +729,30 @@
         "fxceless/victory-gta6"
       ],
       "stats": {
-        "stars": 3392,
-        "forks": 1005,
-        "openIssues": 1226,
+        "stars": 3396,
+        "forks": 1003,
+        "openIssues": 1225,
         "createdAt": "2026-11-24T18:02:37Z",
         "pushedAt": "2026-12-01T09:21:14Z",
         "archived": false,
-        "missing": false,
-        "commits7d": 100
+        "missing": true,
+        "commits7d": 100,
+        "missingStatus": 451,
+        "dmca": {
+          "date": "2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-8.md"
+        }
       },
       "assessedAt": "2026-11-24",
       "assessedBy": "manual",
       "claims": [],
       "readmeSha": "61fa62530bc725507314df09f9a0b13bbd8e7e2e000f7eb2bc643855adc05822",
-      "readmeChangedAt": "2026-12-01"
+      "readmeChangedAt": "2026-12-01",
+      "nuked": {
+        "at": "2026-12-01",
+        "note": "Disabled on Dec 1 by Take-Two's DMCA notice against fxceless/victory-fork and its fork network (HTTP 451).",
+        "show": true
+      }
     },
     {
       "id": "marvis",
@@ -764,21 +790,31 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 14660,
-        "forks": 2706,
+        "stars": 14667,
+        "forks": 2713,
         "openIssues": 2499,
         "createdAt": "2026-11-23T21:47:25Z",
         "pushedAt": "2026-11-25T23:27:48Z",
         "commits7d": 100,
         "archived": false,
-        "missing": false,
-        "mentions7d": 1
+        "missing": true,
+        "mentions7d": 1,
+        "missingStatus": 451,
+        "dmca": {
+          "date": "2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md"
+        }
       },
       "assessedAt": "2026-11-26",
       "assessedBy": "manual",
       "claims": [],
       "readmeSha": "7aa3bf9a409402b32f6d645b36cf90277c790b174f7264d210f018959dc41402",
-      "readmeChangedAt": "2026-11-26"
+      "readmeChangedAt": "2026-11-26",
+      "nuked": {
+        "at": "2026-12-01",
+        "note": "Disabled on Dec 1 by Take-Two's DMCA notice against Marvisak/VIctory and its fork network (HTTP 451).",
+        "show": true
+      }
     },
     {
       "id": "xbox-emulator",
@@ -822,7 +858,7 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1841,
+        "stars": 1845,
         "forks": 120,
         "openIssues": 54,
         "createdAt": "2026-11-21T08:08:39Z",
@@ -880,11 +916,11 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 8950,
-        "forks": 1246,
-        "openIssues": 1876,
+        "stars": 8967,
+        "forks": 1237,
+        "openIssues": 1869,
         "createdAt": "2026-11-20T20:03:21Z",
-        "pushedAt": "2026-12-01T14:20:57Z",
+        "pushedAt": "2026-12-02T02:26:34Z",
         "commits7d": 100,
         "archived": false,
         "missing": false,
@@ -892,7 +928,7 @@
       },
       "assessedAt": "2026-11-24",
       "assessedBy": "claude",
-      "readmeSha": "6a9843d204e49eda9048ca9b6f638269ea2e939727bffedd6eae40792baa6b05",
+      "readmeSha": "f4262a9a375f44be9dc962dbbf71c47da23e0805e9db97aed1f66b03946dcbf4",
       "claims": [],
       "readmeChangedAt": "2026-12-01"
     },
@@ -935,7 +971,7 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 270,
+        "stars": 271,
         "forks": 26,
         "openIssues": 38,
         "createdAt": "2026-11-20T06:54:47Z",
@@ -992,18 +1028,18 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 419,
-        "forks": 60,
-        "openIssues": 45,
+        "stars": 422,
+        "forks": 61,
+        "openIssues": 31,
         "createdAt": "2026-11-21T12:07:28Z",
-        "pushedAt": "2026-12-01T14:18:44Z",
+        "pushedAt": "2026-12-01T23:48:47Z",
         "commits7d": 100,
         "archived": false,
         "missing": false
       },
       "assessedAt": "2026-11-25",
       "assessedBy": "claude",
-      "readmeSha": "30e1b5ed1aad449b063df3bc85c3c6a9a944ccae4ba4771c75a58d19d12e9098",
+      "readmeSha": "8efced27a745eb5101e8fb4b493f76a33a72ab508fbd815b67e9263780f37ba3",
       "claims": [],
       "readmeChangedAt": "2026-12-01"
     },
@@ -1071,6 +1107,172 @@
     }
   ],
   "portwatchNews": [
+    {
+      "id": "2026-12-01-take-two-dmca-victory",
+      "date": "2026-12-01",
+      "publishedAt": "2026-12-01T19:25:30Z",
+      "category": "Takedown",
+      "title": "Take-Two takes down VIctory and its forks in 11 new DMCA notices",
+      "dek": "GitHub disabled VIctory, VIctory-NVIDIA, hyphennn's victory-fork and their fork networks on Tuesday evening, about 7,900 repositories in all.",
+      "body": [
+        "Take-Two has taken VIctory off GitHub. Its IP enforcement team filed 11 DMCA notices, which GitHub acted on between 18:43 and 19:00 UTC on Tuesday and posted to its public DMCA log as it went. One names Marvisak/VIctory, the code many builds on our board started from. Three more name projects that grew out of it: VIctory-NVIDIA, hyphennn's victory-fork and a version for Apple Silicon Macs.",
+        "As with Leonida a week ago, Take-Two asked for every fork to go, and GitHub applied each notice to the project's whole fork network. VIctory-NVIDIA's network was the biggest of the day at 3.4k repositories, VIctory's was 2.7k and victory-fork's 1k, and those two notices list 49 more copies by name. By GitHub's own rounded counts the wave covers about 7,900 repositories, and nine in ten of them belong to VIctory's family. When we checked at 19:15 UTC, every port repository the notices name returned GitHub's 451 \"Unavailable For Legal Reasons\" error.",
+        "Nine builds we track are gone: VIctory, VIctory-NVIDIA, hyphennn, DexNom and AnyXboxX, plus four more that were open for testing in PortWatch Lab: VIctory-NVIDIA-HWRT, RAZDA4A-XEN, VIctoryNVIDIALINUX and VIctory-8GB. DexNom and those four weren't named; they sat inside the VIctory and VIctory-NVIDIA fork networks and fell with them. All nine now sit at the bottom of our race, marked as nuked, and the Lab no longer takes reports on them. Kelvaroq, XCL and foxhound aren't GitHub forks of any named repository, and all three still load. Two other VIctory-based builds we rated, Belobug and AvatarManz, were already gone: GitHub removed them on Nov 27 for a Terms of Service violation, and these notices don't name them.",
+        "The new notices go further than the one against Leonida. Take-Two now says leaked Xbox and PlayStation 5 builds of GTA VI have been circulating since about Nov 20, and that decompiling and recompiling them into a PC version is unauthorized copying that creates infringing derivative works. Six of the notices point to the same commit message, \"Run Grand Theft Auto VI from first boot into the world\". Take-Two again calls the projects' \"bring your own files\" line misleading, and adds that its investigation is ongoing.",
+        "GitHub didn't accept all of it. On nine of the notices it added a note saying it found too little to support Take-Two's anti-circumvention claim, but that the notices contain other valid copyright claims, so the repositories came down anyway.",
+        "The other port projects named are Vice-Tay, AnyXboxX, klbf-lab, VI-BR-PORT, vilocity and ScarlettPort. The eleventh notice isn't about a port: it targets a fan remake of Street Trash 3 Dezombifier, an arcade game featured in GTA VI.",
+        "Developers can file a counter-notice. Unless Take-Two then shows GitHub a lawsuit filed in court within 10 to 14 days, GitHub puts the code back. Don't go looking for copies of the blocked builds: re-uploads can be taken down too, and unofficial downloads often carry malware."
+      ],
+      "notices": {
+        "highlight": "VIctory family",
+        "other": "Other projects",
+        "items": [
+          {
+            "repo": "trustno1-coder/VIctory-NVIDIA",
+            "repos": 3400,
+            "approx": true,
+            "hi": true,
+            "board": [
+              "VIctory-NVIDIA",
+              "VIctory-NVIDIA-HWRT",
+              "VIctory-8GB"
+            ],
+            "at": "2026-12-01T18:46:46Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md"
+          },
+          {
+            "repo": "Marvisak/VIctory",
+            "repos": 2700,
+            "approx": true,
+            "hi": true,
+            "extra": 37,
+            "board": [
+              "VIctory",
+              "DexNom",
+              "RAZDA4A-XEN",
+              "VIctoryNVIDIALINUX"
+            ],
+            "at": "2026-12-01T18:53:40Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md"
+          },
+          {
+            "repo": "fxceless/victory-fork",
+            "repos": 1000,
+            "approx": true,
+            "hi": true,
+            "extra": 12,
+            "board": [
+              "hyphennn"
+            ],
+            "at": "2026-12-01T18:56:14Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-8.md"
+          },
+          {
+            "repo": "ZigZagBoi1/ScarlettPort",
+            "repos": 282,
+            "at": "2026-12-01T18:57:36Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-9.md"
+          },
+          {
+            "repo": "TaynanGT/Vice-Tay",
+            "repos": 156,
+            "at": "2026-12-01T18:43:44Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two.md"
+          },
+          {
+            "repo": "LooperSalty/AnyXboxX",
+            "repos": 113,
+            "board": [
+              "AnyXboxX"
+            ],
+            "at": "2026-12-01T18:48:34Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-3.md"
+          },
+          {
+            "repo": "PastiiJay/klbf-lab",
+            "repos": 85,
+            "at": "2026-12-01T18:50:01Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-4.md"
+          },
+          {
+            "repo": "edsuuu/VI-BR-PORT",
+            "repos": 54,
+            "at": "2026-12-01T18:51:58Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-5.md"
+          },
+          {
+            "repo": "halfwave50/VIctory-macOS-halfwave50",
+            "repos": 50,
+            "hi": true,
+            "at": "2026-12-01T18:59:22Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-10.md"
+          },
+          {
+            "repo": "voidopcode/vilocity",
+            "repos": 15,
+            "at": "2026-12-01T18:55:06Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-7.md"
+          },
+          {
+            "repo": "Twarga/Street-Trash-III-Dezombifie-Clone-",
+            "repos": 2,
+            "note": "Arcade remake, not a port",
+            "at": "2026-12-01T19:00:13Z",
+            "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-11.md"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "outlet": "GitHub DMCA log",
+          "title": "Take-Two notice naming Marvisak/VIctory, 2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md"
+        },
+        {
+          "outlet": "GitHub DMCA log",
+          "title": "Take-Two notice naming trustno1-coder/VIctory-NVIDIA, 2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md"
+        },
+        {
+          "outlet": "GitHub DMCA log",
+          "title": "Take-Two notice naming fxceless/victory-fork, 2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-8.md"
+        },
+        {
+          "outlet": "GitHub DMCA log",
+          "title": "Take-Two notice naming halfwave50/VIctory-macOS-halfwave50, 2026-12-01",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-10.md"
+        },
+        {
+          "outlet": "GitHub DMCA log",
+          "title": "All notices from December 2026",
+          "url": "https://github.com/github/dmca/tree/master/2026/12"
+        },
+        {
+          "outlet": "GitHub",
+          "title": "Marvisak/VIctory, now unavailable for legal reasons",
+          "url": "https://github.com/Marvisak/VIctory"
+        },
+        {
+          "outlet": "GitHub DMCA log",
+          "title": "Take-Two notice naming ItsNotRexed/Leonida, 2026-11-24",
+          "url": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
+        },
+        {
+          "outlet": "GitHub Docs",
+          "title": "DMCA Takedown Policy (counter-notices)",
+          "url": "https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy"
+        },
+        {
+          "outlet": "PortWatch",
+          "title": "GitHub removes Belobug's GTA VI build over its Terms of Service",
+          "url": "https://portwatch-vi.xyz/news/2026-11-27-belobug-dmca"
+        }
+      ],
+      "image": null,
+      "by": "claude",
+      "updatedAt": "2026-12-01"
+    },
     {
       "id": "2026-11-29-portwatch-lab",
       "date": "2026-11-29",
@@ -1212,60 +1414,14 @@
       ],
       "image": null,
       "by": "report"
-    },
-    {
-      "id": "2026-11-25-prologue-gone-fishing",
-      "date": "2026-11-25",
-      "publishedAt": "2026-11-25T00:38:35Z",
-      "category": "Port",
-      "title": "GTA VI builds clear Lucia's prologue and reach Jason's first mission",
-      "dek": "Private builds now play through the opening and into \"Gone Fishing\", though most still render badly and vehicles rarely work.",
-      "body": [
-        "Several private PC builds of GTA VI can now play through Lucia's prologue and carry on into Jason's first mission, \"Gone Fishing\". Until now, the furthest builds we track had only reached the prologue itself, so this is the deepest into the story anyone has reported.",
-        "It's rough. Most builds still render the world badly, and vehicles don't work most of the time: in Gone Fishing the boat often can't be steered. On some builds, the map in the pause menu opens.",
-        "We can't say yet whose builds these are. The people getting this far are working in private, and most of them appear to build on hyphennn's victory-fork, the public fork of VIctory behind the top of our board. Their own changes aren't public, so nobody else can test them.",
-        "\"Prologue cleared\" is the first step of our story track, but no score changes until we know which builds did it. If yours is one of them, open an issue on our GitHub with a link to a recording or a stream."
-      ],
-      "sources": [
-        {
-          "outlet": "GitHub",
-          "title": "victory-fork, hyphennn's public fork of VIctory",
-          "url": "https://github.com/fxceless/victory-fork"
-        }
-      ],
-      "image": null,
-      "by": "report"
     }
   ],
   "repos": {
-    "trustno1-coder/VIctory-NVIDIA": {
-      "httpStatus": 200,
-      "stars": 11348,
-      "forks": 3339,
-      "pushedAt": "2026-12-01T02:44:07Z",
-      "lastCommit": {
-        "projectName": "VIctory-NVIDIA",
-        "repo": "trustno1-coder/VIctory-NVIDIA",
-        "sha": "5fabb46",
-        "message": "README: What this fork brings covers every release, fix and project change so far (22 releases, 801 merged PRs)",
-        "author": "trustno1-coder",
-        "date": "2026-12-01T02:44:05Z",
-        "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b",
-        "files": [
-          {
-            "filename": "README.md",
-            "status": "modified",
-            "additions": 367,
-            "deletions": 92
-          }
-        ]
-      }
-    },
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 2457,
-      "forks": 358,
-      "pushedAt": "2026-12-01T11:53:09Z",
+      "stars": 2888,
+      "forks": 434,
+      "pushedAt": "2026-12-01T18:45:09Z",
       "lastCommit": {
         "projectName": "foxhound",
         "repo": "readmet3xt-lab/foxhound",
@@ -1308,147 +1464,60 @@
         ]
       }
     },
-    "ZigZagBoi1/ScarlettPort": {
-      "httpStatus": 200,
-      "stars": 2072,
-      "forks": 279,
-      "pushedAt": "2026-12-01T15:17:03Z",
-      "lastCommit": {
-        "projectName": "ScarlettPort",
-        "repo": "ZigZagBoi1/ScarlettPort",
-        "sha": "f89da8f",
-        "message": "Add RecompLauncher support: recomplauncher.json, release ZIP, badge (#893)",
-        "author": "Ruben Ripalda",
-        "date": "2026-12-01T15:17:03Z",
-        "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/f89da8fdf350bb3a87d82df10312cc96da2da09b",
-        "files": [
-          {
-            "filename": ".github/workflows/release.yml",
-            "status": "modified",
-            "additions": 2,
-            "deletions": 1
-          },
-          {
-            "filename": "README.md",
-            "status": "modified",
-            "additions": 2,
-            "deletions": 0
-          },
-          {
-            "filename": "recomplauncher.json",
-            "status": "added",
-            "additions": 29,
-            "deletions": 0
-          }
-        ]
-      }
-    },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 696,
-      "forks": 142,
-      "pushedAt": "2026-11-29T01:52:25Z",
+      "stars": 703,
+      "forks": 140,
+      "pushedAt": "2026-12-01T19:11:32Z",
       "lastCommit": {
         "projectName": "Kelvaroq",
         "repo": "stellarr-studio/kelvaroq",
-        "sha": "6fdf85a",
-        "message": "Merge pull request #40 from stellarr-studio/readme-fluxer-link",
+        "sha": "dfc39e1",
+        "message": "Merge pull request #41 from stellarr-studio/readme-website",
         "author": "Fabien MARIE",
-        "date": "2026-11-29T01:52:24Z",
-        "url": "https://github.com/stellarr-studio/kelvaroq/commit/6fdf85a5f99d09cf4eb9e5ac6e9fe2f41e178817",
+        "date": "2026-12-01T19:11:31Z",
+        "url": "https://github.com/stellarr-studio/kelvaroq/commit/dfc39e1aac7dfd9bbacfecf363ac610af5815380",
         "files": [
           {
             "filename": "README.md",
             "status": "modified",
-            "additions": 6,
-            "deletions": 6
-          }
-        ]
-      }
-    },
-    "Marvisak/VIctory": {
-      "httpStatus": 200,
-      "stars": 14664,
-      "forks": 2710,
-      "pushedAt": "2026-11-25T23:27:48Z",
-      "lastCommit": {
-        "projectName": "VIctory (Ana Depo)",
-        "repo": "Marvisak/VIctory",
-        "sha": "63bcca4",
-        "message": "update readme",
-        "author": "Marvis",
-        "date": "2026-11-25T23:27:42Z",
-        "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0",
-        "files": [
-          {
-            "filename": "README.md",
-            "status": "modified",
-            "additions": 4,
-            "deletions": 3
+            "additions": 10,
+            "deletions": 8
           }
         ]
       }
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8956,
-      "forks": 1246,
-      "pushedAt": "2026-12-01T16:13:40Z",
+      "stars": 8973,
+      "forks": 1241,
+      "pushedAt": "2026-12-02T04:53:42Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "6bfb5c5",
-        "message": "Merge pull request #3536 from lucsoft/pr/indirect-guard-dxc",
-        "author": "capy-ai[bot]",
-        "date": "2026-12-01T15:11:34Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/6bfb5c5153ccc23517daf30aa1071ddb0fadb53c",
+        "sha": "1c8b551",
+        "message": "Merge pull request #3607 from Foniass/ready/3368",
+        "author": "throny",
+        "date": "2026-12-01T22:07:17Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/1c8b551475e1e7bfe48f94448492a4c3544a2e0f",
         "files": [
           {
-            "filename": "crates/xcl/src/gpu/recomp/pso.rs",
+            "filename": "crates/xcl/src/gpu/dxil/lower_mem.rs",
             "status": "modified",
             "additions": 7,
-            "deletions": 2
-          },
-          {
-            "filename": "crates/xcl/src/hle/d3d12x/bind.rs",
-            "status": "modified",
-            "additions": 34,
-            "deletions": 6
-          },
-          {
-            "filename": "crates/xcl/src/hle/d3d12x/indirect_guard.rs",
-            "status": "modified",
-            "additions": 66,
-            "deletions": 15
-          },
-          {
-            "filename": "crates/xcl/src/hle/d3d12x/real/dispatch_chain.rs",
-            "status": "modified",
-            "additions": 126,
             "deletions": 5
-          }
-        ]
-      }
-    },
-    "DexNom/VIctory": {
-      "httpStatus": 200,
-      "stars": 1738,
-      "forks": 254,
-      "pushedAt": "2026-12-01T04:33:10Z",
-      "lastCommit": {
-        "projectName": "DexNom",
-        "repo": "DexNom/VIctory",
-        "sha": "5683783",
-        "message": "Mark project as outdated in README",
-        "author": "DexNom",
-        "date": "2026-12-01T04:33:09Z",
-        "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6",
-        "files": [
+          },
           {
-            "filename": "README.md",
+            "filename": "crates/xcl/src/gpu/recomp/emit.rs",
             "status": "modified",
-            "additions": 1,
+            "additions": 5,
             "deletions": 1
+          },
+          {
+            "filename": "crates/xcl/src/gpu/recomp/tests.rs",
+            "status": "modified",
+            "additions": 130,
+            "deletions": 0
           }
         ]
       }
@@ -1459,38 +1528,9 @@
     "uiliannn/VItoriaBr": {
       "httpStatus": 404
     },
-    "fxceless/victory-fork": {
-      "httpStatus": 200,
-      "stars": 3396,
-      "forks": 1004,
-      "pushedAt": "2026-12-01T09:21:14Z",
-      "lastCommit": {
-        "projectName": "hyphennn",
-        "repo": "fxceless/victory-fork",
-        "sha": "597e8fa",
-        "message": "Build-Shaders.cmd: every shader and pipeline of the title made ahead of play",
-        "author": "fxceless",
-        "date": "2026-12-01T09:21:16Z",
-        "url": "https://github.com/fxceless/victory-fork/commit/597e8fa8f34c3690a1b826cea348d28218cef854",
-        "files": [
-          {
-            "filename": "Build-Shaders.cmd",
-            "status": "added",
-            "additions": 77,
-            "deletions": 0
-          },
-          {
-            "filename": "README.md",
-            "status": "modified",
-            "additions": 5,
-            "deletions": 2
-          }
-        ]
-      }
-    },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1842,
+      "stars": 1845,
       "forks": 120,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
@@ -1506,7 +1546,7 @@
     },
     "Freminet/ScarlettX": {
       "httpStatus": 200,
-      "stars": 270,
+      "stars": 271,
       "forks": 26,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
@@ -1559,52 +1599,40 @@
     },
     "brcly/TuxBox": {
       "httpStatus": 200,
-      "stars": 419,
+      "stars": 422,
       "forks": 61,
-      "pushedAt": "2026-12-01T16:10:16Z",
+      "pushedAt": "2026-12-01T23:48:47Z",
       "lastCommit": {
         "projectName": "TuxBox",
         "repo": "brcly/TuxBox",
-        "sha": "6010fc8",
-        "message": "xshader: let a loop around a shared exchange step over code with a wave vote",
-        "author": "brcly",
-        "date": "2026-12-01T16:10:06Z",
-        "url": "https://github.com/brcly/TuxBox/commit/6010fc8842175cae3ee7486748f68f608f727438",
+        "sha": "ca7d1bc",
+        "message": "xshader: write the cube helpers only into programs that call them (#645)",
+        "author": "NickStallman",
+        "date": "2026-12-01T23:48:47Z",
+        "url": "https://github.com/brcly/TuxBox/commit/ca7d1bc926e95442b4ac9d882d845fe111f88fc6",
         "files": [
           {
-            "filename": "tools/check_compute_swizzle_loop_step.py",
-            "status": "added",
-            "additions": 164,
-            "deletions": 0
-          },
-          {
-            "filename": "tools/check_translator_gpu.py",
+            "filename": "tools/shader-compiler/src/hlsl/emitter/output.rs",
             "status": "modified",
-            "additions": 1,
-            "deletions": 0
+            "additions": 5,
+            "deletions": 1
           },
           {
-            "filename": "tools/shader-compiler/examples/compute_swizzle_loop_step.rs",
-            "status": "added",
-            "additions": 17,
-            "deletions": 0
-          },
-          {
-            "filename": "tools/shader-compiler/examples/support/compute_swizzle_fixture.rs",
+            "filename": "tools/shader-compiler/src/hlsl/text/helper_code.rs",
             "status": "modified",
-            "additions": 50,
-            "deletions": 0
+            "additions": 13,
+            "deletions": 10
           },
           {
-            "filename": "tools/shader-compiler/src/hlsl/driver/exchange_loop.rs",
-            "status": "added",
-            "additions": 62,
-            "deletions": 0
-          },
-          {
-            "filename": "tools/shader-compiler/src/hlsl/driver/mod.rs",
+            "filename": "tools/shader-compiler/src/tests/hlsl/host_profiles.txt",
             "status": "modified",
-            "additions": 1,
+            "additions": 58,
+            "deletions": 58
+          },
+          {
+            "filename": "tools/shader-compiler/src/tests/hlsl/rdna2_alu_gaps.rs",
+            "status": "modified",
+            "additions": 12,
             "deletions": 0
           }
         ]
@@ -1618,75 +1646,34 @@
     {
       "projectName": "TuxBox",
       "repo": "brcly/TuxBox",
-      "sha": "6010fc8",
-      "message": "xshader: let a loop around a shared exchange step over code with a wave vote",
-      "author": "brcly",
-      "date": "2026-12-01T16:10:06Z",
-      "url": "https://github.com/brcly/TuxBox/commit/6010fc8842175cae3ee7486748f68f608f727438",
+      "sha": "ca7d1bc",
+      "message": "xshader: write the cube helpers only into programs that call them (#645)",
+      "author": "NickStallman",
+      "date": "2026-12-01T23:48:47Z",
+      "url": "https://github.com/brcly/TuxBox/commit/ca7d1bc926e95442b4ac9d882d845fe111f88fc6",
       "files": [
         {
-          "filename": "tools/check_compute_swizzle_loop_step.py",
-          "status": "added",
-          "additions": 164,
-          "deletions": 0
-        },
-        {
-          "filename": "tools/check_translator_gpu.py",
+          "filename": "tools/shader-compiler/src/hlsl/emitter/output.rs",
           "status": "modified",
-          "additions": 1,
-          "deletions": 0
-        },
-        {
-          "filename": "tools/shader-compiler/examples/compute_swizzle_loop_step.rs",
-          "status": "added",
-          "additions": 17,
-          "deletions": 0
-        },
-        {
-          "filename": "tools/shader-compiler/examples/support/compute_swizzle_fixture.rs",
-          "status": "modified",
-          "additions": 50,
-          "deletions": 0
-        },
-        {
-          "filename": "tools/shader-compiler/src/hlsl/driver/exchange_loop.rs",
-          "status": "added",
-          "additions": 62,
-          "deletions": 0
-        },
-        {
-          "filename": "tools/shader-compiler/src/hlsl/driver/mod.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 0
-        }
-      ]
-    },
-    {
-      "projectName": "ScarlettPort",
-      "repo": "ZigZagBoi1/ScarlettPort",
-      "sha": "f89da8f",
-      "message": "Add RecompLauncher support: recomplauncher.json, release ZIP, badge (#893)",
-      "author": "Ruben Ripalda",
-      "date": "2026-12-01T15:17:03Z",
-      "url": "https://github.com/ZigZagBoi1/ScarlettPort/commit/f89da8fdf350bb3a87d82df10312cc96da2da09b",
-      "files": [
-        {
-          "filename": ".github/workflows/release.yml",
-          "status": "modified",
-          "additions": 2,
+          "additions": 5,
           "deletions": 1
         },
         {
-          "filename": "README.md",
+          "filename": "tools/shader-compiler/src/hlsl/text/helper_code.rs",
           "status": "modified",
-          "additions": 2,
-          "deletions": 0
+          "additions": 13,
+          "deletions": 10
         },
         {
-          "filename": "recomplauncher.json",
-          "status": "added",
-          "additions": 29,
+          "filename": "tools/shader-compiler/src/tests/hlsl/host_profiles.txt",
+          "status": "modified",
+          "additions": 58,
+          "deletions": 58
+        },
+        {
+          "filename": "tools/shader-compiler/src/tests/hlsl/rdna2_alu_gaps.rs",
+          "status": "modified",
+          "additions": 12,
           "deletions": 0
         }
       ]
@@ -1694,35 +1681,46 @@
     {
       "projectName": "XCL",
       "repo": "xcl-dev/xcl",
-      "sha": "6bfb5c5",
-      "message": "Merge pull request #3536 from lucsoft/pr/indirect-guard-dxc",
-      "author": "capy-ai[bot]",
-      "date": "2026-12-01T15:11:34Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/6bfb5c5153ccc23517daf30aa1071ddb0fadb53c",
+      "sha": "1c8b551",
+      "message": "Merge pull request #3607 from Foniass/ready/3368",
+      "author": "throny",
+      "date": "2026-12-01T22:07:17Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/1c8b551475e1e7bfe48f94448492a4c3544a2e0f",
       "files": [
         {
-          "filename": "crates/xcl/src/gpu/recomp/pso.rs",
+          "filename": "crates/xcl/src/gpu/dxil/lower_mem.rs",
           "status": "modified",
           "additions": 7,
-          "deletions": 2
-        },
-        {
-          "filename": "crates/xcl/src/hle/d3d12x/bind.rs",
-          "status": "modified",
-          "additions": 34,
-          "deletions": 6
-        },
-        {
-          "filename": "crates/xcl/src/hle/d3d12x/indirect_guard.rs",
-          "status": "modified",
-          "additions": 66,
-          "deletions": 15
-        },
-        {
-          "filename": "crates/xcl/src/hle/d3d12x/real/dispatch_chain.rs",
-          "status": "modified",
-          "additions": 126,
           "deletions": 5
+        },
+        {
+          "filename": "crates/xcl/src/gpu/recomp/emit.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1
+        },
+        {
+          "filename": "crates/xcl/src/gpu/recomp/tests.rs",
+          "status": "modified",
+          "additions": 130,
+          "deletions": 0
+        }
+      ]
+    },
+    {
+      "projectName": "Kelvaroq",
+      "repo": "stellarr-studio/kelvaroq",
+      "sha": "dfc39e1",
+      "message": "Merge pull request #41 from stellarr-studio/readme-website",
+      "author": "Fabien MARIE",
+      "date": "2026-12-01T19:11:31Z",
+      "url": "https://github.com/stellarr-studio/kelvaroq/commit/dfc39e1aac7dfd9bbacfecf363ac610af5815380",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 8
         }
       ]
     },
@@ -1764,97 +1762,6 @@
           "status": "modified",
           "additions": 11,
           "deletions": 10
-        }
-      ]
-    },
-    {
-      "projectName": "hyphennn",
-      "repo": "fxceless/victory-fork",
-      "sha": "597e8fa",
-      "message": "Build-Shaders.cmd: every shader and pipeline of the title made ahead of play",
-      "author": "fxceless",
-      "date": "2026-12-01T09:21:16Z",
-      "url": "https://github.com/fxceless/victory-fork/commit/597e8fa8f34c3690a1b826cea348d28218cef854",
-      "files": [
-        {
-          "filename": "Build-Shaders.cmd",
-          "status": "added",
-          "additions": 77,
-          "deletions": 0
-        },
-        {
-          "filename": "README.md",
-          "status": "modified",
-          "additions": 5,
-          "deletions": 2
-        }
-      ]
-    },
-    {
-      "projectName": "DexNom",
-      "repo": "DexNom/VIctory",
-      "sha": "5683783",
-      "message": "Mark project as outdated in README",
-      "author": "DexNom",
-      "date": "2026-12-01T04:33:09Z",
-      "url": "https://github.com/DexNom/VIctory/commit/5683783b5c0a98e78e3152fb7074c6c2e8af55f6",
-      "files": [
-        {
-          "filename": "README.md",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        }
-      ]
-    },
-    {
-      "projectName": "VIctory-NVIDIA",
-      "repo": "trustno1-coder/VIctory-NVIDIA",
-      "sha": "5fabb46",
-      "message": "README: What this fork brings covers every release, fix and project change so far (22 releases, 801 merged PRs)",
-      "author": "trustno1-coder",
-      "date": "2026-12-01T02:44:05Z",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/commit/5fabb46eaf6ed8771321787f8871051abde69b9b",
-      "files": [
-        {
-          "filename": "README.md",
-          "status": "modified",
-          "additions": 367,
-          "deletions": 92
-        }
-      ]
-    },
-    {
-      "projectName": "Kelvaroq",
-      "repo": "stellarr-studio/kelvaroq",
-      "sha": "6fdf85a",
-      "message": "Merge pull request #40 from stellarr-studio/readme-fluxer-link",
-      "author": "Fabien MARIE",
-      "date": "2026-11-29T01:52:24Z",
-      "url": "https://github.com/stellarr-studio/kelvaroq/commit/6fdf85a5f99d09cf4eb9e5ac6e9fe2f41e178817",
-      "files": [
-        {
-          "filename": "README.md",
-          "status": "modified",
-          "additions": 6,
-          "deletions": 6
-        }
-      ]
-    },
-    {
-      "projectName": "VIctory (Ana Depo)",
-      "repo": "Marvisak/VIctory",
-      "sha": "63bcca4",
-      "message": "update readme",
-      "author": "Marvis",
-      "date": "2026-11-25T23:27:42Z",
-      "url": "https://github.com/Marvisak/VIctory/commit/63bcca43c6a00a758510398fa43096ce7e4f7df0",
-      "files": [
-        {
-          "filename": "README.md",
-          "status": "modified",
-          "additions": 4,
-          "deletions": 3
         }
       ]
     },
