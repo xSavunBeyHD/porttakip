@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:53:42.207Z",
+  "updatedAt": "2026-12-03T04:33:33.457Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -45,14 +45,14 @@
         "victory-gta6"
       ],
       "stats": {
-        "stars": 703,
-        "forks": 140,
+        "stars": 704,
+        "forks": 141,
         "openIssues": 28,
         "createdAt": "2026-11-24T22:58:04Z",
         "pushedAt": "2026-12-01T19:11:32Z",
         "archived": false,
         "missing": false,
-        "commits7d": 48,
+        "commits7d": 18,
         "mentions7d": 1
       },
       "assessedAt": "2026-11-26",
@@ -858,12 +858,12 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1845,
+        "stars": 1841,
         "forks": 120,
-        "openIssues": 54,
+        "openIssues": 56,
         "createdAt": "2026-11-21T08:08:39Z",
         "pushedAt": "2026-11-25T13:47:56Z",
-        "commits7d": 100,
+        "commits7d": 0,
         "archived": false,
         "missing": false
       },
@@ -916,11 +916,11 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 8967,
-        "forks": 1237,
-        "openIssues": 1869,
+        "stars": 9055,
+        "forks": 1241,
+        "openIssues": 1820,
         "createdAt": "2026-11-20T20:03:21Z",
-        "pushedAt": "2026-12-02T02:26:34Z",
+        "pushedAt": "2026-12-03T02:38:45Z",
         "commits7d": 100,
         "archived": false,
         "missing": false,
@@ -928,9 +928,9 @@
       },
       "assessedAt": "2026-11-24",
       "assessedBy": "claude",
-      "readmeSha": "f4262a9a375f44be9dc962dbbf71c47da23e0805e9db97aed1f66b03946dcbf4",
+      "readmeSha": "3340c8109eb8865ca365115e7d3dd3c70c46be11ea4c0e04016b6cc7a0b907b4",
       "claims": [],
-      "readmeChangedAt": "2026-12-01"
+      "readmeChangedAt": "2026-12-02"
     },
     {
       "id": "scarlettx",
@@ -972,8 +972,8 @@
       "verification": "self-reported",
       "stats": {
         "stars": 271,
-        "forks": 26,
-        "openIssues": 38,
+        "forks": 25,
+        "openIssues": 37,
         "createdAt": "2026-11-20T06:54:47Z",
         "pushedAt": "2026-11-22T10:38:07Z",
         "commits7d": 0,
@@ -1028,11 +1028,11 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 422,
+        "stars": 421,
         "forks": 61,
-        "openIssues": 31,
+        "openIssues": 32,
         "createdAt": "2026-11-21T12:07:28Z",
-        "pushedAt": "2026-12-01T23:48:47Z",
+        "pushedAt": "2026-12-03T01:05:21Z",
         "commits7d": 100,
         "archived": false,
         "missing": false
@@ -1419,55 +1419,61 @@
   "repos": {
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 2888,
-      "forks": 434,
-      "pushedAt": "2026-12-01T18:45:09Z",
+      "stars": 3287,
+      "forks": 501,
+      "pushedAt": "2026-12-02T10:25:43Z",
       "lastCommit": {
         "projectName": "foxhound",
         "repo": "readmet3xt-lab/foxhound",
-        "sha": "94c3c5f",
-        "message": "Ray-tracing notes and four comments name programs by role and no place",
+        "sha": "7dbcdcb",
+        "message": "Merge pull request #439 from readmet3xt-lab/next",
         "author": "readmet3xt-lab",
-        "date": "2026-12-01T11:43:45Z",
-        "url": "https://github.com/readmet3xt-lab/foxhound/commit/94c3c5f31748dbe11f7632b6f1e608f6c956a9f9",
+        "date": "2026-12-02T10:25:42Z",
+        "url": "https://github.com/readmet3xt-lab/foxhound/commit/7dbcdcb1db820785b7134db9a33a34c2c6a9b64d",
         "files": [
           {
-            "filename": "crates/victory-gpu/src/host.rs",
+            "filename": "README.md",
             "status": "modified",
             "additions": 1,
+            "deletions": 0
+          },
+          {
+            "filename": "apps/victory/src/run.rs",
+            "status": "modified",
+            "additions": 33,
+            "deletions": 24
+          },
+          {
+            "filename": "apps/victory/src/run/display.rs",
+            "status": "modified",
+            "additions": 38,
+            "deletions": 17
+          },
+          {
+            "filename": "launcher/Launcher.cs",
+            "status": "modified",
+            "additions": 38,
+            "deletions": 9
+          },
+          {
+            "filename": "scripts/play-foxhound.ps1",
+            "status": "modified",
+            "additions": 2,
             "deletions": 1
           },
           {
-            "filename": "crates/victory-gpu/src/shadow.rs",
+            "filename": "xtask/src/policy.rs",
             "status": "modified",
-            "additions": 1,
-            "deletions": 1
-          },
-          {
-            "filename": "crates/victory-hle/src/modules/xmem.rs",
-            "status": "modified",
-            "additions": 1,
-            "deletions": 1
-          },
-          {
-            "filename": "crates/victory-loader/src/console_insn.rs",
-            "status": "modified",
-            "additions": 1,
-            "deletions": 1
-          },
-          {
-            "filename": "docs/fork-ray-tracing.md",
-            "status": "modified",
-            "additions": 11,
-            "deletions": 10
+            "additions": 3,
+            "deletions": 2
           }
         ]
       }
     },
     "stellarr-studio/kelvaroq": {
       "httpStatus": 200,
-      "stars": 703,
-      "forks": 140,
+      "stars": 704,
+      "forks": 141,
       "pushedAt": "2026-12-01T19:11:32Z",
       "lastCommit": {
         "projectName": "Kelvaroq",
@@ -1489,34 +1495,22 @@
     },
     "xcl-dev/xcl": {
       "httpStatus": 200,
-      "stars": 8973,
-      "forks": 1241,
-      "pushedAt": "2026-12-02T04:53:42Z",
+      "stars": 9061,
+      "forks": 1243,
+      "pushedAt": "2026-12-03T04:30:34Z",
       "lastCommit": {
         "projectName": "XCL",
         "repo": "xcl-dev/xcl",
-        "sha": "1c8b551",
-        "message": "Merge pull request #3607 from Foniass/ready/3368",
+        "sha": "395405e",
+        "message": "Merge pull request #2143 from HumanlyDev/tests/gpu-dxil-flat-global-scratch-parity",
         "author": "throny",
-        "date": "2026-12-01T22:07:17Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/1c8b551475e1e7bfe48f94448492a4c3544a2e0f",
+        "date": "2026-12-03T02:26:29Z",
+        "url": "https://github.com/xcl-dev/xcl/commit/395405e4c0ed814afde0610a724dc96a3af329de",
         "files": [
           {
-            "filename": "crates/xcl/src/gpu/dxil/lower_mem.rs",
-            "status": "modified",
-            "additions": 7,
-            "deletions": 5
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/emit.rs",
-            "status": "modified",
-            "additions": 5,
-            "deletions": 1
-          },
-          {
-            "filename": "crates/xcl/src/gpu/recomp/tests.rs",
-            "status": "modified",
-            "additions": 130,
+            "filename": "crates/xcl/tests/gpu_dxil_flat_global_scratch_parity.rs",
+            "status": "added",
+            "additions": 397,
             "deletions": 0
           }
         ]
@@ -1530,8 +1524,8 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1845,
-      "forks": 120,
+      "stars": 1841,
+      "forks": 119,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
         "projectName": "xbox-emulator",
@@ -1547,7 +1541,7 @@
     "Freminet/ScarlettX": {
       "httpStatus": 200,
       "stars": 271,
-      "forks": 26,
+      "forks": 25,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
         "projectName": "ScarlettX",
@@ -1599,41 +1593,53 @@
     },
     "brcly/TuxBox": {
       "httpStatus": 200,
-      "stars": 422,
+      "stars": 421,
       "forks": 61,
-      "pushedAt": "2026-12-01T23:48:47Z",
+      "pushedAt": "2026-12-03T01:05:21Z",
       "lastCommit": {
         "projectName": "TuxBox",
         "repo": "brcly/TuxBox",
-        "sha": "ca7d1bc",
-        "message": "xshader: write the cube helpers only into programs that call them (#645)",
-        "author": "NickStallman",
-        "date": "2026-12-01T23:48:47Z",
-        "url": "https://github.com/brcly/TuxBox/commit/ca7d1bc926e95442b4ac9d882d845fe111f88fc6",
+        "sha": "106120c",
+        "message": "d3d12, xmem, xg: run queue page mappings on hosts that mirror sections",
+        "author": "brcly",
+        "date": "2026-12-02T23:20:51Z",
+        "url": "https://github.com/brcly/TuxBox/commit/106120caabca7a1c89df3b16f7b770acd3a15234",
         "files": [
           {
-            "filename": "tools/shader-compiler/src/hlsl/emitter/output.rs",
+            "filename": "docs/ENVIRONMENT.md",
             "status": "modified",
-            "additions": 5,
+            "additions": 1,
+            "deletions": 2
+          },
+          {
+            "filename": "docs/USAGE.md",
+            "status": "modified",
+            "additions": 1,
             "deletions": 1
           },
           {
-            "filename": "tools/shader-compiler/src/hlsl/text/helper_code.rs",
+            "filename": "examples/lanes/queue_alias_dispatch.h",
             "status": "modified",
             "additions": 13,
-            "deletions": 10
+            "deletions": 2
           },
           {
-            "filename": "tools/shader-compiler/src/tests/hlsl/host_profiles.txt",
+            "filename": "examples/lanes/queue_alias_draw.h",
             "status": "modified",
-            "additions": 58,
-            "deletions": 58
+            "additions": 9,
+            "deletions": 8
           },
           {
-            "filename": "tools/shader-compiler/src/tests/hlsl/rdna2_alu_gaps.rs",
+            "filename": "examples/lanes/queue_texture_mapping.h",
             "status": "modified",
-            "additions": 12,
-            "deletions": 0
+            "additions": 28,
+            "deletions": 3
+          },
+          {
+            "filename": "runtime/d3d12/buffer_import_guest.cpp",
+            "status": "modified",
+            "additions": 3,
+            "deletions": 1
           }
         ]
       }
@@ -1644,66 +1650,113 @@
   },
   "commits": [
     {
-      "projectName": "TuxBox",
-      "repo": "brcly/TuxBox",
-      "sha": "ca7d1bc",
-      "message": "xshader: write the cube helpers only into programs that call them (#645)",
-      "author": "NickStallman",
-      "date": "2026-12-01T23:48:47Z",
-      "url": "https://github.com/brcly/TuxBox/commit/ca7d1bc926e95442b4ac9d882d845fe111f88fc6",
+      "projectName": "XCL",
+      "repo": "xcl-dev/xcl",
+      "sha": "395405e",
+      "message": "Merge pull request #2143 from HumanlyDev/tests/gpu-dxil-flat-global-scratch-parity",
+      "author": "throny",
+      "date": "2026-12-03T02:26:29Z",
+      "url": "https://github.com/xcl-dev/xcl/commit/395405e4c0ed814afde0610a724dc96a3af329de",
       "files": [
         {
-          "filename": "tools/shader-compiler/src/hlsl/emitter/output.rs",
-          "status": "modified",
-          "additions": 5,
-          "deletions": 1
-        },
-        {
-          "filename": "tools/shader-compiler/src/hlsl/text/helper_code.rs",
-          "status": "modified",
-          "additions": 13,
-          "deletions": 10
-        },
-        {
-          "filename": "tools/shader-compiler/src/tests/hlsl/host_profiles.txt",
-          "status": "modified",
-          "additions": 58,
-          "deletions": 58
-        },
-        {
-          "filename": "tools/shader-compiler/src/tests/hlsl/rdna2_alu_gaps.rs",
-          "status": "modified",
-          "additions": 12,
+          "filename": "crates/xcl/tests/gpu_dxil_flat_global_scratch_parity.rs",
+          "status": "added",
+          "additions": 397,
           "deletions": 0
         }
       ]
     },
     {
-      "projectName": "XCL",
-      "repo": "xcl-dev/xcl",
-      "sha": "1c8b551",
-      "message": "Merge pull request #3607 from Foniass/ready/3368",
-      "author": "throny",
-      "date": "2026-12-01T22:07:17Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/1c8b551475e1e7bfe48f94448492a4c3544a2e0f",
+      "projectName": "TuxBox",
+      "repo": "brcly/TuxBox",
+      "sha": "106120c",
+      "message": "d3d12, xmem, xg: run queue page mappings on hosts that mirror sections",
+      "author": "brcly",
+      "date": "2026-12-02T23:20:51Z",
+      "url": "https://github.com/brcly/TuxBox/commit/106120caabca7a1c89df3b16f7b770acd3a15234",
       "files": [
         {
-          "filename": "crates/xcl/src/gpu/dxil/lower_mem.rs",
+          "filename": "docs/ENVIRONMENT.md",
           "status": "modified",
-          "additions": 7,
-          "deletions": 5
+          "additions": 1,
+          "deletions": 2
         },
         {
-          "filename": "crates/xcl/src/gpu/recomp/emit.rs",
+          "filename": "docs/USAGE.md",
           "status": "modified",
-          "additions": 5,
+          "additions": 1,
           "deletions": 1
         },
         {
-          "filename": "crates/xcl/src/gpu/recomp/tests.rs",
+          "filename": "examples/lanes/queue_alias_dispatch.h",
           "status": "modified",
-          "additions": 130,
+          "additions": 13,
+          "deletions": 2
+        },
+        {
+          "filename": "examples/lanes/queue_alias_draw.h",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 8
+        },
+        {
+          "filename": "examples/lanes/queue_texture_mapping.h",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 3
+        },
+        {
+          "filename": "runtime/d3d12/buffer_import_guest.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1
+        }
+      ]
+    },
+    {
+      "projectName": "foxhound",
+      "repo": "readmet3xt-lab/foxhound",
+      "sha": "7dbcdcb",
+      "message": "Merge pull request #439 from readmet3xt-lab/next",
+      "author": "readmet3xt-lab",
+      "date": "2026-12-02T10:25:42Z",
+      "url": "https://github.com/readmet3xt-lab/foxhound/commit/7dbcdcb1db820785b7134db9a33a34c2c6a9b64d",
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 1,
           "deletions": 0
+        },
+        {
+          "filename": "apps/victory/src/run.rs",
+          "status": "modified",
+          "additions": 33,
+          "deletions": 24
+        },
+        {
+          "filename": "apps/victory/src/run/display.rs",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 17
+        },
+        {
+          "filename": "launcher/Launcher.cs",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 9
+        },
+        {
+          "filename": "scripts/play-foxhound.ps1",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1
+        },
+        {
+          "filename": "xtask/src/policy.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2
         }
       ]
     },
@@ -1721,47 +1774,6 @@
           "status": "modified",
           "additions": 10,
           "deletions": 8
-        }
-      ]
-    },
-    {
-      "projectName": "foxhound",
-      "repo": "readmet3xt-lab/foxhound",
-      "sha": "94c3c5f",
-      "message": "Ray-tracing notes and four comments name programs by role and no place",
-      "author": "readmet3xt-lab",
-      "date": "2026-12-01T11:43:45Z",
-      "url": "https://github.com/readmet3xt-lab/foxhound/commit/94c3c5f31748dbe11f7632b6f1e608f6c956a9f9",
-      "files": [
-        {
-          "filename": "crates/victory-gpu/src/host.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        },
-        {
-          "filename": "crates/victory-gpu/src/shadow.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        },
-        {
-          "filename": "crates/victory-hle/src/modules/xmem.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        },
-        {
-          "filename": "crates/victory-loader/src/console_insn.rs",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        },
-        {
-          "filename": "docs/fork-ray-tracing.md",
-          "status": "modified",
-          "additions": 11,
-          "deletions": 10
         }
       ]
     },
