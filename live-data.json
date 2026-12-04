@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T04:33:33.457Z",
+  "updatedAt": "2026-12-04T05:41:58.877Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -45,15 +45,20 @@
         "victory-gta6"
       ],
       "stats": {
-        "stars": 704,
-        "forks": 141,
+        "stars": 703,
+        "forks": 140,
         "openIssues": 28,
         "createdAt": "2026-11-24T22:58:04Z",
         "pushedAt": "2026-12-01T19:11:32Z",
         "archived": false,
-        "missing": false,
-        "commits7d": 18,
-        "mentions7d": 1
+        "missing": true,
+        "commits7d": 10,
+        "mentions7d": 1,
+        "missingStatus": 451,
+        "dmca": {
+          "date": "2026-12-03",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two.md"
+        }
       },
       "assessedAt": "2026-11-26",
       "assessedBy": "manual",
@@ -858,9 +863,9 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1841,
-        "forks": 120,
-        "openIssues": 56,
+        "stars": 1839,
+        "forks": 117,
+        "openIssues": 57,
         "createdAt": "2026-11-21T08:08:39Z",
         "pushedAt": "2026-11-25T13:47:56Z",
         "commits7d": 0,
@@ -916,15 +921,20 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 9055,
-        "forks": 1241,
-        "openIssues": 1820,
+        "stars": 9080,
+        "forks": 1242,
+        "openIssues": 1841,
         "createdAt": "2026-11-20T20:03:21Z",
-        "pushedAt": "2026-12-03T02:38:45Z",
+        "pushedAt": "2026-12-03T17:10:47Z",
         "commits7d": 100,
         "archived": false,
-        "missing": false,
-        "mentions7d": 1
+        "missing": true,
+        "mentions7d": 1,
+        "missingStatus": 451,
+        "dmca": {
+          "date": "2026-12-03",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-3.md"
+        }
       },
       "assessedAt": "2026-11-24",
       "assessedBy": "claude",
@@ -972,8 +982,8 @@
       "verification": "self-reported",
       "stats": {
         "stars": 271,
-        "forks": 25,
-        "openIssues": 37,
+        "forks": 24,
+        "openIssues": 38,
         "createdAt": "2026-11-20T06:54:47Z",
         "pushedAt": "2026-11-22T10:38:07Z",
         "commits7d": 0,
@@ -1028,14 +1038,19 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 421,
+        "stars": 423,
         "forks": 61,
-        "openIssues": 32,
+        "openIssues": 42,
         "createdAt": "2026-11-21T12:07:28Z",
         "pushedAt": "2026-12-03T01:05:21Z",
         "commits7d": 100,
         "archived": false,
-        "missing": false
+        "missing": true,
+        "missingStatus": 451,
+        "dmca": {
+          "date": "2026-12-03",
+          "url": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-7.md"
+        }
       },
       "assessedAt": "2026-11-25",
       "assessedBy": "claude",
@@ -1419,98 +1434,52 @@
   "repos": {
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 3287,
-      "forks": 501,
-      "pushedAt": "2026-12-02T10:25:43Z",
+      "stars": 3423,
+      "forks": 518,
+      "pushedAt": "2026-12-03T14:23:00Z",
       "lastCommit": {
         "projectName": "foxhound",
         "repo": "readmet3xt-lab/foxhound",
-        "sha": "7dbcdcb",
-        "message": "Merge pull request #439 from readmet3xt-lab/next",
+        "sha": "5e44415",
+        "message": "Merge pull request #563 from readmet3xt-lab/next",
         "author": "readmet3xt-lab",
-        "date": "2026-12-02T10:25:42Z",
-        "url": "https://github.com/readmet3xt-lab/foxhound/commit/7dbcdcb1db820785b7134db9a33a34c2c6a9b64d",
+        "date": "2026-12-03T14:22:47Z",
+        "url": "https://github.com/readmet3xt-lab/foxhound/commit/5e44415b46633791dbea30253105317d9b6e29e3",
         "files": [
           {
-            "filename": "README.md",
+            "filename": ".github/workflows/ci.yml",
             "status": "modified",
-            "additions": 1,
+            "additions": 12,
             "deletions": 0
           },
           {
-            "filename": "apps/victory/src/run.rs",
-            "status": "modified",
-            "additions": 33,
-            "deletions": 24
-          },
-          {
-            "filename": "apps/victory/src/run/display.rs",
-            "status": "modified",
-            "additions": 38,
-            "deletions": 17
-          },
-          {
-            "filename": "launcher/Launcher.cs",
-            "status": "modified",
-            "additions": 38,
-            "deletions": 9
-          },
-          {
-            "filename": "scripts/play-foxhound.ps1",
-            "status": "modified",
-            "additions": 2,
-            "deletions": 1
-          },
-          {
-            "filename": "xtask/src/policy.rs",
-            "status": "modified",
-            "additions": 3,
-            "deletions": 2
-          }
-        ]
-      }
-    },
-    "stellarr-studio/kelvaroq": {
-      "httpStatus": 200,
-      "stars": 704,
-      "forks": 141,
-      "pushedAt": "2026-12-01T19:11:32Z",
-      "lastCommit": {
-        "projectName": "Kelvaroq",
-        "repo": "stellarr-studio/kelvaroq",
-        "sha": "dfc39e1",
-        "message": "Merge pull request #41 from stellarr-studio/readme-website",
-        "author": "Fabien MARIE",
-        "date": "2026-12-01T19:11:31Z",
-        "url": "https://github.com/stellarr-studio/kelvaroq/commit/dfc39e1aac7dfd9bbacfecf363ac610af5815380",
-        "files": [
-          {
             "filename": "README.md",
             "status": "modified",
-            "additions": 10,
-            "deletions": 8
-          }
-        ]
-      }
-    },
-    "xcl-dev/xcl": {
-      "httpStatus": 200,
-      "stars": 9061,
-      "forks": 1243,
-      "pushedAt": "2026-12-03T04:30:34Z",
-      "lastCommit": {
-        "projectName": "XCL",
-        "repo": "xcl-dev/xcl",
-        "sha": "395405e",
-        "message": "Merge pull request #2143 from HumanlyDev/tests/gpu-dxil-flat-global-scratch-parity",
-        "author": "throny",
-        "date": "2026-12-03T02:26:29Z",
-        "url": "https://github.com/xcl-dev/xcl/commit/395405e4c0ed814afde0610a724dc96a3af329de",
-        "files": [
+            "additions": 118,
+            "deletions": 60
+          },
           {
-            "filename": "crates/xcl/tests/gpu_dxil_flat_global_scratch_parity.rs",
-            "status": "added",
-            "additions": 397,
+            "filename": "apps/victory/build.rs",
+            "status": "modified",
+            "additions": 34,
+            "deletions": 0
+          },
+          {
+            "filename": "apps/victory/src/caches.rs",
+            "status": "modified",
+            "additions": 255,
+            "deletions": 37
+          },
+          {
+            "filename": "apps/victory/src/main.rs",
+            "status": "modified",
+            "additions": 27,
+            "deletions": 6
+          },
+          {
+            "filename": "apps/victory/src/replay.rs",
+            "status": "modified",
+            "additions": 2,
             "deletions": 0
           }
         ]
@@ -1524,8 +1493,8 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1841,
-      "forks": 119,
+      "stars": 1839,
+      "forks": 117,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
         "projectName": "xbox-emulator",
@@ -1541,7 +1510,7 @@
     "Freminet/ScarlettX": {
       "httpStatus": 200,
       "stars": 271,
-      "forks": 25,
+      "forks": 24,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
         "projectName": "ScarlettX",
@@ -1591,189 +1560,55 @@
         ]
       }
     },
-    "brcly/TuxBox": {
-      "httpStatus": 200,
-      "stars": 421,
-      "forks": 61,
-      "pushedAt": "2026-12-03T01:05:21Z",
-      "lastCommit": {
-        "projectName": "TuxBox",
-        "repo": "brcly/TuxBox",
-        "sha": "106120c",
-        "message": "d3d12, xmem, xg: run queue page mappings on hosts that mirror sections",
-        "author": "brcly",
-        "date": "2026-12-02T23:20:51Z",
-        "url": "https://github.com/brcly/TuxBox/commit/106120caabca7a1c89df3b16f7b770acd3a15234",
-        "files": [
-          {
-            "filename": "docs/ENVIRONMENT.md",
-            "status": "modified",
-            "additions": 1,
-            "deletions": 2
-          },
-          {
-            "filename": "docs/USAGE.md",
-            "status": "modified",
-            "additions": 1,
-            "deletions": 1
-          },
-          {
-            "filename": "examples/lanes/queue_alias_dispatch.h",
-            "status": "modified",
-            "additions": 13,
-            "deletions": 2
-          },
-          {
-            "filename": "examples/lanes/queue_alias_draw.h",
-            "status": "modified",
-            "additions": 9,
-            "deletions": 8
-          },
-          {
-            "filename": "examples/lanes/queue_texture_mapping.h",
-            "status": "modified",
-            "additions": 28,
-            "deletions": 3
-          },
-          {
-            "filename": "runtime/d3d12/buffer_import_guest.cpp",
-            "status": "modified",
-            "additions": 3,
-            "deletions": 1
-          }
-        ]
-      }
-    },
     "realdody/americas-recomp": {
       "httpStatus": 404
     }
   },
   "commits": [
     {
-      "projectName": "XCL",
-      "repo": "xcl-dev/xcl",
-      "sha": "395405e",
-      "message": "Merge pull request #2143 from HumanlyDev/tests/gpu-dxil-flat-global-scratch-parity",
-      "author": "throny",
-      "date": "2026-12-03T02:26:29Z",
-      "url": "https://github.com/xcl-dev/xcl/commit/395405e4c0ed814afde0610a724dc96a3af329de",
-      "files": [
-        {
-          "filename": "crates/xcl/tests/gpu_dxil_flat_global_scratch_parity.rs",
-          "status": "added",
-          "additions": 397,
-          "deletions": 0
-        }
-      ]
-    },
-    {
-      "projectName": "TuxBox",
-      "repo": "brcly/TuxBox",
-      "sha": "106120c",
-      "message": "d3d12, xmem, xg: run queue page mappings on hosts that mirror sections",
-      "author": "brcly",
-      "date": "2026-12-02T23:20:51Z",
-      "url": "https://github.com/brcly/TuxBox/commit/106120caabca7a1c89df3b16f7b770acd3a15234",
-      "files": [
-        {
-          "filename": "docs/ENVIRONMENT.md",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 2
-        },
-        {
-          "filename": "docs/USAGE.md",
-          "status": "modified",
-          "additions": 1,
-          "deletions": 1
-        },
-        {
-          "filename": "examples/lanes/queue_alias_dispatch.h",
-          "status": "modified",
-          "additions": 13,
-          "deletions": 2
-        },
-        {
-          "filename": "examples/lanes/queue_alias_draw.h",
-          "status": "modified",
-          "additions": 9,
-          "deletions": 8
-        },
-        {
-          "filename": "examples/lanes/queue_texture_mapping.h",
-          "status": "modified",
-          "additions": 28,
-          "deletions": 3
-        },
-        {
-          "filename": "runtime/d3d12/buffer_import_guest.cpp",
-          "status": "modified",
-          "additions": 3,
-          "deletions": 1
-        }
-      ]
-    },
-    {
       "projectName": "foxhound",
       "repo": "readmet3xt-lab/foxhound",
-      "sha": "7dbcdcb",
-      "message": "Merge pull request #439 from readmet3xt-lab/next",
+      "sha": "5e44415",
+      "message": "Merge pull request #563 from readmet3xt-lab/next",
       "author": "readmet3xt-lab",
-      "date": "2026-12-02T10:25:42Z",
-      "url": "https://github.com/readmet3xt-lab/foxhound/commit/7dbcdcb1db820785b7134db9a33a34c2c6a9b64d",
+      "date": "2026-12-03T14:22:47Z",
+      "url": "https://github.com/readmet3xt-lab/foxhound/commit/5e44415b46633791dbea30253105317d9b6e29e3",
       "files": [
         {
-          "filename": "README.md",
+          "filename": ".github/workflows/ci.yml",
           "status": "modified",
-          "additions": 1,
+          "additions": 12,
           "deletions": 0
         },
         {
-          "filename": "apps/victory/src/run.rs",
-          "status": "modified",
-          "additions": 33,
-          "deletions": 24
-        },
-        {
-          "filename": "apps/victory/src/run/display.rs",
-          "status": "modified",
-          "additions": 38,
-          "deletions": 17
-        },
-        {
-          "filename": "launcher/Launcher.cs",
-          "status": "modified",
-          "additions": 38,
-          "deletions": 9
-        },
-        {
-          "filename": "scripts/play-foxhound.ps1",
-          "status": "modified",
-          "additions": 2,
-          "deletions": 1
-        },
-        {
-          "filename": "xtask/src/policy.rs",
-          "status": "modified",
-          "additions": 3,
-          "deletions": 2
-        }
-      ]
-    },
-    {
-      "projectName": "Kelvaroq",
-      "repo": "stellarr-studio/kelvaroq",
-      "sha": "dfc39e1",
-      "message": "Merge pull request #41 from stellarr-studio/readme-website",
-      "author": "Fabien MARIE",
-      "date": "2026-12-01T19:11:31Z",
-      "url": "https://github.com/stellarr-studio/kelvaroq/commit/dfc39e1aac7dfd9bbacfecf363ac610af5815380",
-      "files": [
-        {
           "filename": "README.md",
           "status": "modified",
-          "additions": 10,
-          "deletions": 8
+          "additions": 118,
+          "deletions": 60
+        },
+        {
+          "filename": "apps/victory/build.rs",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 0
+        },
+        {
+          "filename": "apps/victory/src/caches.rs",
+          "status": "modified",
+          "additions": 255,
+          "deletions": 37
+        },
+        {
+          "filename": "apps/victory/src/main.rs",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 6
+        },
+        {
+          "filename": "apps/victory/src/replay.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0
         }
       ]
     },
