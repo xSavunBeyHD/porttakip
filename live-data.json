@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T05:41:58.877Z",
+  "updatedAt": "2026-12-04T14:14:19.586Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -863,7 +863,7 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1839,
+        "stars": 1837,
         "forks": 117,
         "openIssues": 57,
         "createdAt": "2026-11-21T08:08:39Z",
@@ -981,9 +981,9 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 271,
-        "forks": 24,
-        "openIssues": 38,
+        "stars": 272,
+        "forks": 23,
+        "openIssues": 27,
         "createdAt": "2026-11-20T06:54:47Z",
         "pushedAt": "2026-11-22T10:38:07Z",
         "commits7d": 0,
@@ -1434,8 +1434,8 @@
   "repos": {
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 3423,
-      "forks": 518,
+      "stars": 3447,
+      "forks": 527,
       "pushedAt": "2026-12-03T14:23:00Z",
       "lastCommit": {
         "projectName": "foxhound",
@@ -1493,7 +1493,7 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1839,
+      "stars": 1837,
       "forks": 117,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
@@ -1509,8 +1509,8 @@
     },
     "Freminet/ScarlettX": {
       "httpStatus": 200,
-      "stars": 271,
-      "forks": 24,
+      "stars": 272,
+      "forks": 23,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
         "projectName": "ScarlettX",
