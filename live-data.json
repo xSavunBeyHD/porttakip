@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T19:26:57.430Z",
+  "updatedAt": "2026-12-07T01:24:52.007Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -981,7 +981,7 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 273,
+        "stars": 272,
         "forks": 23,
         "openIssues": 27,
         "createdAt": "2026-11-20T06:54:47Z",
@@ -1122,6 +1122,34 @@
     }
   ],
   "portwatchNews": [
+    {
+      "id": "2026-12-06-fps-estimator-stats-redesign",
+      "date": "2026-12-06",
+      "publishedAt": "2026-12-06T21:21:22Z",
+      "category": "Lab",
+      "title": "New on PortWatch: an fps estimator, redrawn stats and a main page for players",
+      "dek": "Find out how each GTA VI build should run on your own PC, open any build's stats right in its card, and read the race at a glance.",
+      "body": [
+        "Today brings the biggest update to PortWatch since the Lab opened. The main page has been rebuilt for players. Each build in the race now shows what matters when you pick one: how far it gets, its frame rate, how often it crashes and how many testers stand behind it, drawn as bars and chips instead of lines of text, with the detail in tooltips. Points, report checks and other Lab bookkeeping now stay in the Lab, and \"What changed\" has moved below the race.",
+        "Press Stats on any build and its card slides open. At the top, a card you can screenshot and share puts ray tracing off and on side by side: frame rate, memory use, crashes an hour and testers. A chart shows what ray tracing costs on the same graphics cards, and below it come the typical frame rate and its range, fps by graphics card, how far the build gets, how it looks and the latest reports. The Lab uses the same view.",
+        "The biggest addition is the fps estimator. Pick your graphics card, processor, RAM, system and ray-tracing mode, and every build gets an expected frame rate and a likely range, worked out from the Lab testers whose PCs are most like yours. Each estimate also says how close it has come for people like you: we hide each tester in turn and predict their result from everyone else. An \"Estimate my fps\" button on every build card opens it on that build. Your specs stay in your browser and are never sent to us.",
+        "Estimates are only as good as the reports behind them, so every test you send in the Lab makes them sharper for everyone with a PC like yours."
+      ],
+      "sources": [
+        {
+          "outlet": "PortWatch",
+          "title": "FPS estimator",
+          "url": "https://portwatch-vi.xyz/fps/"
+        },
+        {
+          "outlet": "PortWatch Lab",
+          "title": "Test a build",
+          "url": "https://portwatch-vi.xyz/lab/"
+        }
+      ],
+      "image": null,
+      "by": "announcement"
+    },
     {
       "id": "2026-12-01-take-two-dmca-victory",
       "date": "2026-12-01",
@@ -1401,34 +1429,6 @@
       ],
       "image": null,
       "by": "report"
-    },
-    {
-      "id": "2026-11-25-zettrox-no-crashes",
-      "date": "2026-11-25",
-      "publishedAt": "2026-11-25T03:00:13Z",
-      "category": "Port",
-      "title": "ZETTROX's GTA VI build looks uncrashable so far",
-      "dek": "It hasn't crashed once from Lucia's prologue to Jason's first mission, and it's slowly heading for free roam. Something in it is different.",
-      "body": [
-        "ZETTROX's build of GTA VI hasn't crashed yet. It has played from Lucia's prologue into Jason's first mission, \"Gone Fishing\", where it showed the first kill with a gun in GTA VI on PC, and it hasn't gone down once along the way. Its README reports more than an hour and a half in one session without a crash.",
-        "That's rare this early. Running a game built for other hardware usually means crashing, and often. ZETTROX's is the only build on our board rated better than \"Crashes sometimes\": on Wednesday its stability went from 0.5 to 0.8 (\"Rarely crashes\"), which puts it first at 64.2%.",
-        "It's also slowly getting toward free roam, the point where the story lets go and the open world is yours. That takes patience: the build runs at 1 to 3 frames per second, and the picture is still poor, with anything in shadow drawn black and bright scenes overexposed.",
-        "What keeps it running isn't clear yet. Like Uilian's VItoriaBr, it's based on VIctory and hyphennn's victory-fork, with ZETTROX's own work for NVIDIA cards, tested on an RTX 3050. Unlike most builds this far along, its code is public, as Zettrox/ztrx, so anyone can compare it with victory-fork and find what's different."
-      ],
-      "sources": [
-        {
-          "outlet": "GitHub",
-          "title": "ztrx, ZETTROX's build and its stability notes",
-          "url": "https://github.com/Zettrox/ztrx"
-        },
-        {
-          "outlet": "Reddit",
-          "title": "\"first kill\", the recording from Gone Fishing",
-          "url": "https://www.reddit.com/r/FitGirlRepack/comments/1y4u9v2/first_kill/"
-        }
-      ],
-      "image": null,
-      "by": "report"
     }
   ],
   "repos": {
@@ -1459,7 +1459,7 @@
     },
     "Freminet/ScarlettX": {
       "httpStatus": 200,
-      "stars": 273,
+      "stars": 272,
       "forks": 23,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
