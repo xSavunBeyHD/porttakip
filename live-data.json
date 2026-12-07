@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:24:52.007Z",
+  "updatedAt": "2026-12-07T10:11:29.081Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -863,7 +863,7 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1833,
+        "stars": 1832,
         "forks": 117,
         "openIssues": 58,
         "createdAt": "2026-11-21T08:08:39Z",
@@ -1433,7 +1433,57 @@
   ],
   "repos": {
     "readmet3xt-lab/foxhound": {
-      "httpStatus": 404
+      "httpStatus": 200,
+      "stars": 3460,
+      "forks": 0,
+      "pushedAt": "2026-12-04T23:29:00Z",
+      "lastCommit": {
+        "projectName": "foxhound",
+        "repo": "readmet3xt-lab/foxhound",
+        "sha": "5e44415",
+        "message": "Merge pull request #563 from readmet3xt-lab/next",
+        "author": "readmet3xt-lab",
+        "date": "2026-12-03T14:22:47Z",
+        "url": "https://github.com/readmet3xt-lab/foxhound/commit/5e44415b46633791dbea30253105317d9b6e29e3",
+        "files": [
+          {
+            "filename": ".github/workflows/ci.yml",
+            "status": "modified",
+            "additions": 12,
+            "deletions": 0
+          },
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 118,
+            "deletions": 60
+          },
+          {
+            "filename": "apps/victory/build.rs",
+            "status": "modified",
+            "additions": 34,
+            "deletions": 0
+          },
+          {
+            "filename": "apps/victory/src/caches.rs",
+            "status": "modified",
+            "additions": 255,
+            "deletions": 37
+          },
+          {
+            "filename": "apps/victory/src/main.rs",
+            "status": "modified",
+            "additions": 27,
+            "deletions": 6
+          },
+          {
+            "filename": "apps/victory/src/replay.rs",
+            "status": "modified",
+            "additions": 2,
+            "deletions": 0
+          }
+        ]
+      }
     },
     "Zettrox/ztrx": {
       "httpStatus": 404
@@ -1443,8 +1493,8 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1833,
-      "forks": 117,
+      "stars": 1832,
+      "forks": 116,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
         "projectName": "xbox-emulator",
@@ -1515,6 +1565,53 @@
     }
   },
   "commits": [
+    {
+      "projectName": "foxhound",
+      "repo": "readmet3xt-lab/foxhound",
+      "sha": "5e44415",
+      "message": "Merge pull request #563 from readmet3xt-lab/next",
+      "author": "readmet3xt-lab",
+      "date": "2026-12-03T14:22:47Z",
+      "url": "https://github.com/readmet3xt-lab/foxhound/commit/5e44415b46633791dbea30253105317d9b6e29e3",
+      "files": [
+        {
+          "filename": ".github/workflows/ci.yml",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0
+        },
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 118,
+          "deletions": 60
+        },
+        {
+          "filename": "apps/victory/build.rs",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 0
+        },
+        {
+          "filename": "apps/victory/src/caches.rs",
+          "status": "modified",
+          "additions": 255,
+          "deletions": 37
+        },
+        {
+          "filename": "apps/victory/src/main.rs",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 6
+        },
+        {
+          "filename": "apps/victory/src/replay.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0
+        }
+      ]
+    },
     {
       "projectName": "xbox-emulator",
       "repo": "omonkeyz/xbox-emulator",
