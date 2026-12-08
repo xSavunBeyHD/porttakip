@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:50:25.364Z",
+  "updatedAt": "2026-12-08T21:42:21.716Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -863,9 +863,9 @@
         "drycheetah84/TomBox"
       ],
       "stats": {
-        "stars": 1830,
+        "stars": 1827,
         "forks": 115,
-        "openIssues": 58,
+        "openIssues": 57,
         "createdAt": "2026-11-21T08:08:39Z",
         "pushedAt": "2026-11-25T13:47:56Z",
         "commits7d": 0,
@@ -1122,6 +1122,35 @@
     }
   ],
   "portwatchNews": [
+    {
+      "id": "2026-12-08-mods-catalogue",
+      "date": "2026-12-08",
+      "publishedAt": "2026-12-08T12:12:00Z",
+      "category": "Mods",
+      "title": "New on PortWatch: a catalogue of GTA VI mods, tested on the ports",
+      "dek": "Launchers, mod menus, multiplayer and more in one place, with testers saying which builds each mod actually works on.",
+      "body": [
+        "PortWatch now has a mods catalogue. A new Mods tab collects the tools growing around GTA VI's PC builds: launchers that set a port up for you, single-player mod menus and trainers, multiplayer and co-op projects, script hooks that other mods run on, graphics presets, performance fixes and everything else. The main page gets a small Mods strip above the deals banner with this week's pick and what's trending.",
+        "Every mod is a public GitHub repository, and its card shows its licence. Each card also shows the project's own description, its stars, its latest release and when it was last worked on, all read straight from GitHub every two hours. Trending means the most stars gained over the last week, and a mod that hasn't had a commit in 60 days slips down the list. If a repository disappears, the mod leaves the shelves.",
+        "The question every mod page skips is whether it works with the build you play. Here, testers answer it. Anyone who has saved a PC in the Lab can like a mod and press \"Did it work?\" to say how it went on a build. Once three testers have answered for a build, the card shows a verdict: it works when at least three in four say it did. Builds higher up the race come first on each card, and the \"Works on\" filter shows only the mods that run on yours.",
+        "Mods join the same way builds do. Trusted Testers nominate them in the Lab with the new Build | Mod switch, and five endorsement points from other Trusted Testers list them. Mod menus are welcome for single-player and your own servers. Anything that cheats in other people's sessions, or ships or links game files, will be removed: PortWatch links source code only.",
+        "The shelves start small and fill as you nominate. Know a mod that deserves a place? Put it forward in the Lab."
+      ],
+      "sources": [
+        {
+          "outlet": "PortWatch",
+          "title": "Mods catalogue",
+          "url": "https://portwatch-vi.xyz/mods/"
+        },
+        {
+          "outlet": "PortWatch Lab",
+          "title": "Nominate a mod",
+          "url": "https://portwatch-vi.xyz/lab/#nominate/mod"
+        }
+      ],
+      "image": null,
+      "by": "announcement"
+    },
     {
       "id": "2026-12-06-fps-estimator-stats-redesign",
       "date": "2026-12-06",
@@ -1399,42 +1428,12 @@
       ],
       "image": null,
       "by": "report"
-    },
-    {
-      "id": "2026-11-25-belobug-way-ahead",
-      "date": "2026-11-25",
-      "publishedAt": "2026-11-25T11:02:05Z",
-      "category": "Port",
-      "title": "We've seen Belobug's AMD build, and it's way ahead",
-      "dek": "GTA VI's open world looks close to the retail game on an all-AMD PC, and it plays through missions. It runs at about 3 fps, but nothing else on our board looks like it.",
-      "body": [
-        "We've seen Belobug's build of GTA VI running, and the PortWatch team thinks it's way ahead of every other build we track. The open world renders lit, with textures, people, vehicles, vegetation, water and sky, and it looks close to the retail game, just very slowly. It plays through missions, and it rarely crashes.",
-        "It went straight to #1 on our board at 77.4%, more than 13 points clear of ZETTROX's 64.2%, which led until this morning. Its rendering is rated 0.85 on our scale, the highest we've given any build, and its story progress 0.5 (\"First act\"). The next best picture, suri's private build, is at 0.8; ZETTROX's, which draws anything in shadow black, is at 0.3.",
-        "It's built for AMD Radeon, while ZETTROX's, the previous leader, is tuned for NVIDIA. Belobug runs it on a Radeon RX 9070 XT 16 GB with a Ryzen 7 9800X3D, 64 GB of RAM and Windows 11. It's a fork of Marvis's VIctory, following its main branch plus upstream pull requests, and its README says no code from hyphennn's victory-fork is in it. Belobug's own fixes include a stand-in for the game's ray-traced indirect light, which left leaves magenta and indoor scenes in coloured blocks, a fix for lines along every triangle on car paint, glass and skin, and a change that cut the GPU time of one heavy scene from 225 to about 80 milliseconds a frame.",
-        "It isn't fast. The README puts it at 3 to 5 frames per second, about 3 while driving, and still calls it \"not playable yet\" for that reason. Parts of moving vehicles get left behind or stretched, distant trees aren't drawn, shade is flat, and it needs about 22 GB of RAM and more video memory than a 16 GB card has. It has run on one PC so far; nobody has tried it on NVIDIA or Intel.",
-        "The code is public, as Belobug/VIctory-Belobug-AMD, under VIctory's GPL-3.0 licence, so others with AMD cards can try it. It contains no game files: you need your own copy of the game.",
-        "Update, 2026-11-27: GitHub removed Belobug's repository and account for violating its Terms of Service, which PortWatch has confirmed. Its card on our board is now marked as nuked."
-      ],
-      "sources": [
-        {
-          "outlet": "GitHub",
-          "title": "VIctory-Belobug-AMD, Belobug's build and its README",
-          "url": "https://github.com/Belobug/VIctory-Belobug-AMD"
-        },
-        {
-          "outlet": "GitHub",
-          "title": "VIctory, the layer it builds on",
-          "url": "https://github.com/Marvisak/VIctory"
-        }
-      ],
-      "image": null,
-      "by": "report"
     }
   ],
   "repos": {
     "readmet3xt-lab/foxhound": {
       "httpStatus": 200,
-      "stars": 3425,
+      "stars": 3418,
       "forks": 1,
       "pushedAt": "2026-12-04T23:29:00Z",
       "lastCommit": {
@@ -1493,7 +1492,7 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1830,
+      "stars": 1827,
       "forks": 115,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
