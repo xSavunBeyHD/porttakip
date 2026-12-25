@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:42:27.186Z",
+  "updatedAt": "2026-12-25T18:14:39.120Z",
   "source": "PortWatch VI & Lab + GitHub",
   "portwatchProjects": [
     {
@@ -1439,7 +1439,7 @@
     },
     "omonkeyz/xbox-emulator": {
       "httpStatus": 200,
-      "stars": 1804,
+      "stars": 1803,
       "forks": 114,
       "pushedAt": "2026-11-25T13:47:56Z",
       "lastCommit": {
@@ -1455,7 +1455,7 @@
     },
     "Freminet/ScarlettX": {
       "httpStatus": 200,
-      "stars": 272,
+      "stars": 271,
       "forks": 22,
       "pushedAt": "2026-11-22T10:38:07Z",
       "lastCommit": {
